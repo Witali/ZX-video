@@ -1,0 +1,97 @@
+# Branch catalog
+
+Snapshot taken on 2026-11-28. This inventory includes every local branch and
+remote-tracking ref currently known to this checkout. Remote-tracking tips may
+be stale. Only the remote main tip was checked against GitHub on this date.
+Descriptions use each tip commit subject and the task context available here.
+The main tip shown is the snapshot base before this catalog commit.
+
+## Local branches
+
+| Branch | Snapshot tip | Status and purpose |
+| --- | --- | --- |
+| `codex/attribute-pattern` | `3423807c` | Retained branch tip. Publish qualified 90-second full-disk sea-foam video |
+| `codex/audio-snr-research` | `b8e4fe63` | Retained branch tip. Accelerate exact waveform preparation and integrate C pipeline |
+| `codex/ay-auto-mix` | `7b7a507b` | Retained branch tip. Measure lossless AY phrase dictionaries |
+| `codex/ay-spectral-transfer` | `148880bb` | Retained branch tip. Complete AY register-ramp trials and preserve measured transfer results |
+| `codex/background-playback` | `dfc9877d` | Retained branch tip. Enable configurable background playback by default |
+| `codex/browser-emulator-speed` | `aef79237` | Retained branch tip. Optimize WebGL dirty-frame rendering |
+| `codex/browser-z80-speed` | `afb4f749` | Retained branch tip. Synchronize frame capture with the 50 Hz emulation clock |
+| `codex/cleanup-reflog-music-splash-16d438bdd147` | `16d438bd` | Retained recovery snapshot. Add three Spectrum artwork proposals |
+| `codex/codec-lzsa-branch-compact` | `cbde371f` | Checked-out worktree. Add smaller LZSA2 conditional branch policy |
+| `codex/codec-lzsa-compact` | `bb687f71` | Checked-out worktree. Make LZSA2 quota synchronization smaller and faster |
+| `codex/codec-lzsa-dispatch` | `042989fc` | Checked-out worktree. Measure oversized full-token LZSA2 dispatch speed bound |
+| `codex/codec-lzsa-nibble` | `841bf955` | Checked-out worktree. Pre-normalize the optional LZSA2 nibble cache |
+| `codex/codec-lzsa-wide` | `195b58d1` | Checked-out worktree. Publish wide raw LZSA2 profiles within service memory budget |
+| `codex/codec-lzsa-wide-coroutine` | `9585799d` | Checked-out worktree. Add fully verified guarded wide LZSA2 coroutines |
+| `codex/codec-speed-pass3` | `1a46d5e1` | Retained branch tip. Mark measured codec research leaders |
+| `codex/codec-zx0-max-coroutine` | `adcacedf` | Checked-out worktree. Add same-quota ZX0 maximum coroutine |
+| `codex/codec-zx0-maxspeed` | `7f35d621` | Checked-out worktree. Share ZX0 word-copy prefixes within service memory cap |
+| `codex/codec-zx0-mega` | `1784e45a` | Checked-out worktree. Add smaller faster optional ZX0 Mega profile |
+| `codex/codec-zx0-short` | `6db73511` | Checked-out worktree. Inline optional ZX0 repeated-match gamma tail refill |
+| `codex/compression` | `014f8194` | Retained branch tip. Add one-disk ZX0 playback with CPU-aware pacing |
+| `codex/elektronika-site` | `a6cd4d8c` | Active site integration for the immutable Elektronika 18-game disk, immediately after Expedition 33 |
+| `codex/emulator-speed` | `76cadba9` | Checked-out worktree. Reuse Ayumi FIR views without changing synthesis |
+| `codex/expedition33-video` | `1cabface` | Retained branch tip. Merge background playback and Expedition 33 publication work |
+| `codex/extended-audio-ram` | `f0ecf18a` | Checked-out worktree. Use extended RAM and cover-first loading on audio disks |
+| `codex/fix-audio-flutter` | `14eef308` | Checked-out worktree. Correct IMA4 PCM origin and verify periodic-noise reduction |
+| `codex/flat-colour` | `6a68bf59` | Retained branch tip. Improve line-art dark fills without losing compression |
+| `codex/generic-converter` | `7aca0910` | Checked-out worktree. Measure exact two-level fragments against FAP3 ZX0 compression |
+| `codex/lossless-volume` | `81a0d630` | Checked-out worktree. Measure lossless ZX0 layouts against the three-disk budget |
+| `codex/music-art-extra` | `df31ec9c` | Checked-out worktree. Add Gustave and Sophie Spectrum artwork |
+| `codex/music-menu` | `928cd3b2` | Retained branch tip. Update catalogue for repaired AY and ROM menu artifact |
+| `codex/music-menu-autoplay` | `b120b135` | Retained branch tip. Verify Alicia repeated-note articulation with Fuse audio |
+| `codex/music-splash` | `ee560978` | Retained branch tip. Fit fullscreen raster with native border margins |
+| `codex/native-lineart` | `89fc7211` | Retained branch tip. Add experimental native line-art format and readable thin strokes |
+| `codex/native-sync` | `eb2375b3` | Retained branch tip. Save native delivery experiments and partial timing proofs |
+| `codex/recover-cleanup-20261018-audio-snr-research-b36fedb` | `b36fedbe` | Retained recovery snapshot. Reject zero-mean idle pair and diagnose feedback endpoints |
+| `codex/recover-cleanup-20261018-ay-auto-mix-43d5364` | `43d5364f` | Retained recovery snapshot. Share automatic tone and noise fitting across converters |
+| `codex/recover-cleanup-20261018-ay-auto-mix-6ca42f8` | `6ca42f84` | Retained recovery snapshot. Share automatic tone and noise fitting across converters |
+| `codex/recover-cleanup-20261018-six-voice-clicks-b343c72` | `b343c725` | Retained recovery snapshot. Smooth six-voice transitions and constrain output harmonics |
+| `codex/recover-cleanup-20261018-z80-codec-tricks-486483d` | `486483dc` | Retained recovery snapshot. Record additional Z80 forum optimization candidates |
+| `codex/repository-cleanup` | `12a3fab9` | Retained branch tip. Document verified repository and worktree cleanup |
+| `codex/sea-foam-song` | `0a4a4c10` | Checked-out worktree. Add sea-foam song with preferred direct IMA4 |
+| `codex/seamless-audio-trd` | `1a8d8e23` | Retained branch tip. Play the song TRD directly from extended RAM without part pauses |
+| `codex/six-voice-clicks` | `86b959f9` | Retained branch tip. Verify real-time six-voice ZX0 decoding on Z80 |
+| `codex/spectrum-wasm` | `17f84fdf` | Retained branch tip. Prototype a banked Spectrum WASM CPU |
+| `codex/spectrum-wasm-ay` | `7ec7281b` | Retained branch tip. Generate Spectrum AY audio in timed WASM blocks |
+| `codex/spectrum-wasm-default` | `a6cd4d8c` | Retained branch tip. Default to the Spectrum WASM emulator and AY |
+| `codex/spectrum-wasm-profile` | `0daaf6dc` | Retained branch tip. Profile Spectrum WASM audio and disk costs |
+| `codex/streaming-zx0-player` | `5856133d` | Retained branch tip. Profile decoded reserve across complete late playback runs |
+| `codex/three-disk-quality` | `2b3b4ce7` | Checked-out worktree. Evaluate a predecoded ring with direct hidden-screen output |
+| `codex/web-player` | `67b19924` | Checked-out worktree. Present both renderers on one full-frame surface |
+| `codex/ym3812-sea-foam` | `f55d7844` | Retained branch tip. Consolidate YM3812 code and experiments in a dedicated folder |
+| `codex/ym3812-speech` | `0928aa34` | Retained branch tip. Smooth YM3812 frame transitions with real register ramps |
+| `codex/z80-codec-tricks` | `dad28f8e` | Retained branch tip. Repair encoding in retained optimization documentation |
+| `codex/zx-compressors-plan` | `4f013998` | Retained branch tip. Plan ZX Compressors repository and subtree migration |
+| `codex/zx-neural-screen` | `4233707a` | Checked-out worktree. Dither BRIGHT whites at dark silhouettes |
+| `main` | `a6cd4d8c` | Integration branch and GitHub Pages deployment source |
+
+## Remote-tracking refs
+
+| Ref | Snapshot tip | Purpose at the known tip |
+| --- | --- | --- |
+| `origin/HEAD` | `a6cd4d8c` | Symbolic default-branch ref |
+| `origin/codex/attribute-mask-skip` | `dcfb9536` | Remote-tracking snapshot. Skip empty attribute reconstruction mask groups |
+| `origin/codex/attribute-updates` | `6dbb142c` | Remote-tracking snapshot. Reduce native attribute writes with two change lists |
+| `origin/codex/audio-snr-research` | `b8e4fe63` | Remote-tracking snapshot. Accelerate exact waveform preparation and integrate C pipeline |
+| `origin/codex/cb41-10fps` | `c7e1554b` | Remote-tracking snapshot. Deliver the complete refined movie on four disks |
+| `origin/codex/cleanup-retired-audio-disks` | `2a552269` | Remote-tracking snapshot. Retire obsolete speech preview disk images |
+| `origin/codex/density-delivery` | `a8f28c23` | Remote-tracking snapshot. Measure denser masks and early AY packet delivery |
+| `origin/codex/dither-4x4` | `98854832` | Remote-tracking snapshot. Verify smooth five-level movie across three CB41 disks |
+| `origin/codex/gray-cell-output` | `c829610e` | Remote-tracking snapshot. Accelerate sparse cell addressing and measure mask density |
+| `origin/codex/lpc-ima-preload` | `92fb920f` | Remote-tracking snapshot. Remove superseded IMA4 candidates and retain release evidence |
+| `origin/codex/native-lineart` | `89fc7211` | Remote-tracking snapshot. Add experimental native line-art format and readable thin strokes |
+| `origin/codex/native-sync` | `eb2375b3` | Remote-tracking snapshot. Save native delivery experiments and partial timing proofs |
+| `origin/codex/predecoded-cells` | `4b62e52b` | Remote-tracking snapshot. Measure banked prepared-cell output and queue limits |
+| `origin/codex/reconstruction-fast` | `a4a3f822` | Remote-tracking snapshot. Measure narrower motion caches and paired row copies |
+| `origin/codex/repository-cleanup` | `12a3fab9` | Remote-tracking snapshot. Document verified repository and worktree cleanup |
+| `origin/codex/sparse-bitmap-patches` | `2e95b6d6` | Remote-tracking snapshot. Skip trailing empty bitmap corrections |
+| `origin/codex/speex-port` | `c98c99f3` | Remote-tracking snapshot. Use exact small signed feedback kernels in Speex synthesis |
+| `origin/codex/vector-contours` | `30de3df2` | Remote-tracking snapshot. Evaluate integer contours and filled vector frames |
+| `origin/codex/zx-neural-screen` | `6e979400` | Remote-tracking snapshot. Fine-tune clash ranking on a local Commons photo corpus |
+| `origin/main` | `a6cd4d8c` | Remote-tracking snapshot. Default to the Spectrum WASM emulator and AY |
+
+Checkout presence describes local workspace state only. Retained tips can
+contain experiments or completed work. Their names alone do not establish
+merge or publication status.
