@@ -1,5 +1,20 @@
 # Changelog and optimization experiments
 
+## 2026-11-28 — Import the verified Elektronika game disk
+
+- **Objective:** Publish the approved Game_and_Watch release in the online
+  disk library immediately after Expedition 33.
+- **Input:** Copy the immutable 655,360-byte `elektronika-pause.trd`,
+  SHA-256 `504197cfd83f0e44b378f8f3b3bc5cae4aab6047362d918364c41eed4cbc6963`.
+  Keep the release image in Git LFS and record a compact source-gate summary.
+- **Verification:** Completed source Fuse 48K and 128K Beta Disk reports
+  authenticate all 18 games, 19 skin/menu variants, 19 returns and 19
+  pause/resume cases for this hash. The 128K menu music loop passes.
+  The source privacy report covers 48 disk files and 19 decompressed games.
+  Browser integration and publication are the following stage.
+- **Decision:** Retain the exact supplied image. No guest code is changed.
+  [Release identity and source gates](games/elektronika/release.json).
+
 ## 2026-11-11 — Make the WASM Spectrum and AY the web default
 
 - **Objective:** Promote the tested WASM Z80 and block-based AY from
