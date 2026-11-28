@@ -80,9 +80,12 @@ function select(image, bytes) {
   $('disk-size').textContent = `${Math.round(image.bytes / 1024)} KiB · ${bytes ? 'Local disk' : image.catalogued ? 'Catalogued' : 'Uncatalogued experiment'}`;
   $('download').hidden = !!bytes;
   $('download').href = image.url || '#';
-  $('download').download = image.name;
+  $('download').download = image.path?.split('/').pop() || image.name;
   $('guide').hidden = !!bytes;
   $('guide').href = `https://github.com/Witali/ZX-video/blob/main/${image.guide || 'TRD_CATALOG.md'}`;
+  $('source').hidden = !!bytes || !image.source;
+  $('source').href = image.source?.url || '#';
+  $('source').textContent = image.source?.label || '';
   $('share').disabled = !!bytes;
   if (!bytes) {
     const url = new URL(location.href); url.searchParams.set('disk', image.path);

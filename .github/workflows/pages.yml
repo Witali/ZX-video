@@ -58,6 +58,7 @@ jobs:
           node web/tools/check-build.mjs
           node web/tools/check-emulator.mjs
           node web/tools/check-spectrum-wasm.mjs .tmp/web-site .tmp/wasm-smoke.json 1
+          node web/tools/check-elektronika.mjs .tmp/web-site .tmp/elektronika-smoke.json
       - uses: actions/upload-pages-artifact@v4
         with:
           path: .tmp/web-site

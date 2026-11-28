@@ -1,5 +1,28 @@
 # Changelog and optimization experiments
 
+## 2026-11-28 — Add Elektronika to the online disk library
+
+- **Objective/baseline:** Integrate the final `elektronika.trd` into the
+  published player at `a6cd4d8c`, immediately after Expedition 33. Preserve
+  existing disks, defaults, archived downloads and the old music-menu alias.
+- **Change:** Add the Games category, a concise disk name, the original
+  tuklusan/SANYALnet Labs TZX emulator/layout source link and its MIT notice.
+  Retain the `.trd` download filename independently of any display title.
+  Add a hash-bound native boot/keyboard/pause smoke to Pages CI.
+- **Verification:** The build authenticates 251 TRDs and offers 133 visible
+  entries, retaining the previous 132 in their original order. Build guards,
+  keyboard and background/default-backend checks pass. The final image's
+  WASM/ROM/Beta Disk smoke passes all seven matrix checks, including exact
+  menu restoration and a frozen game clock while paused, across 32.34
+  emulated seconds (1,617 interrupt fields). The visible in-app browser
+  loads the menu, launches CLASSIC Nu Pogodi and opens/resumes its pause
+  overlay. The prior Expedition 33 JS/WASM checks also pass; no emulation
+  or guest hot-path code is changed by this catalogue integration.
+- **Decision:** Publish the final immutable image after the outgoing
+  content/history and LFS payload audit. Source gate coverage remains
+  distinguished from this default-game browser smoke.
+  [Reproduction and evidence](games/elektronika/README.md).
+
 ## 2026-11-28 — Import the final Elektronika menu font revision
 
 - **Objective/input:** Replace the unpublished pause release below with the

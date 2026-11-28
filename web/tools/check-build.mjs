@@ -26,7 +26,17 @@ const expected = tracked.filter(path => {
   const entry = source.images.find(image => image.path === path);
   return showInLibrary(path, entry, source.groups[entry?.group]);
 });
-assert.deepEqual(catalogue.images.map(image => image.path).sort(), expected.sort());
+assert.deepEqual(catalogue.images.map(image => image.path).sort(), [...expected].sort());
+const demoIndex = catalogue.images.findIndex(image => image.path === 'Expedition-33-Demo.trd');
+const games = catalogue.images[demoIndex + 1];
+assert.equal(catalogue.images[0].path, 'Expedition-33-Demo.trd');
+assert.equal(games.path, 'elektronika.trd', 'Games must immediately follow Expedition 33');
+assert.equal(games.name, 'elektronika.trd');
+assert.equal(games.category, 'Games');
+assert.equal(games.sha256, 'f5845fdd2bf0c8f61c454be36dbbd7c633124ebf90d4d58036df11e4e9078167');
+assert.equal(games.source.url, 'https://github.com/tuklusan/game-and-watch-zx-spectrum');
+assert.deepEqual(catalogue.images.filter(image => image !== games).map(image => image.path),
+  [...expected].filter(path => path !== games.path).sort(), 'Existing disk ordering must be retained');
 assert.equal(catalogue.images.filter(image => image.root).length, expected.filter(path => !path.includes('/')).length);
 for (const path of ['ZX-audiobook-IMA-ADPCM-direct-test.trd', 'ZX-audiobook-IMA3-compact-tables.trd',
   'ZX-music-Entertainer-IMA3.trd', 'ZX-music-Sea-Foam-RAM-auto.trd']) {
