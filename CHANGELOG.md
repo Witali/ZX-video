@@ -1,5 +1,22 @@
 # Changelog and optimization experiments
 
+## 2026-11-28 — Import the final Elektronika menu font revision
+
+- **Objective/input:** Replace the unpublished pause release below with the
+  user-approved `elektronika-menu.trd`, 655,360 bytes, SHA-256
+  `f5845fdd2bf0c8f61c454be36dbbd7c633124ebf90d4d58036df11e4e9078167`.
+- **Change:** Copy the immutable source artifact into Git LFS as the
+  user-requested `elektronika.trd`. Its menu and
+  pause font uses a one-pixel uppercase T/Т stem; game logic, timing,
+  sound and control maps retain the earlier release's behavior.
+- **Verification:** The source hash-bound gate confirms font/display-only
+  changes in all 19 payloads, 57 native variant/model checks, fresh real
+  Fuse 48K/128K menu boots and CLASSIC Nu Pogodi/Basketbol pause checks.
+  The source privacy scan covers all 48 files and 19 decompressed games.
+- **Decision:** Use this final image for the pending site integration;
+  retain the earlier full-game qualification as an explicitly identified
+  baseline in the [release record](games/elektronika/release.json).
+
 ## 2026-11-28 — Import the verified Elektronika game disk
 
 - **Objective:** Publish the approved Game_and_Watch release in the online
