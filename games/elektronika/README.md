@@ -18,6 +18,9 @@ The original TZX emulator and artwork are by **SANYALnet Labs (tuklusan)** in
 [game-and-watch-zx-spectrum](https://github.com/tuklusan/game-and-watch-zx-spectrum),
 [MIT license](../../web/vendor/elektronika-LICENSE.txt), pinned at
 `843e5a02708b1c25b06fb2a45a7288980a027bcb`.
+That repository provides the ZX Spectrum handheld emulator, including Z80
+emulation of the original SM5A processor, LCD artwork/layouts and TZX
+magnetic-tape releases.
 This TR-DOS collection adapts those tape programs with a shared bilingual
 menu, previews, pause help and disk loading. The upstream repository is
 the source of the original emulator/layouts, rather than this collection's

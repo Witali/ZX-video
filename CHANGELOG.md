@@ -1,5 +1,17 @@
 # Changelog and optimization experiments
 
+## 2026-11-28 — Clarify the original Elektronika repository credit
+
+- **Objective/baseline:** Make the requested original-repository link and
+  description explicit in the published Elektronika details at `9fc3623e`.
+- **Change:** Credit SANYALnet Labs/tuklusan's ZX Spectrum handheld emulator,
+  including SM5A emulation, LCD layouts/artwork and TZX tape releases.
+  Distinguish our TR-DOS menu, previews, music and pause help adaptation.
+  The link goes directly to the original repository, rather than a tape file.
+- **Verification/decision:** Retain the exact final disk hash, filename,
+  position and player defaults. Catalogue build guards pass. Publish this
+  attribution clarification with the existing Pages workflow.
+
 ## 2026-11-28 — Add Elektronika to the online disk library
 
 - **Objective/baseline:** Integrate the final `elektronika.trd` into the
