@@ -1,5 +1,29 @@
 # Changelog and optimization experiments
 
+## 2026-11-30 — Promote the verified browser latency changes
+
+- **Authorization/scope:** The user approved merging the local candidate
+  into `main` and updating the existing GitHub Pages site. Integrate the
+  configurable 50–300-ms queue and the vsync scheduler with its overload
+  guard; retain 512-frame PCM, native clock/INT timing and all disk bytes.
+- **Merged verification:** Every local check in the Pages workflow passes,
+  including 1,356/1,356 pinned official Fuse instruction vectors, native
+  clock/field/scheduler, keyboard/background, buffer/filter/WASM audio,
+  WebGL, authenticated build guards and real-ROM JavaScript/WASM/Elektronika
+  integration. Reuse the measured browser/slow-host qualification below;
+  do not claim new physical latency or actual hidden-IAB coverage.
+- **Outgoing review:** Inspect all newly reachable commit/blob history,
+  metadata and the exact 278-file site artifact before pushing. No sensitive
+  data or temporary diagnostics were found. Raw traces and developer fixtures
+  are excluded from the Pages allowlist. All 251 authenticated disks are
+  unchanged, including Elektronika release SHA-256
+  `f5845fdd2bf0c8f61c454be36dbbd7c633124ebf90d4d58036df11e4e9078167`.
+- **Delivery:** Merge the qualified implementation into `main` and use the
+  existing Pages build/deploy workflow. Deployment success and live asset
+  identities must be observed before reporting the website updated. No
+  release TRD replacement or guest hot-path change is included: 0 B/0 T.
+  [Qualification and limits](web/reports/vsync-presentation/README.md).
+
 ## 2026-11-30 — Integrate vsync presentation with slow-host protection
 
 - **Objective/baseline:** Implement and test the local candidate from

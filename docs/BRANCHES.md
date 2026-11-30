@@ -2,7 +2,8 @@
 
 Snapshot taken on 2026-11-30. This inventory includes every local branch and
 remote-tracking ref currently known to this checkout. Remote-tracking tips may
-be stale. No remote refs were refreshed or checked against GitHub for this snapshot.
+be stale. Only `origin/main` was refreshed from origin on 2026-11-30 for the
+user-authorized Pages promotion; other remote refs were not refreshed.
 Descriptions use each tip commit subject and the task context available here.
 The main tip shown is the snapshot base before this catalog commit.
 
@@ -11,7 +12,7 @@ The main tip shown is the snapshot base before this catalog commit.
 | Branch | Snapshot tip | Status and purpose |
 | --- | --- | --- |
 | `codex/attribute-pattern` | `3423807c` | Retained branch tip. Publish qualified 90-second full-disk sea-foam video |
-| `codex/audio-buffer-setting` | `0f519c63` | Active local implementation of the user-configurable 50–300 ms audio queue limit; no publication |
+| `codex/audio-buffer-setting` | `0f519c63` | Merged into main on 2026-11-30; configurable 50–300 ms audio queue and retained latency research snapshot |
 | `codex/audio-snr-research` | `b8e4fe63` | Retained branch tip. Accelerate exact waveform preparation and integrate C pipeline |
 | `codex/ay-auto-mix` | `7b7a507b` | Retained branch tip. Measure lossless AY phrase dictionaries |
 | `codex/ay-spectral-transfer` | `148880bb` | Retained branch tip. Complete AY register-ramp trials and preserve measured transfer results |
@@ -39,7 +40,7 @@ The main tip shown is the snapshot base before this catalog commit.
 | `codex/flat-colour` | `6a68bf59` | Retained branch tip. Improve line-art dark fills without losing compression |
 | `codex/generic-converter` | `7aca0910` | Checked-out worktree. Measure exact two-level fragments against FAP3 ZX0 compression |
 | `codex/lossless-volume` | `81a0d630` | Checked-out worktree. Measure lossless ZX0 layouts against the three-disk budget |
-| `codex/max-latency` | `de59e9b0` | Active local study of worst-case input-to-presentation latency; retain 512-frame PCM and machine timing; no publication |
+| `codex/max-latency` | `de59e9b0` | Merged into main on 2026-11-30; retained worst-case latency investigation and reproduction fixtures |
 | `codex/music-art-extra` | `df31ec9c` | Checked-out worktree. Add Gustave and Sophie Spectrum artwork |
 | `codex/music-menu` | `928cd3b2` | Retained branch tip. Update catalogue for repaired AY and ROM menu artifact |
 | `codex/music-menu-autoplay` | `b120b135` | Retained branch tip. Verify Alicia repeated-note articulation with Fuse audio |
@@ -61,7 +62,7 @@ The main tip shown is the snapshot base before this catalog commit.
 | `codex/spectrum-wasm-profile` | `0daaf6dc` | Retained branch tip. Profile Spectrum WASM audio and disk costs |
 | `codex/streaming-zx0-player` | `5856133d` | Retained branch tip. Profile decoded reserve across complete late playback runs |
 | `codex/three-disk-quality` | `2b3b4ce7` | Checked-out worktree. Evaluate a predecoded ring with direct hidden-screen output |
-| `codex/vsync-presentation` | `1f8d6eed` | Completed local vsync presentation integration and slow-host checks; overload guard, unchanged PCM/machine timing; no merge or publication |
+| `codex/vsync-presentation` | `1f8d6eed` | Merged into main on 2026-11-30; verified vsync scheduler and overload guard; Pages promotion authorized |
 | `codex/web-latency-audit` | `3ac01564` | Active local audit of DOM input, machine scheduling, completed-field presentation and audio queues; no publication |
 | `codex/web-player` | `67b19924` | Checked-out worktree. Present both renderers on one full-frame surface |
 | `codex/ym3812-sea-foam` | `f55d7844` | Retained branch tip. Consolidate YM3812 code and experiments in a dedicated folder |
@@ -69,7 +70,7 @@ The main tip shown is the snapshot base before this catalog commit.
 | `codex/z80-codec-tricks` | `dad28f8e` | Retained branch tip. Repair encoding in retained optimization documentation |
 | `codex/zx-compressors-plan` | `4f013998` | Retained branch tip. Plan ZX Compressors repository and subtree migration |
 | `codex/zx-neural-screen` | `4233707a` | Checked-out worktree. Dither BRIGHT whites at dark silhouettes |
-| `main` | `8021e706` | Integration branch and GitHub Pages deployment source |
+| `main` | `24b96886` | Integration branch and GitHub Pages deployment source |
 
 ## Remote-tracking refs
 

@@ -6,7 +6,9 @@ uncontended 128K engine profile: 70,908 T per 20 ms, unchanged 36-T INT pulse
 and existing native IRQ epoch. There is no new contention, Leningrad timing,
 INT phase correction or physical raster model. Release guest binaries, ROM files and
 release disks are unchanged. Target player/service delta: **0 bytes, 0 T**.
-Nothing in this branch has been deployed or pushed.
+This report is the local qualification snapshot at `1f8d6eed`. Its promotion
+to `main` and the existing GitHub Pages site was authorized on 2026-11-30;
+see the corresponding promotion entry in the root changelog.
 
 ## Scheduling behavior
 
