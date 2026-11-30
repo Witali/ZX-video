@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Completed-field presentation latency</title>
+<script src="vendor/ayumi.js"></script><script src="vendor/zx-dream.js"></script>
+<style>body{font:16px system-ui;background:#17202c;color:#eee}canvas.screen-layer{display:none}#display{width:576px;height:448px}pre{white-space:pre-wrap}</style>
+<h1>Completed-field presentation latency</h1><button id="run">Compare timer and vsync catch-up</button><pre id="result">Ready</pre><div id="display" tabindex="0"></div>
+<script type="module">
+import {SpectrumPlayer} from './emulator.js';
+const output=document.querySelector('#result'),sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+// DI; poll O via DFFEh. A/B/flags clobbered, 9000h is the previous matrix
+// bit (0 or 2); SUB 2 / SBC A,A maps it to FFh or 00h. The byte at
+// 4000h changes only on a key edge. No IRQ-dependent guest service is used.
+const kernel=[0xf3,0x31,0x00,0xf0,0x3e,0xdf,0xdb,0xfe,0xe6,0x02,0x47,
+  0x3a,0x00,0x90,0xb8,0xca,0x04,0x80,0x78,0x32,0x00,0x90,
+  0x78,0xd6,0x02,0x9f,0x32,0x00,0x40,0xc3,0x04,0x80];
+const summarize=a=>{a=a.filter(Number.isFinite).sort((x,y)=>x-y);const m=Math.floor(a.length/2);
+  return {n:a.length,median:a.length?(a.length%2?a[m]:(a[m-1]+a[m])/2):null,p95:a[Math.ceil(a.length*.95)-1]??null,max:a.at(-1)??null};};
+async function trial(mode,round){
+  const surface=document.querySelector('#display');const proto=WebGLRenderer.prototype;
+  const draw=proto.drawData,show=proto.displayLayer,raf=window.requestAnimationFrame,cancel=window.cancelAnimationFrame,load=window.loadServerFile;
+  const events=[],captures=[],submissions=[],pending=new Set();let player,active=null,record=false,maxPending=0;
+  try{
+    window.requestAnimationFrame=callback=>{let id=raf.call(window,time=>{
+      pending.delete(id);
+      // Leave ZX_Display's pending callback registered while pulsing. A newly
+      // captured field replaces its pending bank, without another rAF request.
+      if(mode==='vsync'&&player?.hw?.clock.get_running())player.hw.clock.pulse();
+      callback(time);
+    });pending.add(id);maxPending=Math.max(maxPending,pending.size);return id;};
+    window.cancelAnimationFrame=id=>{pending.delete(id);cancel.call(window,id);};
+    proto.drawData=function(layer,data,...args){
+      if(record){captures.push({host:performance.now(),t:player.hw.clock.get_tstates(),value:data[0]});
+        if(active&&data[0]===active.value&&active.capture===undefined)active.capture=performance.now();}
+      return draw.call(this,layer,data,...args);
+    };
+    proto.displayLayer=function(...args){const ret=show.apply(this,args);
+      if(record){submissions.push(performance.now());if(active?.capture!==undefined&&active.submitted===undefined)active.submitted=performance.now();}
+      return ret;
+    };
+    player=new SpectrumPlayer(surface,'wasm','wasm');
+    window.loadServerFile=async name=>{const rom=await load(name);rom.set([0xc3,0x00,0x80]);return rom;};
+    await player.initialize();window.loadServerFile=load;await player.enableAudio();player.gain.gain.value=0;
+    const h=player.hw;kernel.forEach((v,i)=>h.bus.mem_write(0x8000+i,v));
+    h.bus.mem_write(0x9000,2);h.bus.mem_write(0x4000,0);h.bus.mem_write(0x5800,7);h.bus.reset(0);
+    h.clock.run();await sleep(500);record=true;
+    for(let i=0;i<64;i++){
+      await sleep(61+((i*37+round*17)%43));
+      active={id:i,host:performance.now(),value:i%2===0?255:0};events.push(active);
+      surface.dispatchEvent(new KeyboardEvent(i%2===0?'keydown':'keyup',{code:'KeyO',bubbles:true,cancelable:true}));
+    }
+    await sleep(80);record=false;active=null;h.clock.stop();
+    const maxFieldPhaseErrorT=Math.max(...captures.map((c,i)=>Math.abs(c.t-captures[0].t-i*70908)));
+    const missed=events.filter(e=>e.submitted===undefined).map(e=>e.id);
+    return {mode,round,events,captures,submissions,maxPending,maxFieldPhaseErrorT,missed,
+      domToCanvasSubmit:summarize(events.map(e=>e.submitted-e.host)),captureToSubmit:summarize(events.map(e=>e.submitted-e.capture)),
+      hidden:document.hidden,passed:!document.hidden&&missed.length===0&&maxPending<=1&&maxFieldPhaseErrorT<=1};
+  }finally{
+    player?.hw?.clock.stop();player?.releaseKeys();if(player?.activityTimer)clearInterval(player.activityTimer);await player?.audio?.close();
+    proto.drawData=draw;proto.displayLayer=show;window.requestAnimationFrame=raf;window.cancelAnimationFrame=cancel;window.loadServerFile=load;
+    // Detach prior keyboard handlers between independent rounds.
+    const old=document.querySelector('#display'),fresh=document.createElement('div');fresh.id='display';fresh.tabIndex=0;old.replaceWith(fresh);
+  }
+}
+document.querySelector('#run').onclick=async()=>{
+  const button=document.querySelector('#run');button.disabled=true;
+  try{
+    const trials=[];
+    for(let round=0;round<3;round++)for(const mode of round%2?['vsync','timer']:['timer','vsync']){
+      output.textContent='Running '+round+' '+mode;trials.push(await trial(mode,round));
+    }
+    const aggregate={};for(const mode of ['timer','vsync']){
+      const rows=trials.filter(t=>t.mode===mode),events=rows.flatMap(t=>t.events);
+      aggregate[mode]={domToCanvasSubmit:summarize(events.map(e=>e.submitted-e.host)),captureToSubmit:summarize(events.map(e=>e.submitted-e.capture))};
+    }
+    output.textContent=JSON.stringify({date:'2026-11-30',passed:trials.every(t=>t.passed),sampleRate:44100,pcmBlockFrames:512,
+      scope:'Three alternating foreground pairs, real WASM/AY, WebGL, synthetic DOM; completed-field canvas submission, not physical scanout.',
+      aggregate,trials:trials.map(({events,captures,submissions,...r})=>({...r,nativeFrames:captures.length,presentations:submissions.length}))},null,2);
+  }catch(error){output.textContent='FAILED: '+error.stack;}
+  finally{button.disabled=false;}
+};
+</script></html>

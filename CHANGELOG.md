@@ -1,5 +1,28 @@
 # Changelog and optimization experiments
 
+## 2026-11-30 — Inspect further latency opportunities with 512-frame PCM
+
+- **Objective/baseline:** After the configurable buffer at `539c5903`, inspect
+  further browser latency opportunities while retaining the user's requested
+  512-frame PCM blocks, existing sample rate, machine profile and INT phase.
+  Reuse the separately scoped `3ac01564` audit traces without publishing them.
+- **Local experiment:** Pulse the same paced clock immediately before a
+  pending display rAF presents its latest completed field. Three alternating
+  foreground pairs use real WASM/AY/WebGL, a test-only DI guest and 64 DOM
+  edges per run; no production vendor source is changed.
+- **Measured:** Across 192 events per variant, DOM-to-canvas median/p95/max
+  is 16.80/30.80/32.50 ms versus 12.95/26.00/34.10 ms. All three medians
+  improve; the maximum does not. All 384 transitions submit, every native
+  field has zero observed phase error, and at most one display callback is
+  queued. Prior-trace derivation finds PCM-ready-to-send-enqueue p95 0.1 ms
+  in both steady trials, offering no large measured pre-send delay to remove.
+- **Decision/limits:** Retain the reviewable prototype and report locally;
+  require full pixel/bank/background and real-workload differential checks
+  before promotion. Worker isolation and muted-AY work are hypotheses with
+  no claimed gain. No block reduction, production timing change, deployment
+  or disk replacement occurs. Target hot-path delta is 0 B/0 T.
+  [Evidence and priorities](web/reports/latency-next/README.md).
+
 ## 2026-11-30 — Make the web audio queue configurable from 50 to 300 ms
 
 - **Objective/baseline:** Implement the requested buffer setting on
