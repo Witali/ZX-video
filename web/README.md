@@ -251,6 +251,13 @@ during that interval to read the default multimedia endpoint's peak meters.
 
 ### Audio filter settings
 
+**Settings → Audio buffer limit** selects 50–300 ms (default 100 ms), applies
+during playback and is saved locally and in the URL's `buffer` parameter.
+It limits queued PCM rather than adding a fixed delay; output-device latency
+is additional. Lower limits discard old sound sooner after a stall. On
+overflow the queue retains the newest one third of the selected duration.
+[Behavior, browser checks and reproduction](reports/audio-buffer/README.md).
+
 **Settings → Audio low-pass filter** selects 5, 10, 15 or 20 kHz; the
 default is 20 kHz. The preference is retained locally and in the URL's
 `lpf` parameter (Hz). An explicit URL value takes priority. Switching during

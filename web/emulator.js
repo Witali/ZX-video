@@ -1,6 +1,7 @@
 /* global ZX_Bus, ZX_Clock, ZX_Z80, ZX_ROM, ZX_RAM, ZX_Display, ZX_Keyboard,
   ZX_Floppy, ZX_BetaDisk, ZX_PortFE, ZX_Port7FFD, ZX_PSG */
 import { LOWPASS_CUTOFFS, RcLowpassBank } from './audio-filter.js';
+import { DEFAULT_AUDIO_BUFFER_MS, isAudioBufferMs } from './audio-buffer.js';
 // Small adapter around pinned ZX-Dream. No upstream UI, PHP server or CDN.
 window.ZXContext = { debugMode: false };
 window.loadServerFile = async name => {
@@ -18,6 +19,7 @@ export class SpectrumPlayer {
     this.audio = null;
     this.muted = false;
     this.lowpassCutoff = 20000;
+    this.audioBufferMs = DEFAULT_AUDIO_BUFFER_MS;
     this.playInBackground = true;
     this.rendererPreference = 'webgl';
     this.activeRenderer = 'webgl';
@@ -162,7 +164,8 @@ export class SpectrumPlayer {
       const audio = new Audio({ sampleRate: 44100 });
       try {
         await audio.audioWorklet.addModule(new URL('audio-worklet.js', import.meta.url));
-        const output = new AudioWorkletNode(audio, 'spectrum-audio', { outputChannelCount: [2] });
+        const output = new AudioWorkletNode(audio, 'spectrum-audio', { outputChannelCount: [2],
+          processorOptions: { bufferMs: this.audioBufferMs } });
         // Audio rendering keeps a steady cadence when browser timers are
         // throttled in a hidden tab, including while the output is muted.
         output.port.onmessage = ({ data }) => {
@@ -193,6 +196,11 @@ export class SpectrumPlayer {
     this.output?.port.postMessage({ clear: true });
   }
   setMuted(muted) { this.muted = muted; if (this.gain) this.gain.gain.value = muted ? 0 : 1; }
+  setAudioBufferMs(value) {
+    if (!isAudioBufferMs(value)) throw new RangeError('Audio buffer must be an integer from 50 to 300 ms');
+    this.audioBufferMs = value;
+    this.output?.port.postMessage({ bufferMs: value });
+  }
   setPlayInBackground(enabled) {
     this.playInBackground = !!enabled;
     this.updateBackgroundClock();

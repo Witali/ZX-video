@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
+import { DEFAULT_AUDIO_BUFFER_MS, isAudioBufferMs } from '../audio-buffer.js';
 const source = fs.readFileSync('web/app.js', 'utf8').replace(/^import .*;\r?\n/gm, '');
 async function fixture(saved, blocked = false, query = '') {
   const fields = new Map();
@@ -18,11 +19,11 @@ async function fixture(saved, blocked = false, query = '') {
   class Player {
     calls=[]; running=false;
     constructor(container, cpu, ay) { this.backends = [cpu, ay]; }
-    setRenderer(){} setLowpassCutoff(){} setPlayInBackground(v){this.background=v;} async enableAudio(){} async initialize(){}
+    setRenderer(){} setLowpassCutoff(){} setAudioBufferMs(){} setPlayInBackground(v){this.background=v;} async enableAudio(){} async initialize(){}
     mount(){this.running=true;} pause(value){this.calls.push(value);this.running=!value;}
   }
   const context = vm.createContext({document, SpectrumPlayer:Player, keepPhysicalPixelScale(){},
-    LOWPASS_CUTOFFS:[5000,10000,15000,20000], URL, Uint8Array, console,
+    LOWPASS_CUTOFFS:[5000,10000,15000,20000], DEFAULT_AUDIO_BUFFER_MS, isAudioBufferMs, URL, Uint8Array, console,
     location:{href:'http://localhost/' + query}, history:{replaceState(){}},
     localStorage:{getItem(key){if(blocked)throw Error('blocked');return key==='zx-video.play-in-background'?saved:null;},
       setItem(key,value){if(blocked)throw Error('blocked');writes.set(key,value);}},
@@ -52,11 +53,11 @@ const blocked=await fixture(null,true);await blocked.load();blocked.hidden(true)
 blocked.setting(false);assert.equal(blocked.app.player.running,false,'In-memory preference works without storage');
 const html=fs.readFileSync('web/index.html','utf8');assert.match(html,/id="play-in-background" type="checkbox" checked/);
 let Processor;
-const worklet=vm.createContext({sampleRate:44100,AudioWorkletProcessor:class{
+const worklet=vm.createContext({sampleRate:44100,DEFAULT_AUDIO_BUFFER_MS,isAudioBufferMs,AudioWorkletProcessor:class{
   constructor(){this.port={onmessage:null,postMessage:data=>wakes.push(data)};}
 },registerProcessor(name,klass){Processor=klass;}});
 const wakes=[];
-vm.runInContext(fs.readFileSync('web/audio-worklet.js','utf8'),worklet);
+vm.runInContext(fs.readFileSync('web/audio-worklet.js','utf8').replace(/^import .*;\r?\n/gm,''),worklet);
 const processor=new Processor();
 const quantum=()=>processor.process([],[[new Float32Array(128),new Float32Array(128)]]);
 for(let i=0;i<40;i++)quantum();assert.equal(wakes.length,0);

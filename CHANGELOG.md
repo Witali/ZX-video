@@ -1,5 +1,29 @@
 # Changelog and optimization experiments
 
+## 2026-11-30 — Make the web audio queue configurable from 50 to 300 ms
+
+- **Objective/baseline:** Implement the requested buffer setting on
+  `49e5ed12`. The previous Worklet overflow threshold/retained tail was
+  12/4 packets (~139.32/46.44 ms at 44.1 kHz). Retain the guest, disks,
+  shared machine clock and synthesis output.
+- **Change:** Add a live Settings slider, default 100 ms, with local storage
+  and URL priority. Count actual queued PCM frames, including partial
+  packets, at the AudioContext sample rate; overflow/shrink retains the
+  newest one third of the chosen duration. Include the shared settings
+  module in the explicit build allowlist and the checks in Pages CI.
+- **Verification:** All 251 integer settings pass at 44.1/48 kHz, including
+  stereo order, live shrinking, clear, invalid controls and preference
+  precedence. Built-in-browser endpoint/storage/URL checks, native Worklet
+  queue resizing and both output channels pass. The bounded foreground
+  WASM/ROM check renders 66,176 frames with zero missing/discarded frames.
+  Background, keyboard, RC filter and authenticated-build guards pass;
+  all 251 disks and 133 visible entries are retained.
+- **Decision/limits:** Keep the local implementation. The setting is an
+  upper queue bound, not intentional prefill or physical output latency;
+  overflow and downward resize can discard audio. Target delta is 0 B/0 T.
+  No publication, disk replacement, complete-game or movie EOF gate is
+  claimed. [Report and reproduction](web/reports/audio-buffer/README.md).
+
 ## 2026-11-28 — Clarify the original Elektronika repository credit
 
 - **Objective/baseline:** Make the requested original-repository link and
