@@ -1,6 +1,6 @@
 # Branch catalog
 
-Snapshot taken on 2026-11-29. This inventory includes every local branch and
+Snapshot taken on 2026-11-30. This inventory includes every local branch and
 remote-tracking ref currently known to this checkout. Remote-tracking tips may
 be stale. No remote refs were refreshed or checked against GitHub for this snapshot.
 Descriptions use each tip commit subject and the task context available here.
@@ -11,6 +11,7 @@ The main tip shown is the snapshot base before this catalog commit.
 | Branch | Snapshot tip | Status and purpose |
 | --- | --- | --- |
 | `codex/attribute-pattern` | `3423807c` | Retained branch tip. Publish qualified 90-second full-disk sea-foam video |
+| `codex/audio-buffer-setting` | `49e5ed12` | Active local implementation of the user-configurable 50–300 ms audio queue limit; no publication |
 | `codex/audio-snr-research` | `b8e4fe63` | Retained branch tip. Accelerate exact waveform preparation and integrate C pipeline |
 | `codex/ay-auto-mix` | `7b7a507b` | Retained branch tip. Measure lossless AY phrase dictionaries |
 | `codex/ay-spectral-transfer` | `148880bb` | Retained branch tip. Complete AY register-ramp trials and preserve measured transfer results |
@@ -59,14 +60,14 @@ The main tip shown is the snapshot base before this catalog commit.
 | `codex/spectrum-wasm-profile` | `0daaf6dc` | Retained branch tip. Profile Spectrum WASM audio and disk costs |
 | `codex/streaming-zx0-player` | `5856133d` | Retained branch tip. Profile decoded reserve across complete late playback runs |
 | `codex/three-disk-quality` | `2b3b4ce7` | Checked-out worktree. Evaluate a predecoded ring with direct hidden-screen output |
-| `codex/web-latency-audit` | `dbf139e0` | Active local audit of DOM input, machine scheduling, completed-field presentation and audio queues; no publication |
+| `codex/web-latency-audit` | `3ac01564` | Active local audit of DOM input, machine scheduling, completed-field presentation and audio queues; no publication |
 | `codex/web-player` | `67b19924` | Checked-out worktree. Present both renderers on one full-frame surface |
 | `codex/ym3812-sea-foam` | `f55d7844` | Retained branch tip. Consolidate YM3812 code and experiments in a dedicated folder |
 | `codex/ym3812-speech` | `0928aa34` | Retained branch tip. Smooth YM3812 frame transitions with real register ramps |
 | `codex/z80-codec-tricks` | `dad28f8e` | Retained branch tip. Repair encoding in retained optimization documentation |
 | `codex/zx-compressors-plan` | `4f013998` | Retained branch tip. Plan ZX Compressors repository and subtree migration |
 | `codex/zx-neural-screen` | `4233707a` | Checked-out worktree. Dither BRIGHT whites at dark silhouettes |
-| `main` | `dbf139e0` | Integration branch and GitHub Pages deployment source |
+| `main` | `49e5ed12` | Integration branch and GitHub Pages deployment source |
 
 ## Remote-tracking refs
 
