@@ -1,5 +1,37 @@
 # Changelog and optimization experiments
 
+## 2026-11-30 — Study maximum input-to-presentation latency
+
+- **Objective/baseline:** Reduce the observed browser tail after `0f519c63`,
+  retaining 512-frame PCM, the 128K 70,908-T/20-ms clock, 36-T INT and the
+  user-selected uncontended model. Do not publish or change release disks.
+- **Bounded experiment:** Compare timer, pending-rAF pulse, continuous rAF,
+  aligned timer, aligned pending-rAF and aligned continuous pulse-and-flush.
+  Startup alignment changes only the stopped host epoch. The final isolated
+  suite has three rotated/reversed rounds, 96 DOM edges per policy per
+  round: 1,728 events with all one-ms bins covered in the 40-ms joint cycle.
+- **Measured:** Original versus combined candidate maximum is 32.8/28.4 ms,
+  p99 32.6/27.9 ms; counts above 30 ms are 21/0 out of 288 per policy.
+  Every round's maximum improves. Alignment-only/pending-only controls
+  retain worse tails. All transitions submit with at most one pending
+  display callback, zero native recurring-field phase error and the same
+  21-T native epoch remainder. No PCM packet is resized/discarded; bounded
+  worklet underruns remain (384/256 unavailable frames in original/combined).
+- **Independent check:** Actual clock/display with a four-T polling CPU
+  reproduces the missed-vsync case: aligned pending/timer 31.28 ms versus
+  combined 26.62 ms over a complete ideal 75-Hz joint-phase sweep. All
+  325 native field timestamps match across the six policies.
+- **Evidence correction:** Initial chained timers left phase holes. A later
+  run's filenames were reused by a second completed tab, overwriting some
+  legacy reports. Preserve superseded aggregates/checkpoints explicitly;
+  do not reconstruct lost observations or mix them into the final result.
+  Unique suite IDs and exclusive file creation now protect raw evidence.
+- **Decision/limits:** Retain the combined local prototype for production
+  qualification. Observed sample maxima are not hard bounds; OS input,
+  physical scanout, full-game/moving-bank/audio and EOF checks remain outside
+  this study. No production, INT/raster phase, disk or site change is made;
+  target delta is 0 B/0 T. [Report and reproduction](web/reports/max-latency/README.md).
+
 ## 2026-11-30 — Inspect further latency opportunities with 512-frame PCM
 
 - **Objective/baseline:** After the configurable buffer at `539c5903`, inspect
