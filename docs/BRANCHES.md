@@ -11,7 +11,7 @@ The main tip shown is the snapshot base before this catalog commit.
 | Branch | Snapshot tip | Status and purpose |
 | --- | --- | --- |
 | `codex/attribute-pattern` | `3423807c` | Retained branch tip. Publish qualified 90-second full-disk sea-foam video |
-| `codex/audio-buffer-setting` | `49e5ed12` | Active local implementation of the user-configurable 50–300 ms audio queue limit; no publication |
+| `codex/audio-buffer-setting` | `0f519c63` | Active local implementation of the user-configurable 50–300 ms audio queue limit; no publication |
 | `codex/audio-snr-research` | `b8e4fe63` | Retained branch tip. Accelerate exact waveform preparation and integrate C pipeline |
 | `codex/ay-auto-mix` | `7b7a507b` | Retained branch tip. Measure lossless AY phrase dictionaries |
 | `codex/ay-spectral-transfer` | `148880bb` | Retained branch tip. Complete AY register-ramp trials and preserve measured transfer results |
@@ -39,6 +39,7 @@ The main tip shown is the snapshot base before this catalog commit.
 | `codex/flat-colour` | `6a68bf59` | Retained branch tip. Improve line-art dark fills without losing compression |
 | `codex/generic-converter` | `7aca0910` | Checked-out worktree. Measure exact two-level fragments against FAP3 ZX0 compression |
 | `codex/lossless-volume` | `81a0d630` | Checked-out worktree. Measure lossless ZX0 layouts against the three-disk budget |
+| `codex/max-latency` | `0f519c63` | Active local study of worst-case input-to-presentation latency; retain 512-frame PCM and machine timing; no publication |
 | `codex/music-art-extra` | `df31ec9c` | Checked-out worktree. Add Gustave and Sophie Spectrum artwork |
 | `codex/music-menu` | `928cd3b2` | Retained branch tip. Update catalogue for repaired AY and ROM menu artifact |
 | `codex/music-menu-autoplay` | `b120b135` | Retained branch tip. Verify Alicia repeated-note articulation with Fuse audio |
@@ -67,7 +68,7 @@ The main tip shown is the snapshot base before this catalog commit.
 | `codex/z80-codec-tricks` | `dad28f8e` | Retained branch tip. Repair encoding in retained optimization documentation |
 | `codex/zx-compressors-plan` | `4f013998` | Retained branch tip. Plan ZX Compressors repository and subtree migration |
 | `codex/zx-neural-screen` | `4233707a` | Checked-out worktree. Dither BRIGHT whites at dark silhouettes |
-| `main` | `49e5ed12` | Integration branch and GitHub Pages deployment source |
+| `main` | `d95d3032` | Integration branch and GitHub Pages deployment source |
 
 ## Remote-tracking refs
 
