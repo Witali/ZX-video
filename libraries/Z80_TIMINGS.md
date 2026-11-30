@@ -203,3 +203,91 @@ ordinary byte pair. Never emit `LDI; LDIR` for N=1: the LDIR starts at BC=0.
 Include selectors, joins, self-modification and synchronization in the full
 comparison. Sum path frequencies on unchanged real blocks and record slower
 cases; a cheaper primitive alone does not prove a faster decoder.
+
+## Measured memory-bit and dead-tail recipes
+
+Added 2026-11-30 from the Elektronika SM5A interpreter audit. These are
+uncontended native Z80 snippet measurements, using the same scope as the tables
+above. They establish component costs and applicability conditions, not a
+whole-game speedup or a qualified change to the ZX Video player.
+
+### Update a memory bit when the accumulator and produced flags are dead
+
+```asm
+; Before: update bit 2; the resulting A and flags must not be needed later.
+    LD A,(HL)
+    AND $FB
+    LD (HL),A
+
+; After: identical memory update, with the original A and flags preserved.
+    RES 2,(HL)
+```
+
+The read/AND/write sequence is **21 T / 4 B**; `RES 2,(HL)` is **15 T / 2 B**:
+save **6 T / 2 B**. For setting a bit, replace the AND with `OR $04` and use
+`SET 2,(HL)` for the same costs. HL and unrelated memory are unchanged.
+
+This is not an AF-equivalent replacement. AND/OR overwrite A and flags;
+SET/RES preserve them. Require the old result in A and every old produced flag
+to be dead on all following paths. A guest carry stored separately in emulator
+memory does not by itself prove that the host Z80 flags are dead.
+
+For a test used only by the following Z/NZ branch:
+
+```asm
+; Before: A and all flags except the tested Z result are dead.
+    LD A,(HL)
+    AND $04
+    JP Z,bit_clear
+
+; After: same branch decision; BIT preserves incoming C, unlike AND.
+    BIT 2,(HL)
+    JP Z,bit_clear
+```
+
+Including the unchanged JP, this is **24 T / 6 B -> 22 T / 5 B**: save
+**2 T / 1 B**. The audit checked all 256 byte values for bits 0..3, including
+memory equivalence for SET/RES and the Z result for BIT. It did not qualify
+other live flags, complete handlers, interrupts or surrounding adapters.
+
+### Remove dead work before an unconditional continuation
+
+| Original tail | Original T / B | Replacement | New T / B | Saved T / B |
+| --- | ---: | --- | ---: | ---: |
+| `INC HL; JP next` | 16 / 4 | `JP next` | 10 / 3 | 6 / 1 |
+| `LD A,0; JP next` | 17 / 5 | `JP next` | 10 / 3 | 7 / 2 |
+| `INC HL; LD A,0; JP next` | 23 / 6 | `JP next` | 10 / 3 | 13 / 3 |
+
+Both removed instructions preserve flags. Prove that the continuation replaces
+A/HL before any use, including service calls and other reachable entrances.
+Keep externally addressed labels, branch targets and fixed-layout operands
+valid. Replacing the removed bytes with executed NOPs is not the saving above;
+any retained alignment fill must be unreachable on the optimized path.
+
+For the conditional branch variant, use the already-derived
+[frequency and range rules](#frequent-optimization-arithmetic), rather than
+substituting JR globally. In a real-time sound loop, a shorter native tail also
+moves output edges unless the scheduler accounts for the changed duration.
+Preserve guest instruction cycles independently of host execution savings.
+
+### Reject shortcuts that lose the complete-path comparison
+
+- An eight-entry interleaved O/OX register-plane copy measured **208 T** for
+  its existing sequence versus **254 T** for a preserving strided LDI version:
+  **46 T slower**. The contiguous-copy LDI arithmetic above does not include
+  the address corrections and preservation needed by a strided plane. Copying
+  both planes together would change the untouched plane and is not equivalent.
+- A specific packed-table SP/RET dispatch probe measured **45 T before SP
+  restoration**, versus **44 T** for the existing split-page dispatcher. It also
+  borrowed the live interrupt stack. This rejects that probe; it does not reject
+  every SP/RET technique. In an interruptible runtime, retain a writable real
+  stack with room for CPU entry and the handler, or separately prove a complete
+  interrupt/stack ownership protocol. Do not reuse a ROM-only, DI-controlled
+  SP/RET recipe unchanged in a Spectrum player.
+
+Provenance: native snippet audit completed on 2026-11-30; the measured scope
+and unperformed whole-runtime gates are stated above.
+The separately maintained shared cookbook is
+`z80-tester/docs/Z80-COOKBOOK.md`; this section adds local recipes without
+copying that book. No library/player defaults, executable code or disk images
+are changed by this documentation update.

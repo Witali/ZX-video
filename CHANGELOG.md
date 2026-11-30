@@ -1,5 +1,26 @@
 # Changelog and optimization experiments
 
+## 2026-11-30 — Record measured memory-bit and dead-tail recipes
+
+- **Objective/baseline:** Retain the user-requested findings from the Elektronika
+  SM5A audit in the existing ZX Video timing desk reference, directly on main.
+  Keep the separately maintained z80-tester cookbook separate; avoid duplicating
+  its existing JP/JR and block-copy arithmetic.
+- **Measured scope:** Uncontended native snippets: memory SET/RES 21 -> 15 T,
+  BIT plus unchanged JP 24 -> 22 T, and dead tails 16/17/23 -> 10 T. The bit
+  probe covered all 256 byte values for bits 0..3; it checked memory results
+  and the tested Z result, not full AF equivalence. Record the rejected
+  strided-copy 208 -> 254 T and SP/RET dispatch 44 -> 45 T counterexamples.
+- **Conditions/verification:** Document A/flags liveness, public entry/layout
+  ownership, IRQ stack requirements and sound-scheduler accounting. Cross-check
+  the absolute counts against the existing instruction tables and the local
+  native snippet audit; inspect the Markdown diff/links. No new player runtime benchmark,
+  complete handler/IRQ qualification or whole-game speedup is claimed.
+- **Decision/delivery:** Retain the conditional recipes as documentation only;
+  target player/library hot-path delta is 0 B / 0 T. No disk, site asset,
+  deployment workflow or library default changes.
+  [Recipes and source evidence](libraries/Z80_TIMINGS.md#measured-memory-bit-and-dead-tail-recipes).
+
 ## 2026-11-30 — Promote the verified browser latency changes
 
 - **Authorization/scope:** The user approved merging the local candidate
