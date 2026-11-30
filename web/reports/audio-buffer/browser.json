@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-30",
+  "passed": true,
+  "sampleRate": 44100,
+  "baseLatency": 0.01,
+  "outputLatency": 0.04,
+  "initialBufferMs": 50,
+  "limits": [
+    { "rendered": 0, "missing": 0, "dropped": 17640, "queued": 4410, "bufferMs": 300, "queuedMs": 100 },
+    { "rendered": 0, "missing": 0, "dropped": 43365, "queued": 735, "bufferMs": 50, "queuedMs": 16.666666666666668 },
+    { "rendered": 0, "missing": 0, "dropped": 64313, "queued": 1837, "bufferMs": 125, "queuedMs": 41.65532879818594 },
+    { "rendered": 0, "missing": 0, "dropped": 86730, "queued": 1470, "bufferMs": 100, "queuedMs": 33.333333333333336 }
+  ],
+  "machinePreserved": true,
+  "foreground": { "rendered": 66176, "missing": 0, "dropped": 0 },
+  "scope": "Native AudioWorklet and WASM/ROM machine on this browser; queue and delivery checks before physical output.",
+  "uiChecks": ["default 100 ms", "Home selects 50 ms", "End selects 300 ms", "300 ms survives navigation without buffer parameter", "explicit buffer=50 overrides stored 300 ms", "settings layout inspected"],
+  "stereo": {
+    "scope": "Browser output graph before OS/device",
+    "sampleRate": 44100,
+    "destinationChannels": 2,
+    "destinationMaxChannels": 2,
+    "probes": [
+      { "name": "left", "leftRms": 0.010680890796393802, "rightRms": 0 },
+      { "name": "right", "leftRms": 0, "rightRms": 0.010643352936149592 },
+      { "name": "stereo", "leftRms": 0.01068059389425533, "rightRms": 0.010642732978473263 }
+    ],
+    "passed": true
+  }
+}

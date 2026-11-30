@@ -1,0 +1,475 @@
+{
+  "scope": "Local deterministic and browser functional checks; physical devices and actual hidden-tab visibility are not qualified.",
+  "frameScheduler": {
+    "passed": true,
+    "sha256": "a7a1f61d00fa9fca9204f2b7bfa0fa1ef98898881517f144b4796ebb7a5d66ff",
+    "cases": [
+      "single driver",
+      "same callback pulse and flush",
+      "8-ms ordinary jitter",
+      "large-debt guard",
+      "startup phase",
+      "cancel deferred start",
+      "pause flush",
+      "hidden startup",
+      "return without rephase",
+      "variable cadence",
+      "150-ms fallback",
+      "no rAF"
+    ]
+  },
+  "clock": {
+    "scope": "Shared clock scheduling with a four-T NOP CPU; not full-machine timing qualification",
+    "cases": [
+      "regular callbacks",
+      "irregular callbacks",
+      "timer and vsync pulses",
+      "long host stall",
+      "wall-clock jumps",
+      "pause and resume",
+      "audio worklet wake",
+      "paused audio wake ignored"
+    ],
+    "machineTstates": 3545400,
+    "events": {
+      "ula": 50,
+      "disk": 31249,
+      "audio": 44099
+    },
+    "identicalDeviceEventTimelines": true,
+    "coreSha256": "865c5dd3512300222756edf7e1532266335dc23af8b5ad729d35c09cc3d4d14c"
+  },
+  "completedFields": {
+    "scope": "Actual shared clock and display with a four-T CPU and recording renderer; monitor/vsync simulation, not physical scanout or raster-level ULA qualification.",
+    "coreSha256": "865c5dd3512300222756edf7e1532266335dc23af8b5ad729d35c09cc3d4d14c",
+    "cases": [
+      {
+        "externalPresentation": false,
+        "monitorHz": 50,
+        "cadence": [
+          4
+        ],
+        "hidden": false,
+        "rebind": false,
+        "nativeFrames": 50,
+        "presentations": 50,
+        "maxQueuedAnimationCallbacks": 1,
+        "forcedRedraws": 0,
+        "staleCallbackIgnored": true,
+        "capturePhaseErrorTstates": 0,
+        "maxPresentationDelayMs": 16
+      },
+      {
+        "externalPresentation": false,
+        "monitorHz": 60,
+        "cadence": [
+          4
+        ],
+        "hidden": false,
+        "rebind": false,
+        "nativeFrames": 50,
+        "presentations": 50,
+        "maxQueuedAnimationCallbacks": 1,
+        "forcedRedraws": 0,
+        "staleCallbackIgnored": true,
+        "capturePhaseErrorTstates": 0,
+        "maxPresentationDelayMs": 16.25
+      },
+      {
+        "externalPresentation": false,
+        "monitorHz": 75,
+        "cadence": [
+          4
+        ],
+        "hidden": false,
+        "rebind": false,
+        "nativeFrames": 50,
+        "presentations": 50,
+        "maxQueuedAnimationCallbacks": 1,
+        "forcedRedraws": 0,
+        "staleCallbackIgnored": true,
+        "capturePhaseErrorTstates": 0,
+        "maxPresentationDelayMs": 9.5
+      },
+      {
+        "externalPresentation": false,
+        "monitorHz": 120,
+        "cadence": [
+          4
+        ],
+        "hidden": false,
+        "rebind": false,
+        "nativeFrames": 50,
+        "presentations": 50,
+        "maxQueuedAnimationCallbacks": 1,
+        "forcedRedraws": 0,
+        "staleCallbackIgnored": true,
+        "capturePhaseErrorTstates": 0,
+        "maxPresentationDelayMs": 7.75
+      },
+      {
+        "externalPresentation": false,
+        "monitorHz": 40,
+        "cadence": [
+          4
+        ],
+        "hidden": false,
+        "rebind": false,
+        "nativeFrames": 50,
+        "presentations": 40,
+        "maxQueuedAnimationCallbacks": 1,
+        "forcedRedraws": 0,
+        "staleCallbackIgnored": true,
+        "capturePhaseErrorTstates": 0,
+        "maxPresentationDelayMs": 16
+      },
+      {
+        "externalPresentation": false,
+        "monitorHz": 60,
+        "cadence": [
+          1,
+          7,
+          3,
+          29,
+          64,
+          2,
+          17
+        ],
+        "hidden": false,
+        "rebind": false,
+        "nativeFrames": 50,
+        "presentations": 29,
+        "maxQueuedAnimationCallbacks": 1,
+        "forcedRedraws": 0,
+        "staleCallbackIgnored": true,
+        "capturePhaseErrorTstates": 0,
+        "maxPresentationDelayMs": 16.5
+      },
+      {
+        "externalPresentation": false,
+        "monitorHz": 60,
+        "cadence": [
+          4
+        ],
+        "hidden": true,
+        "rebind": false,
+        "nativeFrames": 50,
+        "presentations": 25,
+        "maxQueuedAnimationCallbacks": 1,
+        "forcedRedraws": 0,
+        "staleCallbackIgnored": true,
+        "capturePhaseErrorTstates": 0,
+        "maxPresentationDelayMs": 16.25
+      },
+      {
+        "externalPresentation": false,
+        "monitorHz": 60,
+        "cadence": [
+          4
+        ],
+        "hidden": false,
+        "rebind": true,
+        "nativeFrames": 50,
+        "presentations": 50,
+        "maxQueuedAnimationCallbacks": 1,
+        "forcedRedraws": 1,
+        "staleCallbackIgnored": true,
+        "capturePhaseErrorTstates": 0,
+        "maxPresentationDelayMs": 16.25
+      },
+      {
+        "externalPresentation": true,
+        "monitorHz": 50,
+        "cadence": [
+          4
+        ],
+        "hidden": false,
+        "rebind": false,
+        "nativeFrames": 50,
+        "presentations": 50,
+        "maxQueuedAnimationCallbacks": 0,
+        "forcedRedraws": 0,
+        "staleCallbackIgnored": true,
+        "capturePhaseErrorTstates": 0,
+        "maxPresentationDelayMs": 16
+      },
+      {
+        "externalPresentation": true,
+        "monitorHz": 60,
+        "cadence": [
+          4
+        ],
+        "hidden": false,
+        "rebind": false,
+        "nativeFrames": 50,
+        "presentations": 50,
+        "maxQueuedAnimationCallbacks": 0,
+        "forcedRedraws": 0,
+        "staleCallbackIgnored": true,
+        "capturePhaseErrorTstates": 0,
+        "maxPresentationDelayMs": 12.75
+      },
+      {
+        "externalPresentation": true,
+        "monitorHz": 75,
+        "cadence": [
+          4
+        ],
+        "hidden": false,
+        "rebind": false,
+        "nativeFrames": 50,
+        "presentations": 50,
+        "maxQueuedAnimationCallbacks": 0,
+        "forcedRedraws": 0,
+        "staleCallbackIgnored": true,
+        "capturePhaseErrorTstates": 0,
+        "maxPresentationDelayMs": 9.5
+      },
+      {
+        "externalPresentation": true,
+        "monitorHz": 120,
+        "cadence": [
+          4
+        ],
+        "hidden": false,
+        "rebind": false,
+        "nativeFrames": 50,
+        "presentations": 50,
+        "maxQueuedAnimationCallbacks": 0,
+        "forcedRedraws": 0,
+        "staleCallbackIgnored": true,
+        "capturePhaseErrorTstates": 0,
+        "maxPresentationDelayMs": 4.5
+      },
+      {
+        "externalPresentation": true,
+        "monitorHz": 40,
+        "cadence": [
+          4
+        ],
+        "hidden": false,
+        "rebind": false,
+        "nativeFrames": 50,
+        "presentations": 40,
+        "maxQueuedAnimationCallbacks": 0,
+        "forcedRedraws": 0,
+        "staleCallbackIgnored": true,
+        "capturePhaseErrorTstates": 0,
+        "maxPresentationDelayMs": 16
+      },
+      {
+        "externalPresentation": true,
+        "monitorHz": 60,
+        "cadence": [
+          1,
+          7,
+          3,
+          29,
+          64,
+          2,
+          17
+        ],
+        "hidden": false,
+        "rebind": false,
+        "nativeFrames": 50,
+        "presentations": 50,
+        "maxQueuedAnimationCallbacks": 0,
+        "forcedRedraws": 0,
+        "staleCallbackIgnored": true,
+        "capturePhaseErrorTstates": 0,
+        "maxPresentationDelayMs": 15.75
+      },
+      {
+        "externalPresentation": true,
+        "monitorHz": 60,
+        "cadence": [
+          4
+        ],
+        "hidden": true,
+        "rebind": false,
+        "nativeFrames": 50,
+        "presentations": 26,
+        "maxQueuedAnimationCallbacks": 0,
+        "forcedRedraws": 0,
+        "staleCallbackIgnored": true,
+        "capturePhaseErrorTstates": 0,
+        "maxPresentationDelayMs": 16
+      },
+      {
+        "externalPresentation": true,
+        "monitorHz": 60,
+        "cadence": [
+          4
+        ],
+        "hidden": false,
+        "rebind": true,
+        "nativeFrames": 50,
+        "presentations": 50,
+        "maxQueuedAnimationCallbacks": 0,
+        "forcedRedraws": 1,
+        "staleCallbackIgnored": true,
+        "capturePhaseErrorTstates": 0,
+        "maxPresentationDelayMs": 12.75
+      }
+    ],
+    "passed": true,
+    "pendingBorderSurvivesPresentationModeChange": true
+  },
+  "browserPixels": {
+    "contexts": [
+      "Canvas 2D / WebGL 2",
+      "Canvas 2D / forced WebGL 1"
+    ],
+    "perContext": {
+      "patterns": 16,
+      "comparedBytes": 16515072,
+      "mismatchedBytes": 0,
+      "scanlineRows": 192,
+      "banks": [
+        5,
+        7
+      ],
+      "comparedRasterPixels": 1769472,
+      "mismatchedRasterPixels": 0,
+      "seamPixels": 1161216,
+      "seamMismatches": 0,
+      "borderOnlyPixels": 1161216,
+      "borderOnlyMismatches": 0,
+      "bankFlipBytes": 4644864,
+      "bankFlipMismatches": 0,
+      "fullscreenBorderPixels": 13065872,
+      "fullscreenRasterPixels": 3145728,
+      "fullscreenSizes": [
+        [
+          960,
+          540
+        ],
+        [
+          540,
+          960
+        ],
+        [
+          887,
+          613
+        ],
+        [
+          576,
+          448
+        ]
+      ],
+      "liveSwitchPreservesMemoryCpuDisk": true,
+      "visibleAndHiddenBankContextLossRecovery": true,
+      "unavailableWebglFallback": true
+    },
+    "passed": true
+  },
+  "browserLifecycle": {
+    "pauseStable": true,
+    "cancelledStartStable": true,
+    "pausedRendererSwitchStable": true,
+    "keyRepeatAndBlurRelease": true,
+    "actualVisibility": {
+      "qualified": false,
+      "attempts": [
+        "IAB tab switch",
+        "IAB browser panel hide/show"
+      ],
+      "observedHidden": false,
+      "reason": "document.hidden stayed false in this environment; both observation attempts are not hidden-tab passes."
+    }
+  },
+  "realRom": {
+    "music": {
+      "scope": "67.2 s, real ROM/TRD/AY, deterministic clock, headless display, no physical audio or GPU timing",
+      "emulatedMs": 67200,
+      "diskSha256": "fd8868220ad6e9f429fc367a9887a446adfccc9c230caa94f37b8805a5046db4",
+      "identity": {
+        "firstSoundT": 72774441,
+        "coldWrites": 1959,
+        "aySha256": "36753b94ae38f3834586d9fc50c6b0c17c362e5f0a402d1644b246478a34b5e4",
+        "frames": 3360,
+        "frameHz": 50,
+        "maxFrameErrorT": 0,
+        "pcmPackets": 5788,
+        "pcmSha256": "a45e94cdd310d4de23dcc9dc024abd8cde952c425af1f99290324ecf32fd25f9",
+        "menuSha256": "edf1a786061f0235ae8be2ed81d2eebfb38181fc6e0c4b8e2ecef421b622f579",
+        "screens": [
+          "88b159e7277468d9ab1b4fa375da1b0f837b89fd0c5538b07ff48d07c21ef588",
+          "3ecb2d04f89e2be3f2c1373e3963c9e86cc2386101f436c73fd3ac9f538ea949",
+          "2f45b93523b4b75a07ed9ff90c7bd51a194ddc4161669cf4c0b1f43791a37102"
+        ],
+        "excerpts": [
+          {
+            "name": "Lumiere",
+            "firstPacket": 5211,
+            "endPacket": 5478,
+            "samples": 136704,
+            "rms": [
+              0.08953346388640795,
+              0.09673081587954645
+            ]
+          },
+          {
+            "name": "Alicia",
+            "firstPacket": 5521,
+            "endPacket": 5788,
+            "samples": 136704,
+            "rms": [
+              0.07535169443868187,
+              0.10124907676975559
+            ]
+          }
+        ]
+      }
+    },
+    "elektronika": {
+      "diskSha256": "f5845fdd2bf0c8f61c454be36dbbd7c633124ebf90d4d58036df11e4e9078167",
+      "emulatedMs": 32340,
+      "menuMs": 11700,
+      "gameMs": 21320,
+      "menuSha256": "7df21887bc9575d9899e122387e08630a3f84afa2e0b92605162fa7e3320d671",
+      "pausedScreen": "b4905de2d6a6f48d572b9489445b526620558f873794ad80b6ffda479d5120f9",
+      "resumedScreen": "96fad4b9199b8b7bdabae1bc8e9bbf101d0cc1ae9347fe75b00c788db8a59f67",
+      "activeFrames": 50,
+      "pcm": {
+        "packets": 2785,
+        "left": 269.26750099804974,
+        "right": 128.08398552633847
+      },
+      "matrixChecks": [
+        "language L",
+        "cursor Down/Up",
+        "Enter launch",
+        "Space pause",
+        "Space resume",
+        "Enter reset",
+        "0 menu return"
+      ],
+      "nativeFields": 1617,
+      "scope": "Real WASM Z80, ROM, Beta Disk, AY and physical matrix port values for the default CLASSIC Nu Pogodi variant."
+    }
+  },
+  "otherChecks": [
+    "CPU slice exact bus/device traces",
+    "WASM beeper and AY exact packet/reset checks",
+    "keyboard shared matrix holds/repeat/blur",
+    "all 251 audio limits at 44.1/48 kHz",
+    "background app policy",
+    "RC low-pass stability",
+    "WebGL vertices and uploads",
+    "authenticated build and archive guards"
+  ],
+  "browserPlayerSmoke": {
+    "cpu": "wasm",
+    "ay": "wasm",
+    "renderer": "webgl",
+    "disk": "elektronika.trd",
+    "audioBuffer": {
+      "min": 50,
+      "max": 300,
+      "value": 100
+    },
+    "playAndPauseControls": true,
+    "previewLeftPaused": true
+  }
+}

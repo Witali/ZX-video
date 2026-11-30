@@ -50,6 +50,7 @@ function run(cadence, jumpWallClock = false, pause = false, audioWake = false) {
 const baseline = run([4]);
 const cases = [
   ['irregular callbacks', run([1, 7, 3, 29, 64, 2, 17])],
+  ['timer and vsync pulses', run([4, 4, 4, 1.333, 2.667, 4, 4, 2.666, 1.334])],
   ['long host stall', run([4, 4, 4, 700])],
   ['wall-clock jumps', run([4], true)],
   ['pause and resume', run([4], false, true)],

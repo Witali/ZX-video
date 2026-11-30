@@ -70,7 +70,7 @@ async function copyTree(from, to) {
   }
 }
 await mkdir(output, { recursive: true });
-for (const name of ['index.html', 'favicon.svg', 'styles.css', 'app.js', 'emulator.js', 'audio-worklet.js', 'audio-filter.js', 'display-scale.js', 'wasm-cpu.js']) {
+for (const name of ['index.html', 'favicon.svg', 'styles.css', 'app.js', 'emulator.js', 'frame-scheduler.js', 'audio-worklet.js', 'audio-filter.js', 'audio-buffer.js', 'display-scale.js', 'wasm-cpu.js']) {
   await copyFile(join(source, name), join(output, name));
 }
 await copyTree(join(source, 'vendor'), join(output, 'vendor'));

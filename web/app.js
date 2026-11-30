@@ -1,6 +1,7 @@
 import { SpectrumPlayer } from './emulator.js';
 import { keepPhysicalPixelScale } from './display-scale.js';
 import { LOWPASS_CUTOFFS } from './audio-filter.js';
+import { DEFAULT_AUDIO_BUFFER_MS, isAudioBufferMs } from './audio-buffer.js';
 const $ = id => document.getElementById(id);
 const parameters = new URL(location.href).searchParams;
 const cpuBackend = parameters.get('cpu') === 'js' ? 'js' : 'wasm';
@@ -59,6 +60,30 @@ $('lowpass').addEventListener('change', () => {
   try { localStorage.setItem('zx-video.lowpass', String(cutoff)); } catch { /* Optional preference storage. */ }
   const url = new URL(location.href);
   url.searchParams.set('lpf', String(cutoff));
+  history.replaceState(null, '', url);
+});
+let audioBufferMs = Number(parameters.get('buffer'));
+if (!isAudioBufferMs(audioBufferMs)) {
+  audioBufferMs = DEFAULT_AUDIO_BUFFER_MS;
+  try {
+    const saved = Number(localStorage.getItem('zx-video.audio-buffer'));
+    if (isAudioBufferMs(saved)) audioBufferMs = saved;
+  } catch { /* The default remains available without browser storage. */ }
+}
+$('audio-buffer').value = String(audioBufferMs);
+function applyAudioBuffer() {
+  const value = Number($('audio-buffer').value);
+  player.setAudioBufferMs(value);
+  $('audio-buffer-value').textContent = `${value} ms`;
+}
+applyAudioBuffer();
+$('audio-buffer').addEventListener('input', applyAudioBuffer);
+$('audio-buffer').addEventListener('change', () => {
+  applyAudioBuffer();
+  const value = $('audio-buffer').value;
+  try { localStorage.setItem('zx-video.audio-buffer', value); } catch { /* Optional preference storage. */ }
+  const url = new URL(location.href);
+  url.searchParams.set('buffer', value);
   history.replaceState(null, '', url);
 });
 function controls() {

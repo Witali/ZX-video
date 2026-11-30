@@ -5,9 +5,9 @@ import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 const source=fs.readFileSync('web/vendor/zx-dream.js','utf8');
-function run(hz,cadence=[4],hidden=false,rebind=false){
+function run(hz,cadence=[4],hidden=false,rebind=false,external=false){
   const context=vm.createContext({});vm.runInContext(source,context);
-  Object.assign(context,{hz,cadence,hidden,rebind});
+  Object.assign(context,{hz,cadence,hidden,rebind,external});
   return JSON.parse(JSON.stringify(vm.runInContext(`(function(){
     var now=0,hostTick,rafId=0,pending=new Map(),maxPending=0,frames=[],presented=[],irq=[],forced=0;
     var field=0,inField=false,force=false,rebound=false,staleIgnored=true,current=null,lastColor=[0,0,0,255];
@@ -40,7 +40,7 @@ function run(hz,cadence=[4],hidden=false,rebind=false){
     var display=new ZX_Display();display.connect(bus,clock);bus.opt('SEMICOLORS',true);
     bus.on_var_write((name,value)=>{if(value)inField=false;},'intrq');
     bus.opt('RENDERING_PARAMS',{scale:1,scaleType:1,rendererType:0,renderOnAnimationFrame:true});
-    display.bind([]);clock.run();
+    display.bind([]);display.set_external_presentation(external);clock.run();
     var tickIndex=0,nextTick=cadence[0],vsync=1,period=1000/hz;
     for(now=0;now<=1000;now+=.25){
       if(now>=nextTick){hostTick();nextTick+=cadence[++tickIndex%cadence.length];}
@@ -52,20 +52,24 @@ function run(hz,cadence=[4],hidden=false,rebind=false){
       }
       if(now>=vsync*period){
         vsync++;
-        if(!hidden||now<300||now>=800){var tasks=[...pending.values()];pending.clear();tasks.forEach(fn=>fn(now));}
+        if(!hidden||now<300||now>=800){
+          if(external){clock.pulse();display.present_pending();}
+          var tasks=[...pending.values()];pending.clear();tasks.forEach(fn=>fn(now));
+        }
       }
     }
     now=1000;while(clock.get_tstates()<3545400)hostTick();
+    if(external)display.present_pending();
     var tasks=[...pending.values()];pending.clear();tasks.forEach(fn=>fn(now));clock.stop();
     return{hz,frames,presented,irq,maxPending,forced,staleIgnored};
   })()`,context,{timeout:10000})));
 }
 const cases=[];
-for(const [hz,cadence,hidden,rebind]of [
+for(const external of [false,true])for(const [hz,cadence,hidden,rebind]of [
   [50,[4],false,false],[60,[4],false,false],[75,[4],false,false],[120,[4],false,false],
   [40,[4],false,false],[60,[1,7,3,29,64,2,17],false,false],[60,[4],true,false],[60,[4],false,true]
 ]){
-  const value=run(hz,cadence,hidden,rebind);
+  const value=run(hz,cadence,hidden,rebind,external);
   assert.equal(value.frames.length,50,'Exactly fifty native captures per emulated second');
   assert.deepEqual(value.frames.map(frame=>frame.t),value.irq,'Capture on IRQ, without phase delay');
   assert(value.maxPending<=1,'Never accumulate animation callbacks');
@@ -78,7 +82,7 @@ for(const [hz,cadence,hidden,rebind]of [
     assert.deepEqual(frame.border,[color&2?191:0,color&4?191:0,color&1?191:0,255],'Border belongs to the captured field');
   }
   if(!hidden&&!rebind&&cadence.length===1&&hz>=50)assert.equal(value.presented.length,50);
-  cases.push({monitorHz:hz,cadence,hidden,rebind,nativeFrames:value.frames.length,
+  cases.push({externalPresentation:external,monitorHz:hz,cadence,hidden,rebind,nativeFrames:value.frames.length,
     presentations:value.presented.length,maxQueuedAnimationCallbacks:value.maxPending,
     forcedRedraws:value.forced,staleCallbackIgnored:value.staleIgnored,
     capturePhaseErrorTstates:0,maxPresentationDelayMs:Math.max(...value.presented.filter(f=>!f.force).map(f=>f.presentHost-f.host))});

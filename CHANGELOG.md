@@ -1,5 +1,130 @@
 # Changelog and optimization experiments
 
+## 2026-11-30 — Integrate vsync presentation with slow-host protection
+
+- **Objective/baseline:** Implement and test the local candidate from
+  `de59e9b0`, including slower computers. Retain the uncontended 128K engine
+  profile, 70,908 T/20 ms, existing INT epoch/36-T pulse, normal 4-ms timer,
+  512-frame PCM blocks, disk bytes and the 50–300-ms audio setting.
+- **Change:** One foreground rAF driver pulses the shared paced clock and
+  submits completed fields in the same callback. Align only a stopped host
+  startup epoch, with bounded calibration fallback. Cancel deferred starts
+  on pause; retain immediate paused redraws and existing hidden-tab policy.
+  Above 8 ms of native clock debt, rAF presents without an extra catch-up
+  burst, leaving that work to the normal timer. No running epoch is rebased.
+- **Measured:** Three alternating pairs per renderer, 96 DOM edges/run,
+  1,152 total, cover all 40 actual joint-phase bins in every group. WebGL
+  median/p95/max is 18.75/32.30/32.90 ms baseline versus
+  14.35/26.20/28.70 ms integrated. Canvas is 18.90/31.70/43.10 versus
+  14.00/25.80/28.30 ms. All 2,317 eligible integrated native fields have
+  matching renderer submissions, zero duplicates and zero recurring phase
+  error. This measures method submission, not panel scanout.
+- **Slow-host coverage:** 24 local trials compare both policies/renderers
+  with synthetic 0.5/0.9/1.25 CPU occupancy, 8/20-ms capture cost and a
+  100-ms main-thread stall. At 0.5/0.9 and 8-ms capture cost there are no
+  missing integrated presentations. At 125% occupancy there are 56/55
+  unpresented WebGL/Canvas fields and maximum gaps 62.8/63.0 ms, comparable
+  to the baseline rather than the unguarded prototype's ~125-ms gap.
+  Overload/stalls still cause late frames, underruns and queue trimming;
+  one already pending field is 101.4 ms late after the 100-ms block. Native
+  event phase and packet sizes hold; all sampled recovery debts are below
+  0.3 ms after the 1-s recovery checkpoint. Synthetic work is not an exact
+  substitute for another machine's CPU/GPU.
+- **Intermediate outcomes:** Preserve the unguarded overload regression
+  and the overly strict 4-ms guard's missed useful vsyncs. The initial
+  Canvas probe instrumented the wrong renderer and provides no Canvas
+  timing evidence; a corrected, isolated final series supersedes it.
+- **Verification/limits:** Scheduler lifecycle/native-clock/field, CPU,
+  WASM audio, keyboard, buffer/filter/background, authenticated build,
+  real-ROM Elektronika and 67.2-s Expedition checks pass. Actual Canvas /
+  WebGL 1/2 pixel/bank/fullscreen/context recovery and pause/cancel/blur
+  checks pass. IAB switching/hiding never changed `document.hidden`, so
+  actual hidden-tab integration remains unqualified here; modeled hidden
+  tests pass. No physical input/audio/display or full-movie EOF claim.
+- **Decision:** Retain the implementation as a local reviewable candidate,
+  with explicit overload limits. No push, merge, deployment or release
+  replacement. Target hot-path delta is 0 B/0 T.
+  [Implementation, evidence and reproduction](web/reports/vsync-presentation/README.md).
+
+## 2026-11-30 — Study maximum input-to-presentation latency
+
+- **Objective/baseline:** Reduce the observed browser tail after `0f519c63`,
+  retaining 512-frame PCM, the 128K 70,908-T/20-ms clock, 36-T INT and the
+  user-selected uncontended model. Do not publish or change release disks.
+- **Bounded experiment:** Compare timer, pending-rAF pulse, continuous rAF,
+  aligned timer, aligned pending-rAF and aligned continuous pulse-and-flush.
+  Startup alignment changes only the stopped host epoch. The final isolated
+  suite has three rotated/reversed rounds, 96 DOM edges per policy per
+  round: 1,728 events with all one-ms bins covered in the 40-ms joint cycle.
+- **Measured:** Original versus combined candidate maximum is 32.8/28.4 ms,
+  p99 32.6/27.9 ms; counts above 30 ms are 21/0 out of 288 per policy.
+  Every round's maximum improves. Alignment-only/pending-only controls
+  retain worse tails. All transitions submit with at most one pending
+  display callback, zero native recurring-field phase error and the same
+  21-T native epoch remainder. No PCM packet is resized/discarded; bounded
+  worklet underruns remain (384/256 unavailable frames in original/combined).
+- **Independent check:** Actual clock/display with a four-T polling CPU
+  reproduces the missed-vsync case: aligned pending/timer 31.28 ms versus
+  combined 26.62 ms over a complete ideal 75-Hz joint-phase sweep. All
+  325 native field timestamps match across the six policies.
+- **Evidence correction:** Initial chained timers left phase holes. A later
+  run's filenames were reused by a second completed tab, overwriting some
+  legacy reports. Preserve superseded aggregates/checkpoints explicitly;
+  do not reconstruct lost observations or mix them into the final result.
+  Unique suite IDs and exclusive file creation now protect raw evidence.
+- **Decision/limits:** Retain the combined local prototype for production
+  qualification. Observed sample maxima are not hard bounds; OS input,
+  physical scanout, full-game/moving-bank/audio and EOF checks remain outside
+  this study. No production, INT/raster phase, disk or site change is made;
+  target delta is 0 B/0 T. [Report and reproduction](web/reports/max-latency/README.md).
+
+## 2026-11-30 — Inspect further latency opportunities with 512-frame PCM
+
+- **Objective/baseline:** After the configurable buffer at `539c5903`, inspect
+  further browser latency opportunities while retaining the user's requested
+  512-frame PCM blocks, existing sample rate, machine profile and INT phase.
+  Reuse the separately scoped `3ac01564` audit traces without publishing them.
+- **Local experiment:** Pulse the same paced clock immediately before a
+  pending display rAF presents its latest completed field. Three alternating
+  foreground pairs use real WASM/AY/WebGL, a test-only DI guest and 64 DOM
+  edges per run; no production vendor source is changed.
+- **Measured:** Across 192 events per variant, DOM-to-canvas median/p95/max
+  is 16.80/30.80/32.50 ms versus 12.95/26.00/34.10 ms. All three medians
+  improve; the maximum does not. All 384 transitions submit, every native
+  field has zero observed phase error, and at most one display callback is
+  queued. Prior-trace derivation finds PCM-ready-to-send-enqueue p95 0.1 ms
+  in both steady trials, offering no large measured pre-send delay to remove.
+- **Decision/limits:** Retain the reviewable prototype and report locally;
+  require full pixel/bank/background and real-workload differential checks
+  before promotion. Worker isolation and muted-AY work are hypotheses with
+  no claimed gain. No block reduction, production timing change, deployment
+  or disk replacement occurs. Target hot-path delta is 0 B/0 T.
+  [Evidence and priorities](web/reports/latency-next/README.md).
+
+## 2026-11-30 — Make the web audio queue configurable from 50 to 300 ms
+
+- **Objective/baseline:** Implement the requested buffer setting on
+  `49e5ed12`. The previous Worklet overflow threshold/retained tail was
+  12/4 packets (~139.32/46.44 ms at 44.1 kHz). Retain the guest, disks,
+  shared machine clock and synthesis output.
+- **Change:** Add a live Settings slider, default 100 ms, with local storage
+  and URL priority. Count actual queued PCM frames, including partial
+  packets, at the AudioContext sample rate; overflow/shrink retains the
+  newest one third of the chosen duration. Include the shared settings
+  module in the explicit build allowlist and the checks in Pages CI.
+- **Verification:** All 251 integer settings pass at 44.1/48 kHz, including
+  stereo order, live shrinking, clear, invalid controls and preference
+  precedence. Built-in-browser endpoint/storage/URL checks, native Worklet
+  queue resizing and both output channels pass. The bounded foreground
+  WASM/ROM check renders 66,176 frames with zero missing/discarded frames.
+  Background, keyboard, RC filter and authenticated-build guards pass;
+  all 251 disks and 133 visible entries are retained.
+- **Decision/limits:** Keep the local implementation. The setting is an
+  upper queue bound, not intentional prefill or physical output latency;
+  overflow and downward resize can discard audio. Target delta is 0 B/0 T.
+  No publication, disk replacement, complete-game or movie EOF gate is
+  claimed. [Report and reproduction](web/reports/audio-buffer/README.md).
+
 ## 2026-11-28 — Clarify the original Elektronika repository credit
 
 - **Objective/baseline:** Make the requested original-repository link and

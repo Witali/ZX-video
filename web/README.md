@@ -251,6 +251,13 @@ during that interval to read the default multimedia endpoint's peak meters.
 
 ### Audio filter settings
 
+**Settings → Audio buffer limit** selects 50–300 ms (default 100 ms), applies
+during playback and is saved locally and in the URL's `buffer` parameter.
+It limits queued PCM rather than adding a fixed delay; output-device latency
+is additional. Lower limits discard old sound sooner after a stall. On
+overflow the queue retains the newest one third of the selected duration.
+[Behavior, browser checks and reproduction](reports/audio-buffer/README.md).
+
 **Settings → Audio low-pass filter** selects 5, 10, 15 or 20 kHz; the
 default is 20 kHz. The preference is retained locally and in the URL's
 `lpf` parameter (Hz). An explicit URL value takes priority. Switching during
@@ -312,6 +319,17 @@ Both renderers present the latest completed frame on browser vsync, with at
 most one queued callback; hidden tabs do not accumulate old presentations.
 Paused layout/renderer redraws remain immediate.
 [Frame scheduling and browser checks](reports/frame-clock/README.md).
+The player uses one foreground rAF driver for clock-and-presentation delivery.
+When the shared clock is within 8 ms (two ordinary timer quanta) of host time,
+the driver pulses it before submitting the completed snapshot in that same
+callback. Larger catch-up work remains on the ordinary clock timer, so a slow
+machine does not add another long CPU burst inside vsync. A stopped start can
+align its host epoch roughly 2 ms before predicted vsync; calibration falls
+back after 150 ms if refresh timing is unavailable or unstable. Running INT
+and field deadlines are never rephased. Hidden tabs keep one latest snapshot;
+they cannot accumulate a presentation queue. Sustained overload can still
+cause unpresented intermediate fields and audio underruns.
+[Implementation, slow-host checks and measured limits](reports/vsync-presentation/README.md).
 Serve [renderer-check.html](tools/renderer-check.html) at the built site's
 root for a local check; this developer fixture is not part of the Pages
 artifact. The first fixture readback incorrectly requested WebGL1 after the

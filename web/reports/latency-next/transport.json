@@ -1,0 +1,101 @@
+{
+  "date": "2026-11-30",
+  "sourceAuditCommit": "3ac01564",
+  "pcmBlockFrames": 512,
+  "transportArithmetic": {
+    "stereoFloat32BytesPerSecond": 352800,
+    "blocksPerSecond": 86.1328125,
+    "newBuffersPerSecond": 172.265625
+  },
+  "scope": "Aggregates derived from the retained 2026-11-29 diagnostic kernel traces; pre-send time excludes postMessage execution, worklet delivery, OS/device and photons.",
+  "trials": [
+    {
+      "trial": "wasm-webgl-baseline-steady",
+      "rawSha256": "f10107106c8d1f0afef286c65bda17368a9d62549d7d31344b6dc8e3a3ad8666",
+      "pcmReadyToTransferEnqueueMs": {
+        "n": 128,
+        "median": 0,
+        "p95": 0.10000000149011612,
+        "max": 0.19999999925494194
+      },
+      "captureToSubmissionMs": {
+        "n": 128,
+        "median": 7.1499999994412065,
+        "p95": 8.800000000745058,
+        "max": 11.900000000372529
+      },
+      "cpuSliceMs": {
+        "n": 2787,
+        "median": 0.09999999962747097,
+        "p95": 0.2000000011175871,
+        "max": 0.30000000074505806
+      }
+    },
+    {
+      "trial": "wasm-canvas-baseline-steady",
+      "rawSha256": "687b2f60aa3d15ed89a698d9fec04271e6bf08cb037ce5e49382922b413d91f2",
+      "pcmReadyToTransferEnqueueMs": {
+        "n": 128,
+        "median": 0,
+        "p95": 0.09999999962747097,
+        "max": 0.19999999925494194
+      },
+      "captureToSubmissionMs": {
+        "n": 128,
+        "median": 5.999999999068677,
+        "p95": 10.5,
+        "max": 11.299999998882413
+      },
+      "cpuSliceMs": {
+        "n": 2789,
+        "median": 0.09999999962747097,
+        "p95": 0.2000000011175871,
+        "max": 0.5
+      }
+    },
+    {
+      "trial": "wasm-webgl-baseline-stall100",
+      "rawSha256": "374727b704421fa640980c3ecfcfe5d99d30eff865b2b0c7d07ed8d63851dced",
+      "pcmReadyToTransferEnqueueMs": {
+        "n": 128,
+        "median": 0,
+        "p95": 0.10000000149011612,
+        "max": 0.599999999627471
+      },
+      "captureToSubmissionMs": {
+        "n": 128,
+        "median": 8.400000000372529,
+        "p95": 9.799999998882413,
+        "max": 10.900000000372529
+      },
+      "cpuSliceMs": {
+        "n": 2785,
+        "median": 0.09999999962747097,
+        "p95": 0.2000000011175871,
+        "max": 1.099999999627471
+      }
+    },
+    {
+      "trial": "wasm-webgl-baseline-stall300",
+      "rawSha256": "4fc3a9eed74f0d09722a774f41002200341bdcb186d8f770bf5d54411c015767",
+      "pcmReadyToTransferEnqueueMs": {
+        "n": 128,
+        "median": 0,
+        "p95": 0.10000000149011612,
+        "max": 0.5
+      },
+      "captureToSubmissionMs": {
+        "n": 128,
+        "median": 5.25,
+        "p95": 9.099999999627471,
+        "max": 11.899999998509884
+      },
+      "cpuSliceMs": {
+        "n": 2793,
+        "median": 0.09999999962747097,
+        "p95": 0.2000000011175871,
+        "max": 1.199999999254942
+      }
+    }
+  ]
+}

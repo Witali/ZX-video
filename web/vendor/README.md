@@ -77,6 +77,14 @@ the old 6.6-ms delay with a native capture at each emulated ULA interrupt.
 One coalesced animation callback presents the completed bank and border;
 explicit paused redraws remain synchronous. Both rendering backends share
 this schedule. [Verification and monitor-refresh limits](../reports/frame-clock/README.md).
+The adapter can opt into externally scheduled presentation through
+`set_external_presentation` / `present_pending`. The default remains one
+coalesced callback for independent consumers. The player's
+[FrameScheduler](../frame-scheduler.js) pulses the shared paced clock and
+flushes the completed bank during one foreground rAF. The read-only
+`clock.get_pending_ms()` guard leaves catch-up debt above 8 ms to the existing
+timer. It changes no native event, guest instruction, PCM block or INT phase.
+[Integration and overload evidence](../reports/vsync-presentation/README.md).
 
 The default web backend uses the project's pinned
 [z80-tester CPU](../../emulator/vendor/z80_tester/provenance.json), derived

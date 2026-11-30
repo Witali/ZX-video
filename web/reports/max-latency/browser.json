@@ -1,0 +1,1936 @@
+{
+  "date": "2026-11-30",
+  "baselineCommit": "0f519c63",
+  "suiteId": "suite-58161fa16e88480ba023d1ffe16b11f0",
+  "passed": true,
+  "profile": {
+    "ramKiB": 128,
+    "tstatesPerField": 70908,
+    "fieldMs": 20,
+    "intPulseT": 36,
+    "nativeEpochRemainderT": 21,
+    "extraContention": false,
+    "pcmBlockFrames": 512,
+    "sampleRate": 44100,
+    "audioQueueLimitMs": 100
+  },
+  "scope": "Foreground synthetic DOM through actual WASM/AY/WebGL to canvas submission; observed finite-sample maxima, not OS input, physical scanout or guaranteed browser bounds.",
+  "primary": {
+    "stimulus": "targeted 40-ms joint-phase timer offsets after rAF",
+    "trials": 18,
+    "variants": [
+      {
+        "mode": "timer",
+        "trials": 3,
+        "events": 288,
+        "metrics": {
+          "domToIN": {
+            "n": 288,
+            "median": 2.9000000059604645,
+            "p95": 4.5999999940395355,
+            "p99": 4.9000000059604645,
+            "max": 5.4000000059604645
+          },
+          "domToStore": {
+            "n": 288,
+            "median": 2.9000000059604645,
+            "p95": 4.5999999940395355,
+            "p99": 5,
+            "max": 5.4000000059604645
+          },
+          "storeToCapture": {
+            "n": 288,
+            "median": 8,
+            "p95": 16.5,
+            "p99": 17.100000008940697,
+            "max": 17.299999997019768
+          },
+          "captureToSubmit": {
+            "n": 288,
+            "median": 11.299999997019768,
+            "p95": 13,
+            "p99": 13.400000005960464,
+            "max": 25.200000002980232
+          },
+          "domToSubmit": {
+            "n": 288,
+            "median": 18.700000002980232,
+            "p95": 31.200000002980232,
+            "p99": 32.6000000089407,
+            "max": 32.79999999701977
+          },
+          "nativeDueToSubmit": {
+            "n": 288,
+            "median": 12.994076831951133,
+            "p95": 13.294076828971129,
+            "p99": 13.59407684089183,
+            "max": 25.494076831951133
+          },
+          "sliceDuration": {
+            "n": 5833,
+            "median": 0.09999999403953552,
+            "p95": 0.20000000298023224,
+            "p99": 0.20000000298023224,
+            "max": 0.7999999970197678
+          },
+          "rafInterval": {
+            "n": 1749,
+            "median": 13.30000000000291,
+            "p95": 13.400000000008731,
+            "p99": 13.5,
+            "max": 13.60000000000582
+          },
+          "rafCallbackLag": {
+            "n": 1752,
+            "median": 0.09999999700812623,
+            "p95": 0.20000000298023224,
+            "p99": 0.9000000029918738,
+            "max": 12.399999991059303
+          },
+          "startLeadEstimate": {
+            "n": 0,
+            "median": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          }
+        },
+        "tailCounts": {
+          "over28ms": 38,
+          "over30ms": 21,
+          "over33ms": 0
+        },
+        "hostFieldPhaseBins": [
+          17,
+          10,
+          13,
+          9,
+          19,
+          22,
+          9,
+          7,
+          21,
+          25,
+          7,
+          13,
+          15,
+          21,
+          6,
+          10,
+          23,
+          21,
+          10,
+          10
+        ],
+        "hostJointPhaseBins": [
+          5,
+          5,
+          7,
+          8,
+          6,
+          7,
+          2,
+          2,
+          13,
+          19,
+          4,
+          6,
+          7,
+          14,
+          4,
+          6,
+          9,
+          6,
+          5,
+          2,
+          12,
+          5,
+          6,
+          1,
+          13,
+          15,
+          7,
+          5,
+          8,
+          6,
+          3,
+          7,
+          8,
+          7,
+          2,
+          4,
+          14,
+          15,
+          5,
+          8
+        ],
+        "maxPending": 1,
+        "maxNativePhaseErrorT": 0,
+        "missing": [],
+        "audio": {
+          "missingFrames": 384,
+          "droppedFrames": 0,
+          "renderedFrames": 1029504
+        },
+        "passed": true,
+        "perTrial": [
+          {
+            "name": "suite-58161fa16e88480ba023d1ffe16b11f0-round0-timer",
+            "metrics": {
+              "n": 96,
+              "median": 17.600000001490116,
+              "p95": 31.099999994039536,
+              "p99": 32.5,
+              "max": 32.5
+            },
+            "audio": {
+              "rendered": 339200,
+              "missing": 0,
+              "dropped": 0,
+              "bufferMs": 100
+            },
+            "calibratedPeriod": 13.333333333333334,
+            "rawSha256": "86d6e7c1e45a4636a5307d3b4f563526b39a93ed58a9976b4a22a5080ef9ec63"
+          },
+          {
+            "name": "suite-58161fa16e88480ba023d1ffe16b11f0-round1-timer",
+            "metrics": {
+              "n": 96,
+              "median": 19.350000001490116,
+              "p95": 32.400000005960464,
+              "p99": 32.79999999701977,
+              "max": 32.79999999701977
+            },
+            "audio": {
+              "rendered": 344448,
+              "missing": 0,
+              "dropped": 0,
+              "bufferMs": 100
+            },
+            "calibratedPeriod": 13.293333333332946,
+            "rawSha256": "deec85a6b68430c50b74c32e9c3e78c667bca973aad3bedf66c9461500c070c7"
+          },
+          {
+            "name": "suite-58161fa16e88480ba023d1ffe16b11f0-round2-timer",
+            "metrics": {
+              "n": 96,
+              "median": 20.100000001490116,
+              "p95": 32,
+              "p99": 32.70000000298023,
+              "max": 32.70000000298023
+            },
+            "audio": {
+              "rendered": 345856,
+              "missing": 384,
+              "dropped": 0,
+              "bufferMs": 100
+            },
+            "calibratedPeriod": 13.326666666666279,
+            "rawSha256": "21e53f787b7a235df9ce11aefdd9d8c3d2ee3b65fc58345d52aa7dc2965742ad"
+          }
+        ],
+        "worst": [
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round1-timer",
+            "event": 6,
+            "totalMs": 32.79999999701977,
+            "inputToINMs": 3.9000000059604645,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 16.5,
+            "captureToSubmitMs": 12.399999991059303,
+            "hostFieldPhaseMs": 0.5,
+            "hostJointPhaseMs": 20.5,
+            "nativeDueToSubmissionMs": 13.294076828969992,
+            "firstEligibleRafToSubmissionMs": 0
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round2-timer",
+            "event": 32,
+            "totalMs": 32.70000000298023,
+            "inputToINMs": 4.899999991059303,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 15.100000008940697,
+            "captureToSubmitMs": 12.700000002980232,
+            "hostFieldPhaseMs": 0.5,
+            "hostJointPhaseMs": 20.5,
+            "nativeDueToSubmissionMs": 13.194076834945008,
+            "firstEligibleRafToSubmissionMs": 0
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round2-timer",
+            "event": 33,
+            "totalMs": 32.6000000089407,
+            "inputToINMs": 3.9000000059604645,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 15.299999997019768,
+            "captureToSubmitMs": 13.400000005960464,
+            "hostFieldPhaseMs": 0.8999999910593033,
+            "hostJointPhaseMs": 20.899999991059303,
+            "nativeDueToSubmissionMs": 13.494076831964776,
+            "firstEligibleRafToSubmissionMs": 0.10000000894069672
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round1-timer",
+            "event": 46,
+            "totalMs": 32.599999994039536,
+            "inputToINMs": 4.799999997019768,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 15.5,
+            "captureToSubmitMs": 12.299999997019768,
+            "hostFieldPhaseMs": 0.7000000029802322,
+            "hostJointPhaseMs": 20.700000002980232,
+            "nativeDueToSubmissionMs": 13.294076828969992,
+            "firstEligibleRafToSubmissionMs": 0.09999999403953552
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round0-timer",
+            "event": 19,
+            "totalMs": 32.5,
+            "inputToINMs": 3.9000000059604645,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 16.099999994039536,
+            "captureToSubmitMs": 12.5,
+            "hostFieldPhaseMs": 0.7000000029802322,
+            "hostJointPhaseMs": 20.700000002980232,
+            "nativeDueToSubmissionMs": 13.194076834931366,
+            "firstEligibleRafToSubmissionMs": 0.09999999403953552
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round1-timer",
+            "event": 7,
+            "totalMs": 32.400000005960464,
+            "inputToINMs": 3.9000000059604645,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 16,
+            "captureToSubmitMs": 12.5,
+            "hostFieldPhaseMs": 1,
+            "hostJointPhaseMs": 21,
+            "nativeDueToSubmissionMs": 13.394076837910688,
+            "firstEligibleRafToSubmissionMs": 0.10000000894069672
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round1-timer",
+            "event": 45,
+            "totalMs": 32.400000005960464,
+            "inputToINMs": 4.9000000059604645,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 16.099999994039536,
+            "captureToSubmitMs": 11.400000005960464,
+            "hostFieldPhaseMs": 0.7999999970197678,
+            "hostJointPhaseMs": 20.799999997019768,
+            "nativeDueToSubmissionMs": 13.194076834930456,
+            "firstEligibleRafToSubmissionMs": 0
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round1-timer",
+            "event": 87,
+            "totalMs": 32.400000005960464,
+            "inputToINMs": 3.9000000059604645,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 16.799999997019768,
+            "captureToSubmitMs": 11.700000002980232,
+            "hostFieldPhaseMs": 0.7000000029802322,
+            "hostJointPhaseMs": 20.700000002980232,
+            "nativeDueToSubmissionMs": 13.09407684089092,
+            "firstEligibleRafToSubmissionMs": 0.10000000894069672
+          }
+        ]
+      },
+      {
+        "mode": "pending",
+        "trials": 3,
+        "events": 288,
+        "metrics": {
+          "domToIN": {
+            "n": 288,
+            "median": 2.2000000029802322,
+            "p95": 4.4000000059604645,
+            "p99": 4.899999991059303,
+            "max": 5
+          },
+          "domToStore": {
+            "n": 288,
+            "median": 2.2000000029802322,
+            "p95": 4.4000000059604645,
+            "p99": 4.899999991059303,
+            "max": 5
+          },
+          "storeToCapture": {
+            "n": 288,
+            "median": 8.5,
+            "p95": 16.5,
+            "p99": 17.200000002980232,
+            "max": 17.599999994039536
+          },
+          "captureToSubmit": {
+            "n": 288,
+            "median": 11,
+            "p95": 13,
+            "p99": 13.299999997019768,
+            "max": 14.599999994039536
+          },
+          "domToSubmit": {
+            "n": 288,
+            "median": 18.299999997019768,
+            "p95": 31.899999991059303,
+            "p99": 32.5,
+            "max": 33.099999994039536
+          },
+          "nativeDueToSubmit": {
+            "n": 288,
+            "median": 12.994076831951133,
+            "p95": 13.394076823010664,
+            "p99": 13.594076825990669,
+            "max": 14.894076823010664
+          },
+          "sliceDuration": {
+            "n": 7038,
+            "median": 0.09999999403953552,
+            "p95": 0.20000000298023224,
+            "p99": 0.20000000298023224,
+            "max": 1.2000000029802322
+          },
+          "rafInterval": {
+            "n": 1759,
+            "median": 13.30000000000291,
+            "p95": 13.400000000008731,
+            "p99": 13.5,
+            "max": 13.5
+          },
+          "rafCallbackLag": {
+            "n": 1762,
+            "median": 0.09999999702267814,
+            "p95": 0.20000000298023224,
+            "p99": 0.800000002980596,
+            "max": 5.199999994045356
+          },
+          "startLeadEstimate": {
+            "n": 0,
+            "median": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          }
+        },
+        "tailCounts": {
+          "over28ms": 43,
+          "over30ms": 22,
+          "over33ms": 2
+        },
+        "hostFieldPhaseBins": [
+          10,
+          17,
+          9,
+          11,
+          20,
+          15,
+          9,
+          6,
+          26,
+          31,
+          7,
+          12,
+          12,
+          21,
+          8,
+          11,
+          13,
+          28,
+          7,
+          15
+        ],
+        "hostJointPhaseBins": [
+          3,
+          7,
+          4,
+          9,
+          6,
+          4,
+          2,
+          1,
+          16,
+          25,
+          4,
+          4,
+          7,
+          13,
+          4,
+          6,
+          5,
+          9,
+          3,
+          3,
+          7,
+          10,
+          5,
+          2,
+          14,
+          11,
+          7,
+          5,
+          10,
+          6,
+          3,
+          8,
+          5,
+          8,
+          4,
+          5,
+          8,
+          19,
+          4,
+          12
+        ],
+        "maxPending": 1,
+        "maxNativePhaseErrorT": 0,
+        "missing": [],
+        "audio": {
+          "missingFrames": 384,
+          "droppedFrames": 0,
+          "renderedFrames": 1035520
+        },
+        "passed": true,
+        "perTrial": [
+          {
+            "name": "suite-58161fa16e88480ba023d1ffe16b11f0-round0-pending",
+            "metrics": {
+              "n": 96,
+              "median": 18.94999999552965,
+              "p95": 32,
+              "p99": 33.099999994039536,
+              "max": 33.099999994039536
+            },
+            "audio": {
+              "rendered": 350080,
+              "missing": 0,
+              "dropped": 0,
+              "bufferMs": 100
+            },
+            "calibratedPeriod": 12.884533333333335,
+            "rawSha256": "847484f3afdf194bf1fe698ab7595be8cb0a23a1ccc82eb4e4e534eec63048dd"
+          },
+          {
+            "name": "suite-58161fa16e88480ba023d1ffe16b11f0-round1-pending",
+            "metrics": {
+              "n": 96,
+              "median": 17.74999999254942,
+              "p95": 32.099999994039536,
+              "p99": 32.5,
+              "max": 32.5
+            },
+            "audio": {
+              "rendered": 345344,
+              "missing": 384,
+              "dropped": 0,
+              "bufferMs": 100
+            },
+            "calibratedPeriod": 13.339999999999417,
+            "rawSha256": "aa9cefcad5cb3c884e6aeb0b418320f7cb0b08146e5b33d453057cc63a1e58cc"
+          },
+          {
+            "name": "suite-58161fa16e88480ba023d1ffe16b11f0-round2-pending",
+            "metrics": {
+              "n": 96,
+              "median": 19.100000001490116,
+              "p95": 31.399999991059303,
+              "p99": 33.099999994039536,
+              "max": 33.099999994039536
+            },
+            "audio": {
+              "rendered": 340096,
+              "missing": 0,
+              "dropped": 0,
+              "bufferMs": 100
+            },
+            "calibratedPeriod": 13.326666666666279,
+            "rawSha256": "79d7a816b0e2a13e67eeb4ef152565906977942c96c70881ce5953d0a753d523"
+          }
+        ],
+        "worst": [
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round0-pending",
+            "event": 19,
+            "totalMs": 33.099999994039536,
+            "inputToINMs": 4,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 16.5,
+            "captureToSubmitMs": 12.599999994039536,
+            "hostFieldPhaseMs": 0.29999999701976776,
+            "hostJointPhaseMs": 20.299999997019768,
+            "nativeDueToSubmissionMs": 13.394076823009527,
+            "firstEligibleRafToSubmissionMs": 0.09999999403953552
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round2-pending",
+            "event": 72,
+            "totalMs": 33.099999994039536,
+            "inputToINMs": 3.9000000059604645,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 16.799999997019768,
+            "captureToSubmitMs": 12.399999991059303,
+            "hostFieldPhaseMs": 0.09999999403953552,
+            "hostJointPhaseMs": 20.099999994039536,
+            "nativeDueToSubmissionMs": 13.194076820043847,
+            "firstEligibleRafToSubmissionMs": 0.19999998807907104
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round1-pending",
+            "event": 6,
+            "totalMs": 32.5,
+            "inputToINMs": 3.9000000059604645,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 16,
+            "captureToSubmitMs": 12.599999994039536,
+            "hostFieldPhaseMs": 0.8999999910593033,
+            "hostJointPhaseMs": 20.899999991059303,
+            "nativeDueToSubmissionMs": 13.394076823009527,
+            "firstEligibleRafToSubmissionMs": 0.09999999403953552
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round1-pending",
+            "event": 45,
+            "totalMs": 32.5,
+            "inputToINMs": 3.9000000059604645,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 16.099999994039536,
+            "captureToSubmitMs": 12.5,
+            "hostFieldPhaseMs": 0.7999999970197678,
+            "hostJointPhaseMs": 20.799999997019768,
+            "nativeDueToSubmissionMs": 13.294076828969992,
+            "firstEligibleRafToSubmissionMs": 0.20000000298023224
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round0-pending",
+            "event": 58,
+            "totalMs": 32.3999999910593,
+            "inputToINMs": 4.700000002980232,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 15.099999994039536,
+            "captureToSubmitMs": 12.599999994039536,
+            "hostFieldPhaseMs": 0.7999999970197678,
+            "hostJointPhaseMs": 20.799999997019768,
+            "nativeDueToSubmissionMs": 13.194076820029295,
+            "firstEligibleRafToSubmissionMs": 0.09999999403953552
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round1-pending",
+            "event": 47,
+            "totalMs": 32.30000001192093,
+            "inputToINMs": 4.800000011920929,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 16.099999994039536,
+            "captureToSubmitMs": 11.400000005960464,
+            "hostFieldPhaseMs": 0.8999999910593033,
+            "hostJointPhaseMs": 20.899999991059303,
+            "nativeDueToSubmissionMs": 13.194076834930456,
+            "firstEligibleRafToSubmissionMs": 0.10000000894069672
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round1-pending",
+            "event": 46,
+            "totalMs": 32.29999999701977,
+            "inputToINMs": 3.8999999910593033,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 15.5,
+            "captureToSubmitMs": 12.900000005960464,
+            "hostFieldPhaseMs": 1,
+            "hostJointPhaseMs": 21,
+            "nativeDueToSubmissionMs": 13.294076828969992,
+            "firstEligibleRafToSubmissionMs": 0.09999999403953552
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round0-pending",
+            "event": 60,
+            "totalMs": 32.20000000298023,
+            "inputToINMs": 3.4000000059604645,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 16.399999991059303,
+            "captureToSubmitMs": 12.400000005960464,
+            "hostFieldPhaseMs": 0.8999999910593033,
+            "hostJointPhaseMs": 20.899999991059303,
+            "nativeDueToSubmissionMs": 13.09407682598976,
+            "firstEligibleRafToSubmissionMs": 0
+          }
+        ]
+      },
+      {
+        "mode": "continuous",
+        "trials": 3,
+        "events": 288,
+        "metrics": {
+          "domToIN": {
+            "n": 288,
+            "median": 2.1000000089406967,
+            "p95": 4.299999997019768,
+            "p99": 4.9000000059604645,
+            "max": 5
+          },
+          "domToStore": {
+            "n": 288,
+            "median": 2.1000000089406967,
+            "p95": 4.399999991059303,
+            "p99": 4.9000000059604645,
+            "max": 5
+          },
+          "storeToCapture": {
+            "n": 288,
+            "median": 8.099999994039536,
+            "p95": 16.69999998807907,
+            "p99": 17.900000005960464,
+            "max": 21
+          },
+          "captureToSubmit": {
+            "n": 288,
+            "median": 10.200000002980232,
+            "p95": 13.299999997019768,
+            "p99": 13.399999991059303,
+            "max": 14.400000005960464
+          },
+          "domToSubmit": {
+            "n": 288,
+            "median": 18.049999997019768,
+            "p95": 31.099999994039536,
+            "p99": 32.29999999701977,
+            "max": 33
+          },
+          "nativeDueToSubmit": {
+            "n": 288,
+            "median": 11.294076828970901,
+            "p95": 13.394076837911825,
+            "p99": 13.494076831951247,
+            "max": 14.59407684089183
+          },
+          "sliceDuration": {
+            "n": 7548,
+            "median": 0.09999999403953552,
+            "p95": 0.20000000298023224,
+            "p99": 0.20000000298023224,
+            "max": 0.4000000059604645
+          },
+          "rafInterval": {
+            "n": 1742,
+            "median": 13.30000000000291,
+            "p95": 13.400000000008731,
+            "p99": 13.5,
+            "max": 13.700000000011642
+          },
+          "rafCallbackLag": {
+            "n": 1745,
+            "median": 0.09999999702267814,
+            "p95": 0.20000000298023224,
+            "p99": 0.40000000298095983,
+            "max": 8.299999994036625
+          },
+          "startLeadEstimate": {
+            "n": 0,
+            "median": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          }
+        },
+        "tailCounts": {
+          "over28ms": 39,
+          "over30ms": 25,
+          "over33ms": 0
+        },
+        "hostFieldPhaseBins": [
+          15,
+          18,
+          12,
+          11,
+          13,
+          18,
+          9,
+          7,
+          24,
+          17,
+          10,
+          12,
+          14,
+          21,
+          9,
+          14,
+          20,
+          22,
+          12,
+          10
+        ],
+        "hostJointPhaseBins": [
+          8,
+          4,
+          7,
+          6,
+          4,
+          10,
+          2,
+          3,
+          15,
+          10,
+          5,
+          5,
+          6,
+          12,
+          6,
+          8,
+          6,
+          6,
+          3,
+          3,
+          7,
+          14,
+          5,
+          5,
+          9,
+          8,
+          7,
+          4,
+          9,
+          7,
+          5,
+          7,
+          8,
+          9,
+          3,
+          6,
+          14,
+          16,
+          9,
+          7
+        ],
+        "maxPending": 1,
+        "maxNativePhaseErrorT": 0,
+        "missing": [],
+        "audio": {
+          "missingFrames": 512,
+          "droppedFrames": 0,
+          "renderedFrames": 1025280
+        },
+        "passed": true,
+        "perTrial": [
+          {
+            "name": "suite-58161fa16e88480ba023d1ffe16b11f0-round0-continuous",
+            "metrics": {
+              "n": 96,
+              "median": 18.200000002980232,
+              "p95": 31.099999994039536,
+              "p99": 33,
+              "max": 33
+            },
+            "audio": {
+              "rendered": 342272,
+              "missing": 0,
+              "dropped": 0,
+              "bufferMs": 100
+            },
+            "calibratedPeriod": 13.326666666666764,
+            "rawSha256": "6fcff0eab743d65ab8740735e828eb16e35bde9618ca53cfcd9e518deeeb8666"
+          },
+          {
+            "name": "suite-58161fa16e88480ba023d1ffe16b11f0-round1-continuous",
+            "metrics": {
+              "n": 96,
+              "median": 16.94999999552965,
+              "p95": 30.5,
+              "p99": 31.399999991059303,
+              "max": 31.399999991059303
+            },
+            "audio": {
+              "rendered": 341632,
+              "missing": 128,
+              "dropped": 0,
+              "bufferMs": 100
+            },
+            "calibratedPeriod": 13.326666666666279,
+            "rawSha256": "473eebb9261db2816d5f3e861ebc877c6db9ff781f0c8354b24bb4dc98bb2252"
+          },
+          {
+            "name": "suite-58161fa16e88480ba023d1ffe16b11f0-round2-continuous",
+            "metrics": {
+              "n": 96,
+              "median": 18.75,
+              "p95": 32.099999994039536,
+              "p99": 32.29999999701977,
+              "max": 32.29999999701977
+            },
+            "audio": {
+              "rendered": 341376,
+              "missing": 384,
+              "dropped": 0,
+              "bufferMs": 100
+            },
+            "calibratedPeriod": 13.326666666666279,
+            "rawSha256": "46fc824e53f01e93c0279ec68c65e62070750388703d3ace90b16eff192f50d9"
+          }
+        ],
+        "worst": [
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round0-continuous",
+            "event": 59,
+            "totalMs": 33,
+            "inputToINMs": 4.9000000059604645,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 16.900000005960464,
+            "captureToSubmitMs": 11.199999988079071,
+            "hostFieldPhaseMs": 0.29999999701976776,
+            "hostJointPhaseMs": 20.299999997019768,
+            "nativeDueToSubmissionMs": 13.294076828969992,
+            "firstEligibleRafToSubmissionMs": 0.09999999403953552
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round0-continuous",
+            "event": 18,
+            "totalMs": 32.29999999701977,
+            "inputToINMs": 3.7999999970197678,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 15.100000008940697,
+            "captureToSubmitMs": 13.399999991059303,
+            "hostFieldPhaseMs": 1.2000000029802322,
+            "hostJointPhaseMs": 21.200000002980232,
+            "nativeDueToSubmissionMs": 13.494076831950224,
+            "firstEligibleRafToSubmissionMs": 0.20000000298023224
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round2-continuous",
+            "event": 32,
+            "totalMs": 32.29999999701977,
+            "inputToINMs": 3.9000000059604645,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 16.899999991059303,
+            "captureToSubmitMs": 11.5,
+            "hostFieldPhaseMs": 1,
+            "hostJointPhaseMs": 21,
+            "nativeDueToSubmissionMs": 13.294076828969992,
+            "firstEligibleRafToSubmissionMs": 0.09999999403953552
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round2-continuous",
+            "event": 33,
+            "totalMs": 32.20000000298023,
+            "inputToINMs": 3.9000000059604645,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 16.099999994039536,
+            "captureToSubmitMs": 12.200000002980232,
+            "hostFieldPhaseMs": 1,
+            "hostJointPhaseMs": 21,
+            "nativeDueToSubmissionMs": 13.194076834930456,
+            "firstEligibleRafToSubmissionMs": 0
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round2-continuous",
+            "event": 73,
+            "totalMs": 32.20000000298023,
+            "inputToINMs": 3.9000000059604645,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 16.099999994039536,
+            "captureToSubmitMs": 12.200000002980232,
+            "hostFieldPhaseMs": 0.7999999970197678,
+            "hostJointPhaseMs": 20.799999997019768,
+            "nativeDueToSubmissionMs": 12.994076831950224,
+            "firstEligibleRafToSubmissionMs": 0
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round2-continuous",
+            "event": 74,
+            "totalMs": 32.20000000298023,
+            "inputToINMs": 3.8999999910593033,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 15.700000002980232,
+            "captureToSubmitMs": 12.600000008940697,
+            "hostFieldPhaseMs": 0.9000000059604645,
+            "hostJointPhaseMs": 20.900000005960464,
+            "nativeDueToSubmissionMs": 13.09407684089092,
+            "firstEligibleRafToSubmissionMs": 0.10000000894069672
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round2-continuous",
+            "event": 72,
+            "totalMs": 32.099999994039536,
+            "inputToINMs": 4.899999991059303,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 14.299999997019768,
+            "captureToSubmitMs": 12.900000005960464,
+            "hostFieldPhaseMs": 1.1000000089406967,
+            "hostJointPhaseMs": 21.100000008940697,
+            "nativeDueToSubmissionMs": 13.194076834930456,
+            "firstEligibleRafToSubmissionMs": 0.09999999403953552
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round0-continuous",
+            "event": 19,
+            "totalMs": 32,
+            "inputToINMs": 3.0999999940395355,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 15.600000008940697,
+            "captureToSubmitMs": 13.299999997019768,
+            "hostFieldPhaseMs": 1.4000000059604645,
+            "hostJointPhaseMs": 21.400000005960464,
+            "nativeDueToSubmissionMs": 13.394076837910688,
+            "firstEligibleRafToSubmissionMs": 0.10000000894069672
+          }
+        ]
+      },
+      {
+        "mode": "aligned-timer",
+        "trials": 3,
+        "events": 288,
+        "metrics": {
+          "domToIN": {
+            "n": 288,
+            "median": 2.9000000059604645,
+            "p95": 4.700000002980232,
+            "p99": 4.9000000059604645,
+            "max": 5
+          },
+          "domToStore": {
+            "n": 288,
+            "median": 2.9000000059604645,
+            "p95": 4.799999997019768,
+            "p99": 4.9000000059604645,
+            "max": 5
+          },
+          "storeToCapture": {
+            "n": 288,
+            "median": 8,
+            "p95": 16.400000005960464,
+            "p99": 17.5,
+            "max": 17.900000005960464
+          },
+          "captureToSubmit": {
+            "n": 288,
+            "median": 7,
+            "p95": 13.199999988079071,
+            "p99": 13.399999991059303,
+            "max": 19.700000002980232
+          },
+          "domToSubmit": {
+            "n": 288,
+            "median": 15.450000002980232,
+            "p95": 27.599999994039536,
+            "p99": 29.5,
+            "max": 31.299999997019768
+          },
+          "nativeDueToSubmit": {
+            "n": 288,
+            "median": 8.094076825990669,
+            "p95": 14.594076825990669,
+            "p99": 15.394076823010437,
+            "max": 21.2940768289709
+          },
+          "sliceDuration": {
+            "n": 5814,
+            "median": 0.09999999403953552,
+            "p95": 0.20000000298023224,
+            "p99": 0.20000000298023224,
+            "max": 1.0999999940395355
+          },
+          "rafInterval": {
+            "n": 1741,
+            "median": 13.30000000000291,
+            "p95": 13.400000000008731,
+            "p99": 13.5,
+            "max": 26.59999999999127
+          },
+          "rafCallbackLag": {
+            "n": 1744,
+            "median": 0.09999999702267814,
+            "p95": 0.20000000298023224,
+            "p99": 0.49999999403371476,
+            "max": 9.999999991065124
+          },
+          "startLeadEstimate": {
+            "n": 3,
+            "median": 1.7200000059601734,
+            "p95": 1.7912000014912337,
+            "p99": 1.7912000014912337,
+            "max": 1.7912000014912337
+          }
+        },
+        "tailCounts": {
+          "over28ms": 8,
+          "over30ms": 2,
+          "over33ms": 0
+        },
+        "hostFieldPhaseBins": [
+          21,
+          17,
+          11,
+          10,
+          12,
+          17,
+          13,
+          8,
+          21,
+          14,
+          6,
+          8,
+          24,
+          28,
+          8,
+          7,
+          24,
+          15,
+          12,
+          12
+        ],
+        "hostJointPhaseBins": [
+          15,
+          13,
+          8,
+          6,
+          5,
+          6,
+          7,
+          3,
+          11,
+          8,
+          2,
+          2,
+          16,
+          20,
+          6,
+          5,
+          8,
+          4,
+          9,
+          7,
+          6,
+          4,
+          3,
+          4,
+          7,
+          11,
+          6,
+          5,
+          10,
+          6,
+          4,
+          6,
+          8,
+          8,
+          2,
+          2,
+          16,
+          11,
+          3,
+          5
+        ],
+        "maxPending": 1,
+        "maxNativePhaseErrorT": 0,
+        "missing": [],
+        "audio": {
+          "missingFrames": 640,
+          "droppedFrames": 0,
+          "renderedFrames": 1025536
+        },
+        "passed": true,
+        "perTrial": [
+          {
+            "name": "suite-58161fa16e88480ba023d1ffe16b11f0-round0-aligned-timer",
+            "metrics": {
+              "n": 96,
+              "median": 15.600000001490116,
+              "p95": 27.700000002980232,
+              "p99": 31.299999997019768,
+              "max": 31.299999997019768
+            },
+            "audio": {
+              "rendered": 343808,
+              "missing": 128,
+              "dropped": 0,
+              "bufferMs": 100
+            },
+            "calibratedPeriod": 12.891200000000147,
+            "rawSha256": "cfb3d1e87e55bd7a27e020a3bccab43fd1833d9e673fe1a40ee4483643125462"
+          },
+          {
+            "name": "suite-58161fa16e88480ba023d1ffe16b11f0-round1-aligned-timer",
+            "metrics": {
+              "n": 96,
+              "median": 14.900000005960464,
+              "p95": 27.69999998807907,
+              "p99": 29.5,
+              "max": 29.5
+            },
+            "audio": {
+              "rendered": 341632,
+              "missing": 128,
+              "dropped": 0,
+              "bufferMs": 100
+            },
+            "calibratedPeriod": 13.320000000000194,
+            "rawSha256": "53c3c8885c3136dc301eba8174553e768efbc0cbc47652db1e6ae9727308a01f"
+          },
+          {
+            "name": "suite-58161fa16e88480ba023d1ffe16b11f0-round2-aligned-timer",
+            "metrics": {
+              "n": 96,
+              "median": 15.75,
+              "p95": 26.799999997019768,
+              "p99": 30.19999998807907,
+              "max": 30.19999998807907
+            },
+            "audio": {
+              "rendered": 340096,
+              "missing": 384,
+              "dropped": 0,
+              "bufferMs": 100
+            },
+            "calibratedPeriod": 13.333333333333334,
+            "rawSha256": "26268fd9d1442b7eab2662ef244346d213cbed1b62c740792e85fc26c22cacd7"
+          }
+        ],
+        "worst": [
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round0-aligned-timer",
+            "event": 64,
+            "totalMs": 31.299999997019768,
+            "inputToINMs": 0.09999999403953552,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 17.900000005960464,
+            "captureToSubmitMs": 13.299999997019768,
+            "hostFieldPhaseMs": 4,
+            "hostJointPhaseMs": 24,
+            "nativeDueToSubmissionMs": 15.294076828969992,
+            "firstEligibleRafToSubmissionMs": 13.400000005960464
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round2-aligned-timer",
+            "event": 78,
+            "totalMs": 30.19999998807907,
+            "inputToINMs": 3.8999999910593033,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 13.100000008940697,
+            "captureToSubmitMs": 13.199999988079071,
+            "hostFieldPhaseMs": 4.4000000059604645,
+            "hostJointPhaseMs": 24.400000005960464,
+            "nativeDueToSubmissionMs": 14.59407682598976,
+            "firstEligibleRafToSubmissionMs": 13.399999991059303
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round1-aligned-timer",
+            "event": 51,
+            "totalMs": 29.5,
+            "inputToINMs": 2.7999999970197678,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 13.400000005960464,
+            "captureToSubmitMs": 13.299999997019768,
+            "hostFieldPhaseMs": 5.5,
+            "hostJointPhaseMs": 25.5,
+            "nativeDueToSubmissionMs": 14.994076831950224,
+            "firstEligibleRafToSubmissionMs": 13.299999997019768
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round2-aligned-timer",
+            "event": 65,
+            "totalMs": 29.299999997019768,
+            "inputToINMs": 0.09999999403953552,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 9.5,
+            "captureToSubmitMs": 19.700000002980232,
+            "hostFieldPhaseMs": 12,
+            "hostJointPhaseMs": 12,
+            "nativeDueToSubmissionMs": 21.29407682896999,
+            "firstEligibleRafToSubmissionMs": 0.09999999403953552
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round0-aligned-timer",
+            "event": 39,
+            "totalMs": 28.5,
+            "inputToINMs": 4,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 16.899999991059303,
+            "captureToSubmitMs": 7.600000008940697,
+            "hostFieldPhaseMs": 0.20000000298023224,
+            "hostJointPhaseMs": 0.20000000298023224,
+            "nativeDueToSubmissionMs": 8.694076834930456,
+            "firstEligibleRafToSubmissionMs": 0
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round2-aligned-timer",
+            "event": 79,
+            "totalMs": 28.5,
+            "inputToINMs": 4,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 15.099999994039536,
+            "captureToSubmitMs": 9.400000005960464,
+            "hostFieldPhaseMs": 6,
+            "hostJointPhaseMs": 26,
+            "nativeDueToSubmissionMs": 14.494076831950224,
+            "firstEligibleRafToSubmissionMs": 13.400000005960464
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round0-aligned-timer",
+            "event": 79,
+            "totalMs": 28.299999997019768,
+            "inputToINMs": 4.9000000059604645,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 15.899999991059303,
+            "captureToSubmitMs": 7.5,
+            "hostFieldPhaseMs": 0.29999999701976776,
+            "hostJointPhaseMs": 0.29999999701976776,
+            "nativeDueToSubmissionMs": 8.59407682598976,
+            "firstEligibleRafToSubmissionMs": 0.09999999403953552
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round1-aligned-timer",
+            "event": 24,
+            "totalMs": 28.100000008940697,
+            "inputToINMs": 4,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 16.5,
+            "captureToSubmitMs": 7.600000008940697,
+            "hostFieldPhaseMs": 0.29999999701976776,
+            "hostJointPhaseMs": 0.29999999701976776,
+            "nativeDueToSubmissionMs": 8.394076837910688,
+            "firstEligibleRafToSubmissionMs": 0
+          }
+        ]
+      },
+      {
+        "mode": "aligned-pending",
+        "trials": 3,
+        "events": 288,
+        "metrics": {
+          "domToIN": {
+            "n": 288,
+            "median": 2.4500000029802322,
+            "p95": 4.4000000059604645,
+            "p99": 4.9000000059604645,
+            "max": 5.5999999940395355
+          },
+          "domToStore": {
+            "n": 288,
+            "median": 2.4500000029802322,
+            "p95": 4.4000000059604645,
+            "p99": 4.9000000059604645,
+            "max": 5.5999999940395355
+          },
+          "storeToCapture": {
+            "n": 288,
+            "median": 7.9000000059604645,
+            "p95": 17,
+            "p99": 19.700000002980232,
+            "max": 19.899999991059303
+          },
+          "captureToSubmit": {
+            "n": 288,
+            "median": 6.899999991059303,
+            "p95": 13.200000002980232,
+            "p99": 13.5,
+            "max": 14.199999988079071
+          },
+          "domToSubmit": {
+            "n": 288,
+            "median": 15.599999994039536,
+            "p95": 27.400000005960464,
+            "p99": 32.400000005960464,
+            "max": 33.5
+          },
+          "nativeDueToSubmit": {
+            "n": 288,
+            "median": 7.894076837911598,
+            "p95": 14.494076831951133,
+            "p99": 14.794076843872062,
+            "max": 15.494076831951133
+          },
+          "sliceDuration": {
+            "n": 7008,
+            "median": 0.09999999403953552,
+            "p95": 0.20000000298023224,
+            "p99": 0.20000000298023224,
+            "max": 0.3999999910593033
+          },
+          "rafInterval": {
+            "n": 1750,
+            "median": 13.30000000000291,
+            "p95": 13.400000000001455,
+            "p99": 13.5,
+            "max": 13.69999999999709
+          },
+          "rafCallbackLag": {
+            "n": 1753,
+            "median": 0.09999999700812623,
+            "p95": 0.20000000298023224,
+            "p99": 0.6999999940453563,
+            "max": 1.599999991056393
+          },
+          "startLeadEstimate": {
+            "n": 3,
+            "median": 1.4333333378017414,
+            "p95": 2.1046666726324474,
+            "p99": 2.1046666726324474,
+            "max": 2.1046666726324474
+          }
+        },
+        "tailCounts": {
+          "over28ms": 12,
+          "over30ms": 6,
+          "over33ms": 2
+        },
+        "hostFieldPhaseBins": [
+          15,
+          13,
+          14,
+          7,
+          21,
+          18,
+          10,
+          12,
+          12,
+          20,
+          9,
+          8,
+          23,
+          17,
+          9,
+          15,
+          25,
+          19,
+          9,
+          12
+        ],
+        "hostJointPhaseBins": [
+          8,
+          7,
+          10,
+          5,
+          6,
+          6,
+          4,
+          4,
+          6,
+          14,
+          4,
+          3,
+          15,
+          12,
+          6,
+          10,
+          5,
+          7,
+          4,
+          7,
+          7,
+          6,
+          4,
+          2,
+          15,
+          12,
+          6,
+          8,
+          6,
+          6,
+          5,
+          5,
+          8,
+          5,
+          3,
+          5,
+          20,
+          12,
+          5,
+          5
+        ],
+        "maxPending": 1,
+        "maxNativePhaseErrorT": 0,
+        "missing": [],
+        "audio": {
+          "missingFrames": 128,
+          "droppedFrames": 0,
+          "renderedFrames": 1030912
+        },
+        "passed": true,
+        "perTrial": [
+          {
+            "name": "suite-58161fa16e88480ba023d1ffe16b11f0-round0-aligned-pending",
+            "metrics": {
+              "n": 96,
+              "median": 15.49999999254942,
+              "p95": 26.69999998807907,
+              "p99": 28.30000001192093,
+              "max": 28.30000001192093
+            },
+            "audio": {
+              "rendered": 342656,
+              "missing": 0,
+              "dropped": 0,
+              "bufferMs": 100
+            },
+            "calibratedPeriod": 13.104666666666647,
+            "rawSha256": "bb46643a055df90e4198d4be1a1c371870ef48cc206f71ed7848de8c05c3e53e"
+          },
+          {
+            "name": "suite-58161fa16e88480ba023d1ffe16b11f0-round1-aligned-pending",
+            "metrics": {
+              "n": 96,
+              "median": 15.549999997019768,
+              "p95": 27.400000005960464,
+              "p99": 33.29999999701977,
+              "max": 33.29999999701977
+            },
+            "audio": {
+              "rendered": 339584,
+              "missing": 0,
+              "dropped": 0,
+              "bufferMs": 100
+            },
+            "calibratedPeriod": 13.326666666666764,
+            "rawSha256": "133b641ad51096bd81a76bd51c575903cb25c5e1b5582de68fcf3d0e5c18d32f"
+          },
+          {
+            "name": "suite-58161fa16e88480ba023d1ffe16b11f0-round2-aligned-pending",
+            "metrics": {
+              "n": 96,
+              "median": 15.650000005960464,
+              "p95": 29.5,
+              "p99": 33.5,
+              "max": 33.5
+            },
+            "audio": {
+              "rendered": 348672,
+              "missing": 128,
+              "dropped": 0,
+              "bufferMs": 100
+            },
+            "calibratedPeriod": 13.333333333333334,
+            "rawSha256": "256419da696f8e671dae4eabcab83a018bbd531059315355bf2277a760f393ac"
+          }
+        ],
+        "worst": [
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round2-aligned-pending",
+            "event": 74,
+            "totalMs": 33.5,
+            "inputToINMs": 3.3999999910593033,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 16.700000002980232,
+            "captureToSubmitMs": 13.400000005960464,
+            "hostFieldPhaseMs": 1.1000000089406967,
+            "hostJointPhaseMs": 21.100000008940697,
+            "nativeDueToSubmissionMs": 14.594076840905473,
+            "firstEligibleRafToSubmissionMs": 13.5
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round1-aligned-pending",
+            "event": 47,
+            "totalMs": 33.29999999701977,
+            "inputToINMs": 2.8999999910593033,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 16.900000005960464,
+            "captureToSubmitMs": 13.5,
+            "hostFieldPhaseMs": 1.300000011920929,
+            "hostJointPhaseMs": 21.30000001192093,
+            "nativeDueToSubmissionMs": 14.59407684089092,
+            "firstEligibleRafToSubmissionMs": 13.5
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round1-aligned-pending",
+            "event": 9,
+            "totalMs": 32.400000005960464,
+            "inputToINMs": 2.1000000089406967,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 17,
+            "captureToSubmitMs": 13.299999997019768,
+            "hostFieldPhaseMs": 2.2000000029802322,
+            "hostJointPhaseMs": 22.200000002980232,
+            "nativeDueToSubmissionMs": 14.59407684089092,
+            "firstEligibleRafToSubmissionMs": 13.5
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round2-aligned-pending",
+            "event": 84,
+            "totalMs": 30.299999997019768,
+            "inputToINMs": 3.5,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 13.400000005960464,
+            "captureToSubmitMs": 13.399999991059303,
+            "hostFieldPhaseMs": 4.200000002980232,
+            "hostJointPhaseMs": 24.200000002980232,
+            "nativeDueToSubmissionMs": 14.494076831964776,
+            "firstEligibleRafToSubmissionMs": 13.5
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round2-aligned-pending",
+            "event": 90,
+            "totalMs": 30.200000002980232,
+            "inputToINMs": 3.5,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 13.600000008940697,
+            "captureToSubmitMs": 13.099999994039536,
+            "hostFieldPhaseMs": 4.200000002980232,
+            "hostJointPhaseMs": 24.200000002980232,
+            "nativeDueToSubmissionMs": 14.39407683792524,
+            "firstEligibleRafToSubmissionMs": 13.299999997019768
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round2-aligned-pending",
+            "event": 94,
+            "totalMs": 30.200000002980232,
+            "inputToINMs": 0,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 16.900000005960464,
+            "captureToSubmitMs": 13.299999997019768,
+            "hostFieldPhaseMs": 4.200000002980232,
+            "hostJointPhaseMs": 24.200000002980232,
+            "nativeDueToSubmissionMs": 14.39407683792524,
+            "firstEligibleRafToSubmissionMs": 13.299999997019768
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round1-aligned-pending",
+            "event": 51,
+            "totalMs": 29.5,
+            "inputToINMs": 2.800000011920929,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 17,
+            "captureToSubmitMs": 9.699999988079071,
+            "hostFieldPhaseMs": 5,
+            "hostJointPhaseMs": 25,
+            "nativeDueToSubmissionMs": 14.494076831950224,
+            "firstEligibleRafToSubmissionMs": 13.199999988079071
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round2-aligned-pending",
+            "event": 78,
+            "totalMs": 29.5,
+            "inputToINMs": 1.800000011920929,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 13.5,
+            "captureToSubmitMs": 14.199999988079071,
+            "hostFieldPhaseMs": 6,
+            "hostJointPhaseMs": 26,
+            "nativeDueToSubmissionMs": 15.494076831964776,
+            "firstEligibleRafToSubmissionMs": 14.299999997019768
+          }
+        ]
+      },
+      {
+        "mode": "aligned",
+        "trials": 3,
+        "events": 288,
+        "metrics": {
+          "domToIN": {
+            "n": 288,
+            "median": 2.1000000089406967,
+            "p95": 4.4000000059604645,
+            "p99": 4.799999997019768,
+            "max": 5.200000002980232
+          },
+          "domToStore": {
+            "n": 288,
+            "median": 2.1000000089406967,
+            "p95": 4.4000000059604645,
+            "p99": 4.799999997019768,
+            "max": 5.200000002980232
+          },
+          "storeToCapture": {
+            "n": 288,
+            "median": 8.100000008940697,
+            "p95": 19.299999997019768,
+            "p99": 20.099999994039536,
+            "max": 22.599999994039536
+          },
+          "captureToSubmit": {
+            "n": 288,
+            "median": 6.399999998509884,
+            "p95": 8.200000002980232,
+            "p99": 8.400000005960464,
+            "max": 8.400000005960464
+          },
+          "domToSubmit": {
+            "n": 288,
+            "median": 15.300000004470348,
+            "p95": 27.5,
+            "p99": 27.900000005960464,
+            "max": 28.400000005960464
+          },
+          "nativeDueToSubmit": {
+            "n": 288,
+            "median": 8.094076825990669,
+            "p95": 8.59407684089183,
+            "p99": 8.894076837911598,
+            "max": 9.194076834931366
+          },
+          "sliceDuration": {
+            "n": 7559,
+            "median": 0.09999999403953552,
+            "p95": 0.20000000298023224,
+            "p99": 0.20000000298023224,
+            "max": 1
+          },
+          "rafInterval": {
+            "n": 1747,
+            "median": 13.30000000000291,
+            "p95": 13.400000000008731,
+            "p99": 13.5,
+            "max": 13.599999999998545
+          },
+          "rafCallbackLag": {
+            "n": 1750,
+            "median": 0.09999999702267814,
+            "p95": 0.2999999910607585,
+            "p99": 0.9999999910578481,
+            "max": 7.999999991065124
+          },
+          "startLeadEstimate": {
+            "n": 3,
+            "median": 1.9333333348185988,
+            "p95": 1.933333336317446,
+            "p99": 1.933333336317446,
+            "max": 1.933333336317446
+          }
+        },
+        "tailCounts": {
+          "over28ms": 1,
+          "over30ms": 0,
+          "over33ms": 0
+        },
+        "hostFieldPhaseBins": [
+          17,
+          21,
+          9,
+          14,
+          21,
+          21,
+          9,
+          11,
+          16,
+          13,
+          10,
+          13,
+          17,
+          17,
+          6,
+          8,
+          22,
+          17,
+          9,
+          17
+        ],
+        "hostJointPhaseBins": [
+          10,
+          18,
+          4,
+          6,
+          6,
+          11,
+          4,
+          6,
+          4,
+          7,
+          6,
+          4,
+          13,
+          8,
+          5,
+          6,
+          6,
+          7,
+          4,
+          13,
+          7,
+          3,
+          5,
+          8,
+          15,
+          10,
+          5,
+          5,
+          12,
+          6,
+          4,
+          9,
+          4,
+          9,
+          1,
+          2,
+          16,
+          10,
+          5,
+          4
+        ],
+        "maxPending": 1,
+        "maxNativePhaseErrorT": 0,
+        "missing": [],
+        "audio": {
+          "missingFrames": 256,
+          "droppedFrames": 0,
+          "renderedFrames": 1028096
+        },
+        "passed": true,
+        "perTrial": [
+          {
+            "name": "suite-58161fa16e88480ba023d1ffe16b11f0-round0-aligned",
+            "metrics": {
+              "n": 96,
+              "median": 14.200000002980232,
+              "p95": 27.700000002980232,
+              "p99": 28.400000005960464,
+              "max": 28.400000005960464
+            },
+            "audio": {
+              "rendered": 344320,
+              "missing": 0,
+              "dropped": 0,
+              "bufferMs": 100
+            },
+            "calibratedPeriod": 13.333333333333334,
+            "rawSha256": "c42fcae1218880ef56cb484f40995f17bc88e6961a26fa2c79a63db4c4df7d1b"
+          },
+          {
+            "name": "suite-58161fa16e88480ba023d1ffe16b11f0-round1-aligned",
+            "metrics": {
+              "n": 96,
+              "median": 15.399999998509884,
+              "p95": 27.5,
+              "p99": 27.899999991059303,
+              "max": 27.899999991059303
+            },
+            "audio": {
+              "rendered": 339072,
+              "missing": 128,
+              "dropped": 0,
+              "bufferMs": 100
+            },
+            "calibratedPeriod": 13.104666666667132,
+            "rawSha256": "846cc60e07ad6d8ceffbd46394cdbe08ca1606fc0fb95da0c9870aa5be3bd908"
+          },
+          {
+            "name": "suite-58161fa16e88480ba023d1ffe16b11f0-round2-aligned",
+            "metrics": {
+              "n": 96,
+              "median": 15.350000001490116,
+              "p95": 27.400000005960464,
+              "p99": 27.900000005960464,
+              "max": 27.900000005960464
+            },
+            "audio": {
+              "rendered": 344704,
+              "missing": 128,
+              "dropped": 0,
+              "bufferMs": 100
+            },
+            "calibratedPeriod": 13.333333333333334,
+            "rawSha256": "cbfa81d6ef2cba97aaa2d5afed8229467775ef207689aa3df1dd500e6232eb93"
+          }
+        ],
+        "worst": [
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round0-aligned",
+            "event": 40,
+            "totalMs": 28.400000005960464,
+            "inputToINMs": 1,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 19.299999997019768,
+            "captureToSubmitMs": 8.100000008940697,
+            "hostFieldPhaseMs": 0.7999999970197678,
+            "hostJointPhaseMs": 0.7999999970197678,
+            "nativeDueToSubmissionMs": 9.194076834930456,
+            "firstEligibleRafToSubmissionMs": 0.10000000894069672
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round0-aligned",
+            "event": 76,
+            "totalMs": 27.900000005960464,
+            "inputToINMs": 1.0999999940395355,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 19.30000001192093,
+            "captureToSubmitMs": 7.5,
+            "hostFieldPhaseMs": 0.5,
+            "hostJointPhaseMs": 0.5,
+            "nativeDueToSubmissionMs": 8.394076837910688,
+            "firstEligibleRafToSubmissionMs": 0.10000000894069672
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round2-aligned",
+            "event": 53,
+            "totalMs": 27.900000005960464,
+            "inputToINMs": 0.7000000029802322,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 19.700000002980232,
+            "captureToSubmitMs": 7.5,
+            "hostFieldPhaseMs": 1,
+            "hostJointPhaseMs": 1,
+            "nativeDueToSubmissionMs": 8.894076837910688,
+            "firstEligibleRafToSubmissionMs": 0
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round1-aligned",
+            "event": 27,
+            "totalMs": 27.899999991059303,
+            "inputToINMs": 0.5,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 19,
+            "captureToSubmitMs": 8.399999991059303,
+            "hostFieldPhaseMs": 1,
+            "hostJointPhaseMs": 1,
+            "nativeDueToSubmissionMs": 8.894076823009527,
+            "firstEligibleRafToSubmissionMs": 0
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round0-aligned",
+            "event": 39,
+            "totalMs": 27.799999997019768,
+            "inputToINMs": 1.0999999940395355,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 19.200000002980232,
+            "captureToSubmitMs": 7.5,
+            "hostFieldPhaseMs": 0.7000000029802322,
+            "hostJointPhaseMs": 0.7000000029802322,
+            "nativeDueToSubmissionMs": 8.494076831950224,
+            "firstEligibleRafToSubmissionMs": 0.09999999403953552
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round0-aligned",
+            "event": 78,
+            "totalMs": 27.799999997019768,
+            "inputToINMs": 0.8999999910593033,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 19.30000001192093,
+            "captureToSubmitMs": 7.5999999940395355,
+            "hostFieldPhaseMs": 0.7000000029802322,
+            "hostJointPhaseMs": 0.7000000029802322,
+            "nativeDueToSubmissionMs": 8.494076831950224,
+            "firstEligibleRafToSubmissionMs": 0.20000000298023224
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round0-aligned",
+            "event": 0,
+            "totalMs": 27.700000002980232,
+            "inputToINMs": 0.9000000059604645,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 19,
+            "captureToSubmitMs": 7.799999997019768,
+            "hostFieldPhaseMs": 1,
+            "hostJointPhaseMs": 1,
+            "nativeDueToSubmissionMs": 8.694076834930456,
+            "firstEligibleRafToSubmissionMs": 0.20000000298023224
+          },
+          {
+            "trial": "suite-58161fa16e88480ba023d1ffe16b11f0-round1-aligned",
+            "event": 23,
+            "totalMs": 27.700000002980232,
+            "inputToINMs": 0.9000000059604645,
+            "INToStoreMs": 0,
+            "storeToCaptureMs": 20.099999994039536,
+            "captureToSubmitMs": 6.700000002980232,
+            "hostFieldPhaseMs": 0.5999999940395355,
+            "hostJointPhaseMs": 0.5999999940395355,
+            "nativeDueToSubmissionMs": 8.294076828969992,
+            "firstEligibleRafToSubmissionMs": 0.09999999403953552
+          }
+        ]
+      }
+    ]
+  },
+  "supersededEvidence": "legacy.json retains preliminary timer-clustered runs and a mixed, overwritten namespace. Do not combine these with this isolated suite.",
+  "sources": {
+    "web/vendor/zx-dream.js": "ea7c38c9191ff47630a98c5f3f438ed5dffda3532944323d84092ee58b8a7b13",
+    "web/vendor/spectrum-z80.wasm": "0a647b243eca9233b77198360b8620e591fcf5ab240954369967bce6f2f9d8b7",
+    "web/emulator.js": "ff3a980778c0d94dcab3825628293ae560978e6e026052ef858ac4e7a6c3c5e1",
+    "web/wasm-cpu.js": "6194fb6ed0fe00172c369b56c96cc05822ec2a27aef34dd600c599c0fc793a83",
+    "web/audio-worklet.js": "41395e9155e1938c2baec5076e4bb129813c540c5839d5b6226044b115b0c88f",
+    "web/audio-buffer.js": "d767667a2924a62ae80a557494282abb6aa15e3cd1e706e122b28c52da7d5e83",
+    "web/tools/max-latency.js": "09372696e462219ca7c2ee516a6e148f9f66785362aaacc92ae17937b1183303"
+  }
+}

@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Spectrum audio buffer check</title>
+<script src="vendor/ayumi.js"></script><script src="vendor/zx-dream.js"></script>
+<button id="run">Check live audio buffer limits</button><pre id="result">Ready</pre><div id="fixture" hidden></div>
+<script type="module">
+import {SpectrumPlayer} from './emulator.js';
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+document.querySelector('#run').onclick=async()=>{
+  const button=document.querySelector('#run'),output=document.querySelector('#result');button.disabled=true;
+  let player;
+  try{
+    player=new SpectrumPlayer(document.querySelector('#fixture'),'wasm','wasm');player.setAudioBufferMs(50);
+    await player.enableAudio();player.gain.gain.value=0;await player.initialize();
+    const stats=()=>new Promise((resolve,reject)=>{
+      const listener=({data})=>{if(data.stats){clearTimeout(timeout);player.output.port.removeEventListener('message',listener);resolve(data.stats);}};
+      const timeout=setTimeout(()=>{player.output.port.removeEventListener('message',listener);reject(Error('Worklet timeout'));},2000);
+      player.output.port.addEventListener('message',listener);player.output.port.start();player.output.port.postMessage({stats:true});
+    });
+    const before=await stats();if(before.bufferMs!==50)throw Error('Initial processor option lost');
+    const h=player.hw;
+    const snapshot=()=>JSON.stringify({cpu:h.cpu.get_state(),paging:h.bus.var_read('port_7ffd_value'),
+      disk:h.disk.get_state(),memory:Array.from({length:65536},(_,i)=>h.bus.mem_read(i))});
+    const machine=snapshot(),limits=[];
+    for(const limit of [300,50,125,100]){
+      player.setAudioBufferMs(limit);
+      const frames=Math.ceil(player.audio.sampleRate*.5);
+      player.output.port.postMessage({left:new Float32Array(frames).fill(.01),right:new Float32Array(frames).fill(-.02)});
+      const state=await stats();
+      if(state.bufferMs!==limit||state.queued*1000/player.audio.sampleRate>limit)throw Error('Live queue limit mismatch');
+      limits.push({...state,queuedMs:state.queued*1000/player.audio.sampleRate});
+    }
+    if(snapshot()!==machine)throw Error('Buffer setting changed machine state');
+    // Run a real, silent ROM machine for a bounded foreground delivery check.
+    player.output.port.postMessage({clear:true});h.clock.run();await sleep(700);
+    const start=await stats();await sleep(1500);const end=await stats();h.clock.stop();
+    const report={passed:true,sampleRate:player.audio.sampleRate,baseLatency:player.audio.baseLatency,
+      outputLatency:player.audio.outputLatency,initialBufferMs:before.bufferMs,limits,machinePreserved:true,
+      foreground:{rendered:end.rendered-start.rendered,missing:end.missing-start.missing,dropped:end.dropped-start.dropped},
+      scope:'Native AudioWorklet and WASM/ROM machine on this browser; queue and delivery checks before physical output.'};
+    output.textContent=JSON.stringify(report,null,2);
+  }catch(error){output.textContent='FAILED: '+error.stack;}
+  finally{player?.hw?.clock.stop();if(player?.activityTimer)clearInterval(player.activityTimer);await player?.audio?.close();button.disabled=false;}
+};
+</script></html>

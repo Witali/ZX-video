@@ -1,0 +1,149 @@
+{
+  "scope": "Superseded local intermediate observations; do not combine with final qualification.",
+  "initialProbe": {
+    "suite": "suite-766c07c890c3499489deb23ceeadf3de",
+    "canvasInvalid": true,
+    "reason": "Diagnostic instrumented DrawImageRenderer, while the adapter selects PutImageDataRenderer; no Canvas timing evidence from that series."
+  },
+  "unguardedOverload": [
+    {
+      "suite": "stress-5b7d154c751d4e8e9c4a0ada63a473d9",
+      "mode": "baseline",
+      "renderer": "canvas",
+      "load": 1.25,
+      "maxSubmissionGapMs": 63,
+      "missingFields": 57
+    },
+    {
+      "suite": "stress-5b7d154c751d4e8e9c4a0ada63a473d9",
+      "mode": "baseline",
+      "renderer": "webgl",
+      "load": 1.25,
+      "maxSubmissionGapMs": 62.900000005960464,
+      "missingFields": 56
+    },
+    {
+      "suite": "stress-5b7d154c751d4e8e9c4a0ada63a473d9",
+      "mode": "production",
+      "renderer": "canvas",
+      "load": 1.25,
+      "maxSubmissionGapMs": 125.5,
+      "missingFields": 71
+    },
+    {
+      "suite": "stress-5b7d154c751d4e8e9c4a0ada63a473d9",
+      "mode": "production",
+      "renderer": "webgl",
+      "load": 1.25,
+      "maxSubmissionGapMs": 125.5,
+      "missingFields": 71
+    }
+  ],
+  "fourMsGuard": {
+    "suite": "suite-7e162c7431974eca8a463e7e47c1a86f",
+    "parameter": "Skip additional rAF clock pulse when shared-clock host debt exceeds 4 ms",
+    "reasonSuperseded": "Ordinary timer jitter crossed the overly strict cutoff and missed useful vsyncs.",
+    "perRun": [
+      {
+        "mode": "baseline",
+        "renderer": "canvas",
+        "round": 0,
+        "maxInputMs": 32.5,
+        "phaseErrorT": 0,
+        "passed": true
+      },
+      {
+        "mode": "baseline",
+        "renderer": "webgl",
+        "round": 0,
+        "maxInputMs": 32.19999998807907,
+        "phaseErrorT": 0,
+        "passed": true
+      },
+      {
+        "mode": "production",
+        "renderer": "canvas",
+        "round": 0,
+        "maxInputMs": 27,
+        "phaseErrorT": 0,
+        "passed": true
+      },
+      {
+        "mode": "production",
+        "renderer": "webgl",
+        "round": 0,
+        "maxInputMs": 32.30000001192093,
+        "phaseErrorT": 0,
+        "passed": true
+      },
+      {
+        "mode": "baseline",
+        "renderer": "canvas",
+        "round": 1,
+        "maxInputMs": 33,
+        "phaseErrorT": 0,
+        "passed": true
+      },
+      {
+        "mode": "baseline",
+        "renderer": "webgl",
+        "round": 1,
+        "maxInputMs": 32.900000005960464,
+        "phaseErrorT": 0,
+        "passed": true
+      },
+      {
+        "mode": "production",
+        "renderer": "canvas",
+        "round": 1,
+        "maxInputMs": 29.19999998807907,
+        "phaseErrorT": 0,
+        "passed": true
+      },
+      {
+        "mode": "production",
+        "renderer": "webgl",
+        "round": 1,
+        "maxInputMs": 32.400000005960464,
+        "phaseErrorT": 0,
+        "passed": true
+      },
+      {
+        "mode": "baseline",
+        "renderer": "canvas",
+        "round": 2,
+        "maxInputMs": 32.70000000298023,
+        "phaseErrorT": 0,
+        "passed": true
+      },
+      {
+        "mode": "baseline",
+        "renderer": "webgl",
+        "round": 2,
+        "maxInputMs": 32.5,
+        "phaseErrorT": 0,
+        "passed": true
+      },
+      {
+        "mode": "production",
+        "renderer": "canvas",
+        "round": 2,
+        "maxInputMs": 30.400000005960464,
+        "phaseErrorT": 0,
+        "passed": true
+      },
+      {
+        "mode": "production",
+        "renderer": "webgl",
+        "round": 2,
+        "maxInputMs": 27.799999997019768,
+        "phaseErrorT": 0,
+        "passed": true
+      }
+    ]
+  },
+  "fourMsGuardStress": {
+    "suite": "stress-ff1c189e56e44994b10af87f235903cd",
+    "reasonSuperseded": "Final guard allows 8 ms of ordinary timer jitter; the 4-ms overload checks are historical only."
+  }
+}

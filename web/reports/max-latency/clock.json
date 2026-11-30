@@ -1,0 +1,62 @@
+{
+  "scope": "Actual clock/display, deterministic 75-Hz monitor and four-T polling CPU; idealized host scheduling, not real Z80 or physical scanout.",
+  "sourceSha256": "ea7c38c9191ff47630a98c5f3f438ed5dffda3532944323d84092ee58b8a7b13",
+  "passed": true,
+  "cases": [
+    {
+      "mode": "timer",
+      "hostVsyncPhaseMs": 12,
+      "maxPending": 1,
+      "maximumMs": 27.949999999999818,
+      "missing": [],
+      "events": 80,
+      "nativeFrames": 325
+    },
+    {
+      "mode": "pending",
+      "hostVsyncPhaseMs": 12,
+      "maxPending": 1,
+      "maximumMs": 27.949999999999818,
+      "missing": [],
+      "events": 80,
+      "nativeFrames": 325
+    },
+    {
+      "mode": "continuous",
+      "hostVsyncPhaseMs": 12,
+      "maxPending": 1,
+      "maximumMs": 27.949999999999818,
+      "missing": [],
+      "events": 80,
+      "nativeFrames": 325
+    },
+    {
+      "mode": "aligned-timer",
+      "hostVsyncPhaseMs": 2,
+      "maxPending": 1,
+      "maximumMs": 31.283333333333303,
+      "missing": [],
+      "events": 80,
+      "nativeFrames": 325
+    },
+    {
+      "mode": "aligned-pending",
+      "hostVsyncPhaseMs": 2,
+      "maxPending": 1,
+      "maximumMs": 31.283333333333303,
+      "missing": [],
+      "events": 80,
+      "nativeFrames": 325
+    },
+    {
+      "mode": "aligned",
+      "hostVsyncPhaseMs": 2,
+      "maxPending": 1,
+      "maximumMs": 26.616666666666788,
+      "missing": [],
+      "events": 80,
+      "nativeFrames": 325
+    }
+  ],
+  "evidence": "A 4-ms timer can run just before a field deadline. Aligned pending-only presentation can still miss the eligible vsync; continuous pulse-and-flush handles that case without moving native fields."
+}

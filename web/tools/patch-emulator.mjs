@@ -61,7 +61,12 @@ export function patchEmulator(source) {
   clockCode = clockCode.replace(pulseAnchor, `${pulseAnchor}
     // An AudioWorklet heartbeat may wake the SAME paced queue in hidden tabs.
     // The host-time budget prevents duplicate advancement with interval ticks.
-    this.pulse = function () { if (_running && !_debug) process(); };`);
+    this.pulse = function () { if (_running && !_debug) process(); };
+    // Read-only host debt lets presentation avoid doing a long catch-up slice
+    // inside vsync on overloaded machines. Device deadlines remain unchanged.
+    this.get_pending_ms = function () {
+        return _running ? Math.max(0, hostNow() - _baseTimestamp - (_tstates - _baseTstates) / _tstatesPerMs) : 0;
+    };`);
   source = source.slice(0, clockBegin) + clockCode + source.slice(clockEnd);
   const trdBegin = source.indexOf('    this.insertTRD = function');
   const trdEnd = source.indexOf('    this.insertSCL = function', trdBegin);
