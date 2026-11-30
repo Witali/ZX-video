@@ -1,0 +1,1923 @@
+{
+  "scope": "In-app browser, actual WASM Z80/AY and Canvas/WebGL; DOM dispatch to renderer method completion. Physical keyboard, compositor/panel scanout and acoustic output excluded.",
+  "comparisonSuite": "suite-5f5ec37ddc0b4e889539f1cc7a301ac2",
+  "stressSuite": "stress-eab96cbe63244431ae85208a42d7c17e",
+  "hashes": {
+    "emulator.js": "5717c2be9b245a57378445c3c58f8010e32e6689b11f839ee0e4c7fe69e69092",
+    "frame-scheduler.js": "a7a1f61d00fa9fca9204f2b7bfa0fa1ef98898881517f144b4796ebb7a5d66ff",
+    "vendor/zx-dream.js": "865c5dd3512300222756edf7e1532266335dc23af8b5ad729d35c09cc3d4d14c",
+    "vendor/spectrum-z80.wasm": "0a647b243eca9233b77198360b8620e591fcf5ab240954369967bce6f2f9d8b7"
+  },
+  "environment": {
+    "sampleRate": 44100,
+    "hidden": false,
+    "dpr": 1.25
+  },
+  "rafIntervalMs": {
+    "n": 6957,
+    "median": 13.30000000000291,
+    "p95": 13.400000000008731,
+    "p99": 13.5,
+    "max": 13.69999999999709
+  },
+  "groups": [
+    {
+      "renderer": "webgl",
+      "mode": "baseline",
+      "passed": true,
+      "inputs": 288,
+      "latencyMs": {
+        "n": 288,
+        "median": 18.75000000745058,
+        "p95": 32.29999999701977,
+        "p99": 32.5,
+        "max": 32.900000005960464
+      },
+      "over30ms": 28,
+      "captureToSubmitMs": {
+        "n": 288,
+        "median": 11.099999994039536,
+        "p95": 12.700000002980232,
+        "p99": 13.100000008940697,
+        "max": 13.299999997019768
+      },
+      "eligibleFields": 1155,
+      "unsubmittedFields": 0,
+      "duplicateSubmissions": 0,
+      "fieldDueToSubmissionMs": {
+        "n": 1155,
+        "median": 7.994076831950224,
+        "p95": 13.194076834930456,
+        "p99": 13.394076837910688,
+        "max": 14.694076834930456
+      },
+      "submissionIntervalMs": {
+        "n": 1155,
+        "median": 24.700000002980232,
+        "p95": 26.799999997019768,
+        "p99": 26.900000005960464,
+        "max": 28.299999997019768
+      },
+      "phaseErrorT": 0,
+      "jointPhaseBins": [
+        5,
+        9,
+        5,
+        4,
+        3,
+        10,
+        3,
+        3,
+        16,
+        14,
+        4,
+        7,
+        9,
+        10,
+        4,
+        8,
+        5,
+        7,
+        6,
+        2,
+        18,
+        8,
+        5,
+        3,
+        10,
+        13,
+        7,
+        7,
+        6,
+        8,
+        6,
+        4,
+        6,
+        7,
+        5,
+        4,
+        13,
+        8,
+        3,
+        13
+      ],
+      "sliceMs": {
+        "n": 5788,
+        "median": 0.09999999403953552,
+        "p95": 0.20000000298023224,
+        "p99": 0.20000000298023224,
+        "max": 0.6000000089406967
+      },
+      "audio": {
+        "rendered": 1022208,
+        "missing": 0,
+        "dropped": 0
+      },
+      "perRound": [
+        {
+          "round": 0,
+          "maxMs": 32.5,
+          "passed": true
+        },
+        {
+          "round": 1,
+          "maxMs": 32.5,
+          "passed": true
+        },
+        {
+          "round": 2,
+          "maxMs": 32.900000005960464,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "renderer": "webgl",
+      "mode": "production",
+      "passed": true,
+      "inputs": 288,
+      "latencyMs": {
+        "n": 288,
+        "median": 14.349999994039536,
+        "p95": 26.200000002980232,
+        "p99": 28.30000001192093,
+        "max": 28.69999998807907
+      },
+      "over30ms": 0,
+      "captureToSubmitMs": {
+        "n": 288,
+        "median": 5.899999998509884,
+        "p95": 8.599999994039536,
+        "p99": 8.799999997019768,
+        "max": 8.899999991059303
+      },
+      "eligibleFields": 1154,
+      "unsubmittedFields": 0,
+      "duplicateSubmissions": 0,
+      "fieldDueToSubmissionMs": {
+        "n": 1154,
+        "median": 3.394076830460108,
+        "p95": 9.294076828969992,
+        "p99": 9.394076823011346,
+        "max": 10.494076831950224
+      },
+      "submissionIntervalMs": {
+        "n": 1154,
+        "median": 15.649999998509884,
+        "p95": 26.80000001192093,
+        "p99": 26.900000005960464,
+        "max": 28.100000008940697
+      },
+      "phaseErrorT": 0,
+      "jointPhaseBins": [
+        13,
+        6,
+        6,
+        11,
+        7,
+        7,
+        7,
+        3,
+        14,
+        6,
+        4,
+        5,
+        10,
+        13,
+        5,
+        7,
+        5,
+        6,
+        5,
+        18,
+        6,
+        3,
+        3,
+        3,
+        12,
+        9,
+        6,
+        4,
+        7,
+        9,
+        6,
+        6,
+        5,
+        4,
+        6,
+        2,
+        11,
+        18,
+        5,
+        5
+      ],
+      "sliceMs": {
+        "n": 7504,
+        "median": 0.09999999403953552,
+        "p95": 0.20000000298023224,
+        "p99": 0.20000000298023224,
+        "max": 0.5999999940395355
+      },
+      "audio": {
+        "rendered": 1019392,
+        "missing": 256,
+        "dropped": 0
+      },
+      "perRound": [
+        {
+          "round": 0,
+          "maxMs": 28.69999998807907,
+          "passed": true
+        },
+        {
+          "round": 1,
+          "maxMs": 26.599999994039536,
+          "passed": true
+        },
+        {
+          "round": 2,
+          "maxMs": 28,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "renderer": "canvas",
+      "mode": "baseline",
+      "passed": true,
+      "inputs": 288,
+      "latencyMs": {
+        "n": 288,
+        "median": 18.899999991059303,
+        "p95": 31.700000002980232,
+        "p99": 32.5,
+        "max": 43.099999994039536
+      },
+      "over30ms": 29,
+      "captureToSubmitMs": {
+        "n": 288,
+        "median": 11.200000002980232,
+        "p95": 13.099999994039536,
+        "p99": 13.399999991059303,
+        "max": 24
+      },
+      "eligibleFields": 1164,
+      "unsubmittedFields": 0,
+      "duplicateSubmissions": 0,
+      "fieldDueToSubmissionMs": {
+        "n": 1164,
+        "median": 10.044076821519411,
+        "p95": 13.294076828969992,
+        "p99": 13.394076837910688,
+        "max": 24.59407682598976
+      },
+      "submissionIntervalMs": {
+        "n": 1164,
+        "median": 25.600000001490116,
+        "p95": 26.799999997019768,
+        "p99": 26.899999991059303,
+        "max": 38.19999998807907
+      },
+      "phaseErrorT": 0,
+      "jointPhaseBins": [
+        6,
+        6,
+        6,
+        6,
+        7,
+        6,
+        1,
+        4,
+        15,
+        17,
+        4,
+        6,
+        8,
+        12,
+        5,
+        10,
+        6,
+        4,
+        7,
+        2,
+        8,
+        14,
+        7,
+        4,
+        12,
+        12,
+        7,
+        5,
+        4,
+        8,
+        4,
+        7,
+        7,
+        8,
+        2,
+        3,
+        11,
+        13,
+        5,
+        9
+      ],
+      "sliceMs": {
+        "n": 5827,
+        "median": 0.10000000894069672,
+        "p95": 0.20000000298023224,
+        "p99": 0.29999999701976776,
+        "max": 0.5
+      },
+      "audio": {
+        "rendered": 1028096,
+        "missing": 768,
+        "dropped": 0
+      },
+      "perRound": [
+        {
+          "round": 0,
+          "maxMs": 32.69999998807907,
+          "passed": true
+        },
+        {
+          "round": 1,
+          "maxMs": 32.5,
+          "passed": true
+        },
+        {
+          "round": 2,
+          "maxMs": 43.099999994039536,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "renderer": "canvas",
+      "mode": "production",
+      "passed": true,
+      "inputs": 288,
+      "latencyMs": {
+        "n": 288,
+        "median": 14,
+        "p95": 25.799999997019768,
+        "p99": 27.400000005960464,
+        "max": 28.30000001192093
+      },
+      "over30ms": 0,
+      "captureToSubmitMs": {
+        "n": 288,
+        "median": 1.2999999970197678,
+        "p95": 7.5,
+        "p99": 8.099999994039536,
+        "max": 9.5
+      },
+      "eligibleFields": 1163,
+      "unsubmittedFields": 0,
+      "duplicateSubmissions": 0,
+      "fieldDueToSubmissionMs": {
+        "n": 1163,
+        "median": 3.3940768379106885,
+        "p95": 8.194076834930456,
+        "p99": 8.394076837910688,
+        "max": 17.694076834930456
+      },
+      "submissionIntervalMs": {
+        "n": 1162,
+        "median": 15,
+        "p95": 26.799999997019768,
+        "p99": 26.900000005960464,
+        "max": 37.3999999910593
+      },
+      "phaseErrorT": 0,
+      "jointPhaseBins": [
+        9,
+        11,
+        4,
+        6,
+        7,
+        6,
+        4,
+        2,
+        9,
+        13,
+        9,
+        4,
+        6,
+        16,
+        4,
+        9,
+        8,
+        6,
+        6,
+        3,
+        7,
+        6,
+        2,
+        8,
+        12,
+        11,
+        4,
+        8,
+        6,
+        10,
+        10,
+        8,
+        4,
+        8,
+        3,
+        3,
+        15,
+        11,
+        4,
+        6
+      ],
+      "sliceMs": {
+        "n": 7548,
+        "median": 0.09999999403953552,
+        "p95": 0.20000000298023224,
+        "p99": 0.20000000298023224,
+        "max": 0.5
+      },
+      "audio": {
+        "rendered": 1025792,
+        "missing": 384,
+        "dropped": 0
+      },
+      "perRound": [
+        {
+          "round": 0,
+          "maxMs": 28.30000001192093,
+          "passed": true
+        },
+        {
+          "round": 1,
+          "maxMs": 26.599999994039536,
+          "passed": true
+        },
+        {
+          "round": 2,
+          "maxMs": 26.600000008940697,
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "stress": [
+    {
+      "name": "stress-eab96cbe63244431ae85208a42d7c17e-baseline-canvas-load0-stall0-render20",
+      "suiteId": "stress-eab96cbe63244431ae85208a42d7c17e",
+      "mode": "baseline",
+      "renderer": "canvas",
+      "load": 0,
+      "stall": 0,
+      "renderCost": 20,
+      "packetSizes": [
+        512
+      ],
+      "captureCount": 129,
+      "eligibleCaptures": 128,
+      "submittedCount": 86,
+      "missingCount": 42,
+      "duplicateCount": 0,
+      "phaseErrorT": 0,
+      "delay": {
+        "n": 86,
+        "median": 13.094076840892058,
+        "p95": 64.89407683791183,
+        "max": 69.79407684387229
+      },
+      "gap": {
+        "n": 85,
+        "median": 32.099999994039536,
+        "p95": 46,
+        "max": 61.20000000298023
+      },
+      "slice": {
+        "n": 288,
+        "median": 0.10000000894069672,
+        "p95": 40.8999999910593,
+        "max": 61.099999994039536
+      },
+      "audio": {
+        "rendered": 110848,
+        "missing": 3328,
+        "dropped": 3138
+      },
+      "hidden": false,
+      "phases": [
+        {
+          "label": "load-start",
+          "debtMs": 20.599853342997847
+        },
+        {
+          "label": "load-end",
+          "debtMs": 59.29989282780457
+        },
+        {
+          "label": "recovery-start",
+          "debtMs": 59.399892821844105
+        },
+        {
+          "label": "recovery-end",
+          "debtMs": 0.19988154259954172
+        }
+      ]
+    },
+    {
+      "name": "stress-eab96cbe63244431ae85208a42d7c17e-baseline-canvas-load0-stall0-render8",
+      "suiteId": "stress-eab96cbe63244431ae85208a42d7c17e",
+      "mode": "baseline",
+      "renderer": "canvas",
+      "load": 0,
+      "stall": 0,
+      "renderCost": 8,
+      "packetSizes": [
+        512
+      ],
+      "captureCount": 125,
+      "eligibleCaptures": 125,
+      "submittedCount": 125,
+      "missingCount": 0,
+      "duplicateCount": 0,
+      "phaseErrorT": 0,
+      "delay": {
+        "n": 125,
+        "median": 8.794076828971129,
+        "p95": 19.894076823010664,
+        "max": 19.99407683195136
+      },
+      "gap": {
+        "n": 124,
+        "median": 16.399999991059303,
+        "p95": 32.20000000298023,
+        "max": 32.6000000089407
+      },
+      "slice": {
+        "n": 551,
+        "median": 0.10000000894069672,
+        "p95": 8.099999994039536,
+        "max": 8.299999997019768
+      },
+      "audio": {
+        "rendered": 109952,
+        "missing": 256,
+        "dropped": 0
+      },
+      "hidden": false,
+      "phases": [
+        {
+          "label": "load-start",
+          "debtMs": 0.399774346562225
+        },
+        {
+          "label": "load-end",
+          "debtMs": 0.19997179741812943
+        },
+        {
+          "label": "recovery-start",
+          "debtMs": 0.19997179741812943
+        },
+        {
+          "label": "recovery-end",
+          "debtMs": 0.1998984569959248
+        }
+      ]
+    },
+    {
+      "name": "stress-eab96cbe63244431ae85208a42d7c17e-baseline-canvas-load0-stall100-render0",
+      "suiteId": "stress-eab96cbe63244431ae85208a42d7c17e",
+      "mode": "baseline",
+      "renderer": "canvas",
+      "load": 0,
+      "stall": 100,
+      "renderCost": 0,
+      "packetSizes": [
+        512
+      ],
+      "captureCount": 130,
+      "eligibleCaptures": 130,
+      "submittedCount": 127,
+      "missingCount": 3,
+      "duplicateCount": 0,
+      "phaseErrorT": 0,
+      "delay": {
+        "n": 127,
+        "median": 5.59407684089183,
+        "p95": 12.49407683195136,
+        "max": 57.69407683493159
+      },
+      "gap": {
+        "n": 126,
+        "median": 18.30000001192093,
+        "p95": 31.69999998807907,
+        "max": 105.29999999701977
+      },
+      "slice": {
+        "n": 627,
+        "median": 0.10000000894069672,
+        "p95": 0.20000000298023224,
+        "max": 1.2999999970197678
+      },
+      "audio": {
+        "rendered": 111104,
+        "missing": 3584,
+        "dropped": 3010
+      },
+      "hidden": false,
+      "phases": [
+        {
+          "label": "load-start",
+          "debtMs": 0.09988153365878816
+        },
+        {
+          "label": "load-end",
+          "debtMs": 0.1999830736824606
+        },
+        {
+          "label": "stall-end",
+          "debtMs": 100.19998307368246
+        },
+        {
+          "label": "recovery-start",
+          "debtMs": 100.19998307368246
+        },
+        {
+          "label": "recovery-end",
+          "debtMs": 0.09992103038666755
+        }
+      ]
+    },
+    {
+      "name": "stress-eab96cbe63244431ae85208a42d7c17e-baseline-canvas-load125-stall0-render0",
+      "suiteId": "stress-eab96cbe63244431ae85208a42d7c17e",
+      "mode": "baseline",
+      "renderer": "canvas",
+      "load": 1.25,
+      "stall": 0,
+      "renderCost": 0,
+      "packetSizes": [
+        512
+      ],
+      "captureCount": 133,
+      "eligibleCaptures": 133,
+      "submittedCount": 77,
+      "missingCount": 56,
+      "duplicateCount": 0,
+      "phaseErrorT": 0,
+      "delay": {
+        "n": 77,
+        "median": 8.994076831951133,
+        "p95": 372.79407682897113,
+        "max": 421.49407683195136
+      },
+      "gap": {
+        "n": 76,
+        "median": 21.899999991059303,
+        "p95": 62.900000005960464,
+        "max": 63
+      },
+      "slice": {
+        "n": 277,
+        "median": 0.10000000894069672,
+        "p95": 62.5,
+        "max": 62.5
+      },
+      "audio": {
+        "rendered": 101376,
+        "missing": 14592,
+        "dropped": 18754
+      },
+      "hidden": false,
+      "phases": [
+        {
+          "label": "load-start",
+          "debtMs": 88.19984204587183
+        },
+        {
+          "label": "load-end",
+          "debtMs": 407.7998420399115
+        },
+        {
+          "label": "recovery-start",
+          "debtMs": 407.7998420399115
+        },
+        {
+          "label": "recovery-end",
+          "debtMs": 0.09999999403953552
+        }
+      ]
+    },
+    {
+      "name": "stress-eab96cbe63244431ae85208a42d7c17e-baseline-canvas-load50-stall0-render0",
+      "suiteId": "stress-eab96cbe63244431ae85208a42d7c17e",
+      "mode": "baseline",
+      "renderer": "canvas",
+      "load": 0.5,
+      "stall": 0,
+      "renderCost": 0,
+      "packetSizes": [
+        512
+      ],
+      "captureCount": 126,
+      "eligibleCaptures": 125,
+      "submittedCount": 125,
+      "missingCount": 0,
+      "duplicateCount": 0,
+      "phaseErrorT": 0,
+      "delay": {
+        "n": 125,
+        "median": 4.494076831951247,
+        "p95": 14.594076825990896,
+        "max": 15.294076828971129
+      },
+      "gap": {
+        "n": 124,
+        "median": 18.900000005960464,
+        "p95": 32.5,
+        "max": 32.70000000298023
+      },
+      "slice": {
+        "n": 627,
+        "median": 1.699999988079071,
+        "p95": 2.5,
+        "max": 3.1000000089406967
+      },
+      "audio": {
+        "rendered": 110464,
+        "missing": 640,
+        "dropped": 0
+      },
+      "hidden": false,
+      "phases": [
+        {
+          "label": "load-start",
+          "debtMs": 2.2997292176627866
+        },
+        {
+          "label": "load-end",
+          "debtMs": 1.7998758836056368
+        },
+        {
+          "label": "recovery-start",
+          "debtMs": 1.7998758836056368
+        },
+        {
+          "label": "recovery-end",
+          "debtMs": 0.1999605062524097
+        }
+      ]
+    },
+    {
+      "name": "stress-eab96cbe63244431ae85208a42d7c17e-baseline-canvas-load90-stall0-render0",
+      "suiteId": "stress-eab96cbe63244431ae85208a42d7c17e",
+      "mode": "baseline",
+      "renderer": "canvas",
+      "load": 0.9,
+      "stall": 0,
+      "renderCost": 0,
+      "packetSizes": [
+        512
+      ],
+      "captureCount": 126,
+      "eligibleCaptures": 126,
+      "submittedCount": 126,
+      "missingCount": 0,
+      "duplicateCount": 0,
+      "phaseErrorT": 0,
+      "delay": {
+        "n": 126,
+        "median": 6.594076825990669,
+        "p95": 16.19407683493148,
+        "max": 17.094076825990783
+      },
+      "gap": {
+        "n": 125,
+        "median": 17.799999997019768,
+        "p95": 32.5,
+        "max": 33
+      },
+      "slice": {
+        "n": 624,
+        "median": 3.2000000029802322,
+        "p95": 4.5,
+        "max": 5.4000000059604645
+      },
+      "audio": {
+        "rendered": 110208,
+        "missing": 128,
+        "dropped": 0
+      },
+      "hidden": false,
+      "phases": [
+        {
+          "label": "load-start",
+          "debtMs": 3.499988723735612
+        },
+        {
+          "label": "load-end",
+          "debtMs": 3.299898465936849
+        },
+        {
+          "label": "recovery-start",
+          "debtMs": 3.299898465936849
+        },
+        {
+          "label": "recovery-end",
+          "debtMs": 0.19979127287979281
+        }
+      ]
+    },
+    {
+      "name": "stress-eab96cbe63244431ae85208a42d7c17e-baseline-webgl-load0-stall0-render20",
+      "suiteId": "stress-eab96cbe63244431ae85208a42d7c17e",
+      "mode": "baseline",
+      "renderer": "webgl",
+      "load": 0,
+      "stall": 0,
+      "renderCost": 20,
+      "packetSizes": [
+        512
+      ],
+      "captureCount": 131,
+      "eligibleCaptures": 131,
+      "submittedCount": 88,
+      "missingCount": 43,
+      "duplicateCount": 0,
+      "phaseErrorT": 0,
+      "delay": {
+        "n": 88,
+        "median": 13.294076828970901,
+        "p95": 66.99407683195136,
+        "max": 71.5940768259909
+      },
+      "gap": {
+        "n": 87,
+        "median": 31.700000002980232,
+        "p95": 61,
+        "max": 61.20000000298023
+      },
+      "slice": {
+        "n": 295,
+        "median": 0.10000000894069672,
+        "p95": 40.8999999910593,
+        "max": 60.900000005960464
+      },
+      "audio": {
+        "rendered": 112256,
+        "missing": 3328,
+        "dropped": 3394
+      },
+      "hidden": false,
+      "phases": [
+        {
+          "label": "load-start",
+          "debtMs": 20.499858972189315
+        },
+        {
+          "label": "load-end",
+          "debtMs": 61.299740508828336
+        },
+        {
+          "label": "recovery-start",
+          "debtMs": 61.299740508828336
+        },
+        {
+          "label": "recovery-end",
+          "debtMs": 0.19979692591323328
+        }
+      ]
+    },
+    {
+      "name": "stress-eab96cbe63244431ae85208a42d7c17e-baseline-webgl-load0-stall0-render8",
+      "suiteId": "stress-eab96cbe63244431ae85208a42d7c17e",
+      "mode": "baseline",
+      "renderer": "webgl",
+      "load": 0,
+      "stall": 0,
+      "renderCost": 8,
+      "packetSizes": [
+        512
+      ],
+      "captureCount": 126,
+      "eligibleCaptures": 125,
+      "submittedCount": 125,
+      "missingCount": 0,
+      "duplicateCount": 0,
+      "phaseErrorT": 0,
+      "delay": {
+        "n": 125,
+        "median": 8.894076837911825,
+        "p95": 19.994076831951247,
+        "max": 20.094076840891944
+      },
+      "gap": {
+        "n": 124,
+        "median": 16.5,
+        "p95": 32.5,
+        "max": 32.79999999701977
+      },
+      "slice": {
+        "n": 552,
+        "median": 0.10000000894069672,
+        "p95": 8.099999994039536,
+        "max": 8.200000002980232
+      },
+      "audio": {
+        "rendered": 110336,
+        "missing": 384,
+        "dropped": 0
+      },
+      "hidden": false,
+      "phases": [
+        {
+          "label": "load-start",
+          "debtMs": 0.29985898411024436
+        },
+        {
+          "label": "load-end",
+          "debtMs": 0.09974615888154403
+        },
+        {
+          "label": "recovery-start",
+          "debtMs": 0.09974615888154403
+        },
+        {
+          "label": "recovery-end",
+          "debtMs": 0.09996051221287416
+        }
+      ]
+    },
+    {
+      "name": "stress-eab96cbe63244431ae85208a42d7c17e-baseline-webgl-load0-stall100-render0",
+      "suiteId": "stress-eab96cbe63244431ae85208a42d7c17e",
+      "mode": "baseline",
+      "renderer": "webgl",
+      "load": 0,
+      "stall": 100,
+      "renderCost": 0,
+      "packetSizes": [
+        512
+      ],
+      "captureCount": 131,
+      "eligibleCaptures": 131,
+      "submittedCount": 127,
+      "missingCount": 4,
+      "duplicateCount": 0,
+      "phaseErrorT": 0,
+      "delay": {
+        "n": 127,
+        "median": 3.7940768289709013,
+        "p95": 10.694076834931593,
+        "max": 58.79407682897113
+      },
+      "gap": {
+        "n": 126,
+        "median": 19.299999997019768,
+        "p95": 29.899999991059303,
+        "max": 108.20000000298023
+      },
+      "slice": {
+        "n": 628,
+        "median": 0.10000000894069672,
+        "p95": 0.20000000298023224,
+        "max": 1.5
+      },
+      "audio": {
+        "rendered": 110976,
+        "missing": 3712,
+        "dropped": 3010
+      },
+      "hidden": false,
+      "phases": [
+        {
+          "label": "load-start",
+          "debtMs": 0.29977435252268947
+        },
+        {
+          "label": "load-end",
+          "debtMs": 0.09979127884025729
+        },
+        {
+          "label": "stall-end",
+          "debtMs": 100.09979127884026
+        },
+        {
+          "label": "recovery-start",
+          "debtMs": 100.09979127884026
+        },
+        {
+          "label": "recovery-end",
+          "debtMs": 0.19987025143382198
+        }
+      ]
+    },
+    {
+      "name": "stress-eab96cbe63244431ae85208a42d7c17e-baseline-webgl-load125-stall0-render0",
+      "suiteId": "stress-eab96cbe63244431ae85208a42d7c17e",
+      "mode": "baseline",
+      "renderer": "webgl",
+      "load": 1.25,
+      "stall": 0,
+      "renderCost": 0,
+      "packetSizes": [
+        512
+      ],
+      "captureCount": 133,
+      "eligibleCaptures": 132,
+      "submittedCount": 76,
+      "missingCount": 56,
+      "duplicateCount": 0,
+      "phaseErrorT": 0,
+      "delay": {
+        "n": 76,
+        "median": 9.59407684089183,
+        "p95": 372.49407683195136,
+        "max": 420.59407684089206
+      },
+      "gap": {
+        "n": 75,
+        "median": 21.299999997019768,
+        "p95": 62.79999999701977,
+        "max": 62.900000005960464
+      },
+      "slice": {
+        "n": 276,
+        "median": 0.10000000894069672,
+        "p95": 62.5,
+        "max": 62.5
+      },
+      "audio": {
+        "rendered": 101376,
+        "missing": 14592,
+        "dropped": 18754
+      },
+      "hidden": false,
+      "phases": [
+        {
+          "label": "load-start",
+          "debtMs": 91.49983076662721
+        },
+        {
+          "label": "load-end",
+          "debtMs": 409.59983077556785
+        },
+        {
+          "label": "recovery-start",
+          "debtMs": 409.59983077556785
+        },
+        {
+          "label": "recovery-end",
+          "debtMs": 0.19993795372374734
+        }
+      ]
+    },
+    {
+      "name": "stress-eab96cbe63244431ae85208a42d7c17e-baseline-webgl-load50-stall0-render0",
+      "suiteId": "stress-eab96cbe63244431ae85208a42d7c17e",
+      "mode": "baseline",
+      "renderer": "webgl",
+      "load": 0.5,
+      "stall": 0,
+      "renderCost": 0,
+      "packetSizes": [
+        512
+      ],
+      "captureCount": 126,
+      "eligibleCaptures": 126,
+      "submittedCount": 126,
+      "missingCount": 0,
+      "duplicateCount": 0,
+      "phaseErrorT": 0,
+      "delay": {
+        "n": 126,
+        "median": 3.8940768379118254,
+        "p95": 10.894076837911825,
+        "max": 11.994076831951247
+      },
+      "gap": {
+        "n": 125,
+        "median": 18.899999991059303,
+        "p95": 29.700000002980232,
+        "max": 30.5
+      },
+      "slice": {
+        "n": 627,
+        "median": 1.7000000029802322,
+        "p95": 2.4000000059604645,
+        "max": 2.9000000059604645
+      },
+      "audio": {
+        "rendered": 110208,
+        "missing": 0,
+        "dropped": 0
+      },
+      "hidden": false,
+      "phases": [
+        {
+          "label": "load-start",
+          "debtMs": 2.399774361463386
+        },
+        {
+          "label": "load-end",
+          "debtMs": 1.9997912848007218
+        },
+        {
+          "label": "recovery-start",
+          "debtMs": 1.9997912848007218
+        },
+        {
+          "label": "recovery-end",
+          "debtMs": 0.2998928129036358
+        }
+      ]
+    },
+    {
+      "name": "stress-eab96cbe63244431ae85208a42d7c17e-baseline-webgl-load90-stall0-render0",
+      "suiteId": "stress-eab96cbe63244431ae85208a42d7c17e",
+      "mode": "baseline",
+      "renderer": "webgl",
+      "load": 0.9,
+      "stall": 0,
+      "renderCost": 0,
+      "packetSizes": [
+        512
+      ],
+      "captureCount": 126,
+      "eligibleCaptures": 126,
+      "submittedCount": 126,
+      "missingCount": 0,
+      "duplicateCount": 0,
+      "phaseErrorT": 0,
+      "delay": {
+        "n": 126,
+        "median": 6.4940768319511335,
+        "p95": 15.694076820030318,
+        "max": 17.094076825990896
+      },
+      "gap": {
+        "n": 125,
+        "median": 17.900000005960464,
+        "p95": 32.29999999701977,
+        "max": 32.900000005960464
+      },
+      "slice": {
+        "n": 625,
+        "median": 3.2000000029802322,
+        "p95": 4.299999997019768,
+        "max": 5.5
+      },
+      "audio": {
+        "rendered": 110464,
+        "missing": 128,
+        "dropped": 0
+      },
+      "hidden": false,
+      "phases": [
+        {
+          "label": "load-start",
+          "debtMs": 3.099830760666748
+        },
+        {
+          "label": "load-end",
+          "debtMs": 3.5
+        },
+        {
+          "label": "recovery-start",
+          "debtMs": 3.5
+        },
+        {
+          "label": "recovery-end",
+          "debtMs": 0.09997742660971198
+        }
+      ]
+    },
+    {
+      "name": "stress-eab96cbe63244431ae85208a42d7c17e-production-canvas-load0-stall0-render20",
+      "suiteId": "stress-eab96cbe63244431ae85208a42d7c17e",
+      "mode": "production",
+      "renderer": "canvas",
+      "load": 0,
+      "stall": 0,
+      "renderCost": 20,
+      "packetSizes": [
+        512
+      ],
+      "captureCount": 131,
+      "eligibleCaptures": 131,
+      "submittedCount": 95,
+      "missingCount": 36,
+      "duplicateCount": 0,
+      "phaseErrorT": 0,
+      "delay": {
+        "n": 95,
+        "median": 8.194076834931366,
+        "p95": 66.6940768349316,
+        "max": 71.59407684089206
+      },
+      "gap": {
+        "n": 94,
+        "median": 26.700000002980232,
+        "p95": 60.900000005960464,
+        "max": 61.30000001192093
+      },
+      "slice": {
+        "n": 371,
+        "median": 0.09999999403953552,
+        "p95": 40.79999999701977,
+        "max": 60.900000005960464
+      },
+      "audio": {
+        "rendered": 112128,
+        "missing": 3456,
+        "dropped": 3010
+      },
+      "hidden": false,
+      "phases": [
+        {
+          "label": "load-start",
+          "debtMs": 20.599808208137915
+        },
+        {
+          "label": "load-end",
+          "debtMs": 61.49987026335498
+        },
+        {
+          "label": "recovery-start",
+          "debtMs": 61.49987026335498
+        },
+        {
+          "label": "recovery-end",
+          "debtMs": 0.09996615034515344
+        }
+      ]
+    },
+    {
+      "name": "stress-eab96cbe63244431ae85208a42d7c17e-production-canvas-load0-stall0-render8",
+      "suiteId": "stress-eab96cbe63244431ae85208a42d7c17e",
+      "mode": "production",
+      "renderer": "canvas",
+      "load": 0,
+      "stall": 0,
+      "renderCost": 8,
+      "packetSizes": [
+        512
+      ],
+      "captureCount": 125,
+      "eligibleCaptures": 125,
+      "submittedCount": 125,
+      "missingCount": 0,
+      "duplicateCount": 0,
+      "phaseErrorT": 0,
+      "delay": {
+        "n": 125,
+        "median": 8.594076840891944,
+        "p95": 9.594076840892058,
+        "max": 13.194076834931593
+      },
+      "gap": {
+        "n": 124,
+        "median": 19.900000005960464,
+        "p95": 26.900000005960464,
+        "max": 27.599999994039536
+      },
+      "slice": {
+        "n": 682,
+        "median": 0.09999999403953552,
+        "p95": 8.099999994039536,
+        "max": 8.299999997019768
+      },
+      "audio": {
+        "rendered": 110208,
+        "missing": 0,
+        "dropped": 0
+      },
+      "hidden": false,
+      "phases": [
+        {
+          "label": "load-start",
+          "debtMs": 0.199966159285907
+        },
+        {
+          "label": "load-end",
+          "debtMs": 0.09999437080864482
+        },
+        {
+          "label": "recovery-start",
+          "debtMs": 0.09999437080864482
+        },
+        {
+          "label": "recovery-end",
+          "debtMs": 0.09987589552656573
+        }
+      ]
+    },
+    {
+      "name": "stress-eab96cbe63244431ae85208a42d7c17e-production-canvas-load0-stall100-render0",
+      "suiteId": "stress-eab96cbe63244431ae85208a42d7c17e",
+      "mode": "production",
+      "renderer": "canvas",
+      "load": 0,
+      "stall": 100,
+      "renderCost": 0,
+      "packetSizes": [
+        512
+      ],
+      "captureCount": 131,
+      "eligibleCaptures": 130,
+      "submittedCount": 126,
+      "missingCount": 4,
+      "duplicateCount": 0,
+      "phaseErrorT": 0,
+      "delay": {
+        "n": 126,
+        "median": 7.9940768319511335,
+        "p95": 8.294076828971129,
+        "max": 58.49407683195136
+      },
+      "gap": {
+        "n": 125,
+        "median": 13.599999994039536,
+        "p95": 27,
+        "max": 110.30000001192093
+      },
+      "slice": {
+        "n": 816,
+        "median": 0.09999999403953552,
+        "p95": 0.20000000298023224,
+        "max": 1.2999999970197678
+      },
+      "audio": {
+        "rendered": 111232,
+        "missing": 3840,
+        "dropped": 3266
+      },
+      "hidden": false,
+      "phases": [
+        {
+          "label": "load-start",
+          "debtMs": 0.29985896920908317
+        },
+        {
+          "label": "load-end",
+          "debtMs": 0.1999210244259757
+        },
+        {
+          "label": "stall-end",
+          "debtMs": 100.19992102442598
+        },
+        {
+          "label": "recovery-start",
+          "debtMs": 100.19992102442598
+        },
+        {
+          "label": "recovery-end",
+          "debtMs": 0.29979126691932834
+        }
+      ]
+    },
+    {
+      "name": "stress-eab96cbe63244431ae85208a42d7c17e-production-canvas-load125-stall0-render0",
+      "suiteId": "stress-eab96cbe63244431ae85208a42d7c17e",
+      "mode": "production",
+      "renderer": "canvas",
+      "load": 1.25,
+      "stall": 0,
+      "renderCost": 0,
+      "packetSizes": [
+        512
+      ],
+      "captureCount": 132,
+      "eligibleCaptures": 132,
+      "submittedCount": 77,
+      "missingCount": 55,
+      "duplicateCount": 0,
+      "phaseErrorT": 0,
+      "delay": {
+        "n": 77,
+        "median": 8.794076828971129,
+        "p95": 366.0940768259909,
+        "max": 414.5940768259909
+      },
+      "gap": {
+        "n": 76,
+        "median": 26.700000002980232,
+        "p95": 62.900000005960464,
+        "max": 63
+      },
+      "slice": {
+        "n": 350,
+        "median": 0.09999999403953552,
+        "p95": 62.5,
+        "max": 62.5
+      },
+      "audio": {
+        "rendered": 101376,
+        "missing": 14976,
+        "dropped": 18754
+      },
+      "hidden": false,
+      "phases": [
+        {
+          "label": "load-start",
+          "debtMs": 80.49990973028025
+        },
+        {
+          "label": "load-end",
+          "debtMs": 400.3999097362407
+        },
+        {
+          "label": "recovery-start",
+          "debtMs": 400.3999097362407
+        },
+        {
+          "label": "recovery-end",
+          "debtMs": -0.00025385005938005634
+        }
+      ]
+    },
+    {
+      "name": "stress-eab96cbe63244431ae85208a42d7c17e-production-canvas-load50-stall0-render0",
+      "suiteId": "stress-eab96cbe63244431ae85208a42d7c17e",
+      "mode": "production",
+      "renderer": "canvas",
+      "load": 0.5,
+      "stall": 0,
+      "renderCost": 0,
+      "packetSizes": [
+        512
+      ],
+      "captureCount": 126,
+      "eligibleCaptures": 126,
+      "submittedCount": 126,
+      "missingCount": 0,
+      "duplicateCount": 0,
+      "phaseErrorT": 0,
+      "delay": {
+        "n": 126,
+        "median": 8.594076825990669,
+        "p95": 10.894076823010664,
+        "max": 11.694076820030432
+      },
+      "gap": {
+        "n": 125,
+        "median": 15.299999997019768,
+        "p95": 27.600000008940697,
+        "max": 28.899999991059303
+      },
+      "slice": {
+        "n": 811,
+        "median": 0.7999999970197678,
+        "p95": 2.5,
+        "max": 3.0999999940395355
+      },
+      "audio": {
+        "rendered": 110592,
+        "missing": 128,
+        "dropped": 0
+      },
+      "hidden": false,
+      "phases": [
+        {
+          "label": "load-start",
+          "debtMs": 1.0997912788402004
+        },
+        {
+          "label": "load-end",
+          "debtMs": 2.2998533310769744
+        },
+        {
+          "label": "recovery-start",
+          "debtMs": 2.2998533310769744
+        },
+        {
+          "label": "recovery-end",
+          "debtMs": 0.19999998807907104
+        }
+      ]
+    },
+    {
+      "name": "stress-eab96cbe63244431ae85208a42d7c17e-production-canvas-load90-stall0-render0",
+      "suiteId": "stress-eab96cbe63244431ae85208a42d7c17e",
+      "mode": "production",
+      "renderer": "canvas",
+      "load": 0.9,
+      "stall": 0,
+      "renderCost": 0,
+      "packetSizes": [
+        512
+      ],
+      "captureCount": 126,
+      "eligibleCaptures": 126,
+      "submittedCount": 126,
+      "missingCount": 0,
+      "duplicateCount": 0,
+      "phaseErrorT": 0,
+      "delay": {
+        "n": 126,
+        "median": 7.7940768438720625,
+        "p95": 14.29407684387229,
+        "max": 15.79407684387229
+      },
+      "gap": {
+        "n": 125,
+        "median": 17.5,
+        "p95": 27.599999994039536,
+        "max": 31
+      },
+      "slice": {
+        "n": 766,
+        "median": 2.4000000059604645,
+        "p95": 4,
+        "max": 5.299999997019768
+      },
+      "audio": {
+        "rendered": 110336,
+        "missing": 256,
+        "dropped": 0
+      },
+      "hidden": false,
+      "phases": [
+        {
+          "label": "load-start",
+          "debtMs": 3.2999605151932485
+        },
+        {
+          "label": "load-end",
+          "debtMs": 3.9998702633549783
+        },
+        {
+          "label": "recovery-start",
+          "debtMs": 3.9998702633549783
+        },
+        {
+          "label": "recovery-end",
+          "debtMs": 0.09982513743580057
+        }
+      ]
+    },
+    {
+      "name": "stress-eab96cbe63244431ae85208a42d7c17e-production-webgl-load0-stall0-render20",
+      "suiteId": "stress-eab96cbe63244431ae85208a42d7c17e",
+      "mode": "production",
+      "renderer": "webgl",
+      "load": 0,
+      "stall": 0,
+      "renderCost": 20,
+      "packetSizes": [
+        512
+      ],
+      "captureCount": 130,
+      "eligibleCaptures": 130,
+      "submittedCount": 94,
+      "missingCount": 36,
+      "duplicateCount": 0,
+      "phaseErrorT": 0,
+      "delay": {
+        "n": 94,
+        "median": 9.394076837911598,
+        "p95": 70.59407684089206,
+        "max": 76.39407683791183
+      },
+      "gap": {
+        "n": 93,
+        "median": 26.69999998807907,
+        "p95": 61.30000001192093,
+        "max": 61.6000000089407
+      },
+      "slice": {
+        "n": 369,
+        "median": 0.09999999403953552,
+        "p95": 40.900000005960464,
+        "max": 61.20000000298023
+      },
+      "audio": {
+        "rendered": 111360,
+        "missing": 3200,
+        "dropped": 3394
+      },
+      "hidden": false,
+      "phases": [
+        {
+          "label": "load-start",
+          "debtMs": 20.39998307666275
+        },
+        {
+          "label": "load-end",
+          "debtMs": 75.29983076364692
+        },
+        {
+          "label": "recovery-start",
+          "debtMs": 75.29983076364692
+        },
+        {
+          "label": "recovery-end",
+          "debtMs": 0.09989846295638927
+        }
+      ]
+    },
+    {
+      "name": "stress-eab96cbe63244431ae85208a42d7c17e-production-webgl-load0-stall0-render8",
+      "suiteId": "stress-eab96cbe63244431ae85208a42d7c17e",
+      "mode": "production",
+      "renderer": "webgl",
+      "load": 0,
+      "stall": 0,
+      "renderCost": 8,
+      "packetSizes": [
+        512
+      ],
+      "captureCount": 125,
+      "eligibleCaptures": 125,
+      "submittedCount": 125,
+      "missingCount": 0,
+      "duplicateCount": 0,
+      "phaseErrorT": 0,
+      "delay": {
+        "n": 125,
+        "median": 8.99407683195136,
+        "p95": 9.594076825990783,
+        "max": 9.794076828971015
+      },
+      "gap": {
+        "n": 124,
+        "median": 20,
+        "p95": 26.799999997019768,
+        "max": 26.900000005960464
+      },
+      "slice": {
+        "n": 702,
+        "median": 0.09999999403953552,
+        "p95": 8.099999994039536,
+        "max": 8.300000011920929
+      },
+      "audio": {
+        "rendered": 110208,
+        "missing": 128,
+        "dropped": 0
+      },
+      "hidden": false,
+      "phases": [
+        {
+          "label": "load-start",
+          "debtMs": 0.2999661533254425
+        },
+        {
+          "label": "load-end",
+          "debtMs": 0.099881533658845
+        },
+        {
+          "label": "recovery-start",
+          "debtMs": 0.099881533658845
+        },
+        {
+          "label": "recovery-end",
+          "debtMs": 0.19976870544996927
+        }
+      ]
+    },
+    {
+      "name": "stress-eab96cbe63244431ae85208a42d7c17e-production-webgl-load0-stall100-render0",
+      "suiteId": "stress-eab96cbe63244431ae85208a42d7c17e",
+      "mode": "production",
+      "renderer": "webgl",
+      "load": 0,
+      "stall": 100,
+      "renderCost": 0,
+      "packetSizes": [
+        512
+      ],
+      "captureCount": 131,
+      "eligibleCaptures": 130,
+      "submittedCount": 127,
+      "missingCount": 3,
+      "duplicateCount": 0,
+      "phaseErrorT": 0,
+      "delay": {
+        "n": 127,
+        "median": 7.9940768319511335,
+        "p95": 8.19407683493148,
+        "max": 101.39407682301066
+      },
+      "gap": {
+        "n": 126,
+        "median": 13.5,
+        "p95": 26.899999991059303,
+        "max": 113.29999999701977
+      },
+      "slice": {
+        "n": 815,
+        "median": 0.09999999403953552,
+        "p95": 0.20000000298023224,
+        "max": 1.5999999940395355
+      },
+      "audio": {
+        "rendered": 111104,
+        "missing": 4096,
+        "dropped": 3138
+      },
+      "hidden": false,
+      "phases": [
+        {
+          "label": "load-start",
+          "debtMs": 0.2998815366390204
+        },
+        {
+          "label": "load-end",
+          "debtMs": 0.09998307964292508
+        },
+        {
+          "label": "stall-end",
+          "debtMs": 100.19998307368246
+        },
+        {
+          "label": "recovery-start",
+          "debtMs": 100.19998307368246
+        },
+        {
+          "label": "recovery-end",
+          "debtMs": 0.09984768996446292
+        }
+      ]
+    },
+    {
+      "name": "stress-eab96cbe63244431ae85208a42d7c17e-production-webgl-load125-stall0-render0",
+      "suiteId": "stress-eab96cbe63244431ae85208a42d7c17e",
+      "mode": "production",
+      "renderer": "webgl",
+      "load": 1.25,
+      "stall": 0,
+      "renderCost": 0,
+      "packetSizes": [
+        512
+      ],
+      "captureCount": 133,
+      "eligibleCaptures": 133,
+      "submittedCount": 77,
+      "missingCount": 56,
+      "duplicateCount": 0,
+      "phaseErrorT": 0,
+      "delay": {
+        "n": 77,
+        "median": 8.194076834931366,
+        "p95": 375.79407682897113,
+        "max": 423.8940768379118
+      },
+      "gap": {
+        "n": 76,
+        "median": 26.700000002980232,
+        "p95": 62.79999999701977,
+        "max": 62.79999999701977
+      },
+      "slice": {
+        "n": 349,
+        "median": 0.09999999403953552,
+        "p95": 62.5,
+        "max": 62.5
+      },
+      "audio": {
+        "rendered": 101376,
+        "missing": 14592,
+        "dropped": 18754
+      },
+      "hidden": false,
+      "phases": [
+        {
+          "label": "load-start",
+          "debtMs": 91.09993794478305
+        },
+        {
+          "label": "load-end",
+          "debtMs": 408.2999379477633
+        },
+        {
+          "label": "recovery-start",
+          "debtMs": 408.2999379477633
+        },
+        {
+          "label": "recovery-end",
+          "debtMs": 0.20000000298023224
+        }
+      ]
+    },
+    {
+      "name": "stress-eab96cbe63244431ae85208a42d7c17e-production-webgl-load50-stall0-render0",
+      "suiteId": "stress-eab96cbe63244431ae85208a42d7c17e",
+      "mode": "production",
+      "renderer": "webgl",
+      "load": 0.5,
+      "stall": 0,
+      "renderCost": 0,
+      "packetSizes": [
+        512
+      ],
+      "captureCount": 126,
+      "eligibleCaptures": 125,
+      "submittedCount": 125,
+      "missingCount": 0,
+      "duplicateCount": 0,
+      "phaseErrorT": 0,
+      "delay": {
+        "n": 125,
+        "median": 9.394076837911598,
+        "p95": 11.794076828971015,
+        "max": 13.19407683493148
+      },
+      "gap": {
+        "n": 124,
+        "median": 24.100000008940697,
+        "p95": 27.899999991059303,
+        "max": 28.700000002980232
+      },
+      "slice": {
+        "n": 812,
+        "median": 1,
+        "p95": 2.3999999910593033,
+        "max": 3
+      },
+      "audio": {
+        "rendered": 110464,
+        "missing": 128,
+        "dropped": 0
+      },
+      "hidden": false,
+      "phases": [
+        {
+          "label": "load-start",
+          "debtMs": 1.899966147364978
+        },
+        {
+          "label": "load-end",
+          "debtMs": 2.099853328096742
+        },
+        {
+          "label": "recovery-start",
+          "debtMs": 2.099853328096742
+        },
+        {
+          "label": "recovery-end",
+          "debtMs": 0.19987588956610125
+        }
+      ]
+    },
+    {
+      "name": "stress-eab96cbe63244431ae85208a42d7c17e-production-webgl-load90-stall0-render0",
+      "suiteId": "stress-eab96cbe63244431ae85208a42d7c17e",
+      "mode": "production",
+      "renderer": "webgl",
+      "load": 0.9,
+      "stall": 0,
+      "renderCost": 0,
+      "packetSizes": [
+        512
+      ],
+      "captureCount": 125,
+      "eligibleCaptures": 125,
+      "submittedCount": 125,
+      "missingCount": 0,
+      "duplicateCount": 0,
+      "phaseErrorT": 0,
+      "delay": {
+        "n": 125,
+        "median": 7.394076837911598,
+        "p95": 13.094076825990896,
+        "max": 15.194076834931593
+      },
+      "gap": {
+        "n": 124,
+        "median": 21.200000002980232,
+        "p95": 27.700000002980232,
+        "max": 30.700000002980232
+      },
+      "slice": {
+        "n": 775,
+        "median": 2.4000000059604645,
+        "p95": 3.9000000059604645,
+        "max": 5.0999999940395355
+      },
+      "audio": {
+        "rendered": 110208,
+        "missing": 0,
+        "dropped": 0
+      },
+      "hidden": false,
+      "phases": [
+        {
+          "label": "load-start",
+          "debtMs": 2.3999830766627497
+        },
+        {
+          "label": "load-end",
+          "debtMs": 2.6998758895661013
+        },
+        {
+          "label": "recovery-start",
+          "debtMs": 2.6998758895661013
+        },
+        {
+          "label": "recovery-end",
+          "debtMs": 0.09997744151087318
+        }
+      ]
+    }
+  ]
+}

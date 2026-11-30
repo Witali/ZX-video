@@ -1,5 +1,51 @@
 # Changelog and optimization experiments
 
+## 2026-11-30 — Integrate vsync presentation with slow-host protection
+
+- **Objective/baseline:** Implement and test the local candidate from
+  `de59e9b0`, including slower computers. Retain the uncontended 128K engine
+  profile, 70,908 T/20 ms, existing INT epoch/36-T pulse, normal 4-ms timer,
+  512-frame PCM blocks, disk bytes and the 50–300-ms audio setting.
+- **Change:** One foreground rAF driver pulses the shared paced clock and
+  submits completed fields in the same callback. Align only a stopped host
+  startup epoch, with bounded calibration fallback. Cancel deferred starts
+  on pause; retain immediate paused redraws and existing hidden-tab policy.
+  Above 8 ms of native clock debt, rAF presents without an extra catch-up
+  burst, leaving that work to the normal timer. No running epoch is rebased.
+- **Measured:** Three alternating pairs per renderer, 96 DOM edges/run,
+  1,152 total, cover all 40 actual joint-phase bins in every group. WebGL
+  median/p95/max is 18.75/32.30/32.90 ms baseline versus
+  14.35/26.20/28.70 ms integrated. Canvas is 18.90/31.70/43.10 versus
+  14.00/25.80/28.30 ms. All 2,317 eligible integrated native fields have
+  matching renderer submissions, zero duplicates and zero recurring phase
+  error. This measures method submission, not panel scanout.
+- **Slow-host coverage:** 24 local trials compare both policies/renderers
+  with synthetic 0.5/0.9/1.25 CPU occupancy, 8/20-ms capture cost and a
+  100-ms main-thread stall. At 0.5/0.9 and 8-ms capture cost there are no
+  missing integrated presentations. At 125% occupancy there are 56/55
+  unpresented WebGL/Canvas fields and maximum gaps 62.8/63.0 ms, comparable
+  to the baseline rather than the unguarded prototype's ~125-ms gap.
+  Overload/stalls still cause late frames, underruns and queue trimming;
+  one already pending field is 101.4 ms late after the 100-ms block. Native
+  event phase and packet sizes hold; all sampled recovery debts are below
+  0.3 ms after the 1-s recovery checkpoint. Synthetic work is not an exact
+  substitute for another machine's CPU/GPU.
+- **Intermediate outcomes:** Preserve the unguarded overload regression
+  and the overly strict 4-ms guard's missed useful vsyncs. The initial
+  Canvas probe instrumented the wrong renderer and provides no Canvas
+  timing evidence; a corrected, isolated final series supersedes it.
+- **Verification/limits:** Scheduler lifecycle/native-clock/field, CPU,
+  WASM audio, keyboard, buffer/filter/background, authenticated build,
+  real-ROM Elektronika and 67.2-s Expedition checks pass. Actual Canvas /
+  WebGL 1/2 pixel/bank/fullscreen/context recovery and pause/cancel/blur
+  checks pass. IAB switching/hiding never changed `document.hidden`, so
+  actual hidden-tab integration remains unqualified here; modeled hidden
+  tests pass. No physical input/audio/display or full-movie EOF claim.
+- **Decision:** Retain the implementation as a local reviewable candidate,
+  with explicit overload limits. No push, merge, deployment or release
+  replacement. Target hot-path delta is 0 B/0 T.
+  [Implementation, evidence and reproduction](web/reports/vsync-presentation/README.md).
+
 ## 2026-11-30 — Study maximum input-to-presentation latency
 
 - **Objective/baseline:** Reduce the observed browser tail after `0f519c63`,

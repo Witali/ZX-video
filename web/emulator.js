@@ -2,6 +2,7 @@
   ZX_Floppy, ZX_BetaDisk, ZX_PortFE, ZX_Port7FFD, ZX_PSG */
 import { LOWPASS_CUTOFFS, RcLowpassBank } from './audio-filter.js';
 import { DEFAULT_AUDIO_BUFFER_MS, isAudioBufferMs } from './audio-buffer.js';
+import { FrameScheduler } from './frame-scheduler.js';
 // Small adapter around pinned ZX-Dream. No upstream UI, PHP server or CDN.
 window.ZXContext = { debugMode: false };
 window.loadServerFile = async name => {
@@ -91,6 +92,7 @@ export class SpectrumPlayer {
     });
     try { await h.rom?.get_ready$(); }
     catch (error) { this.hw = null; this.container.querySelectorAll('canvas').forEach(c => c.remove()); throw error; }
+    this.frames = new FrameScheduler(h.clock, h.display);
     this.container.dataset.cpu = wasm ? 'wasm' : 'js';
     this.container.dataset.ay = cpu.audio ? 'wasm' : 'js';
     // Poll the controller's side-effect-free state, not its I/O status port.
@@ -182,17 +184,17 @@ export class SpectrumPlayer {
     this.setMuted(this.muted);
   }
   mount(bytes, boot) {
-    this.hw.clock.stop();
+    this.frames.stop();
     this.releaseKeys();
     this.hw.drives[0].insertTRD(bytes);
     this.output?.port.postMessage({ clear: true });
     if (boot) this.hw.bus.reset(2);
-    this.hw.clock.run();
+    this.frames.start();
     this.container.focus({ preventScroll: true });
   }
   pause(paused) {
-    if (paused) { this.hw.clock.stop(); this.releaseKeys(); this.audio?.suspend(); }
-    else { this.audio?.resume(); this.hw.clock.run(); }
+    if (paused) { this.frames.stop(); this.releaseKeys(); this.audio?.suspend(); }
+    else { this.audio?.resume(); this.frames.start(); }
     this.output?.port.postMessage({ clear: true });
   }
   setMuted(muted) { this.muted = muted; if (this.gain) this.gain.gain.value = muted ? 0 : 1; }
@@ -206,6 +208,7 @@ export class SpectrumPlayer {
     this.updateBackgroundClock();
   }
   updateBackgroundClock() {
+    this.frames?.visibilityChanged();
     this.output?.port.postMessage({ background: this.playInBackground && document.hidden });
   }
   setLowpassCutoff(cutoff) {
