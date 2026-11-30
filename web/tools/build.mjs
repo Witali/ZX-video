@@ -45,7 +45,9 @@ for (const path of tracked) {
   await mkdir(dirname(join(output, diskPath)), { recursive: true });
   await copyFile(join(diskRoot, path), join(output, diskPath));
   const group = catalogue.groups[entry?.group];
-  if (showInLibrary(path, entry, group)) images.push({ path, url: diskPath, name: entry?.name || path.split('/').pop(),
+  if (showInLibrary(path, entry, group)) images.push({ path,
+    url: entry?.version ? `${diskPath}?sha256=${sha256}` : diskPath,
+    ...(entry?.version ? {version: entry.version} : {}), name: entry?.name || path.split('/').pop(),
     category: entry?.category || (path.startsWith('toolkit/') || /video/i.test(path) ? 'Video' : /expedition|music|entertainer|sea.foam/i.test(path) ? 'Music' : 'Audio'),
     root: !path.includes('/'), catalogued: !!entry, bytes: bytes.length, sha256,
     description: group?.description || entry?.subject || 'Retained project experiment; no curated catalogue description.',
@@ -54,7 +56,7 @@ for (const path of tracked) {
 // Keep already shared music-menu download links usable after the disk rename.
 // This alias is deliberately absent from the selectable library catalogue.
 const demo = images.find(image => image.path === 'Expedition-33-Demo.trd');
-if (demo) await copyFile(join(output, demo.url), join(output, 'disks/ZX-Music-Menu.trd'));
+if (demo) await copyFile(join(output, 'disks', demo.path), join(output, 'disks/ZX-Music-Menu.trd'));
 const gamesIndex = images.findIndex(image => image.path === 'elektronika.trd');
 if (demo && gamesIndex >= 0) {
   const [games] = images.splice(gamesIndex, 1);

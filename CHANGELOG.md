@@ -1,5 +1,27 @@
 # Changelog and optimization experiments
 
+## 2026-11-30 — Publish qualified Elektronika 0.6
+
+- **Objective/baseline:** Replace the published Elektronika image at
+  `02e3968f` with the authorized immutable v0.6 artifact, retaining the
+  `elektronika.trd` name, position after Expedition 33, source/TZX credit,
+  accepted menu arrangement and current emulator settings.
+- **Input/change:** Import 655,360 bytes, SHA-256
+  `03ff0d4cdf38ecf9d193cc80f65a60738ebd813e4c248c1e22806dd1c86f167e`,
+  from source tag `v0.6`. Record version 0.6 and hash-bound qualification;
+  use its hash in the download URL and revalidate catalogue metadata.
+  The supplied disk fixes Slalom collision slowdown with shared recognized
+  sound kernels; game AY remains off. No emulator hot path changes.
+- **Verification:** The final-image WASM/ROM/Beta Disk smoke passes cold
+  boot, language/cursor controls, launch, pause/resume, reset and exact
+  menu restoration over 32.76 emulated seconds (1,638 fields). The source
+  gate covers 76 native cases, 66 Fuse checks, all 19 variants' 20-second
+  48K/128K-with-ULA workloads and a 60-second Slalom run. Keep tone-local,
+  ULA/IRQ and non-exhaustive timing limits explicit in the release guide.
+- **Decision:** Publish the exact LFS image after the outgoing audit and
+  authenticated build; verify the public hash and unchanged card order.
+  [Identity, scope and reproduction](games/elektronika/README.md).
+
 ## 2026-11-30 — Record measured memory-bit and dead-tail recipes
 
 - **Objective/baseline:** Retain the user-requested findings from the Elektronika

@@ -1,4 +1,4 @@
-# Elektronika — 18 games
+# Elektronika 0.6 — 18 games
 
 The 640 KiB [TR-DOS image](../../elektronika.trd) contains 18
 Elektronika games with 19 skin variants. Its main menu offers Russian and
@@ -28,32 +28,33 @@ TR-DOS adaptation. The original game firmware has separate ownership.
 
 ## Release identity and verification
 
-The imported image is exactly 655,360 bytes, with SHA-256
-`f5845fdd2bf0c8f61c454be36dbbd7c633124ebf90d4d58036df11e4e9078167`.
-It was copied from the Game_and_Watch release artifact on 2026-11-28.
-Its original tape input snapshot is
-`843e5a02708b1c25b06fb2a45a7288980a027bcb`.
+Version **0.6** is the exact 655,360-byte source release artifact, copied on
+2026-11-30 as `elektronika.trd`, with SHA-256
+`03ff0d4cdf38ecf9d193cc80f65a60738ebd813e4c248c1e22806dd1c86f167e`.
+Its immutable source tag is `v0.6`, commit
+`cf0bd5c68a8dbcca6fbc855db9223cebf02260b7`.
+The [release record](release.json) binds the image to the compact
+[source qualification](qualification-v0.6.json).
 
-The source project's baseline qualification covers real Fuse 48K and
-128K with Beta Disk: all 18 games, 19 menu/skin variants, 19 returns and
-19 held-key pause/resume checks per model. The full menu music loop passes
-on 128K, with silent fallback when AY is absent on 48K.
+The release fixes Slalom collision slowdown using shared, ROM-recognized
+sound kernels. Game AY remains off, and the accepted menu arrangement is
+retained. Source qualification covers 76 native launch/control cases and
+66 Fuse checks, including 38 cold launches. All 19 variants pass 20-second
+48K Game A and 128K-with-ULA Game B workloads with exact guest edge stamps
+and final states, zero wrong levels, AY writes or overflow. Slalom also
+passes a 60-second 128K-with-ULA workload.
 
-The final revision changes only the menu/pause font and display strings
-in all 19 game payloads. It gives uppercase Cyrillic Т and Latin T a
-one-pixel vertical stem. Source checks cover all variants in 48K, 128K
-and Pentagon configurations, plus fresh real Fuse menu boots and pause
-checks for CLASSIC Nu Pogodi and Basketbol on both 48K and 128K.
-The exact final disk's privacy check covers 48 files and all 19 decompressed
-game payloads. The [release record](release.json) distinguishes the final
-revision's evidence from the earlier full-game qualification.
+Sound synchronization is tone-local. ULA waits, startup catch-up, the final
+IRQ window and some rests retain measured jitter; unsupported sound shapes
+keep ordinary interpreter timing. This qualification is not exhaustive or
+a claim of global cycle-exact sound.
 
 The [web smoke report](browser-smoke.json) uses the exact final image,
 real Spectrum/TR-DOS ROMs, the default WASM Z80/AY and physical keyboard
-matrix values. In 32.34 emulated seconds it covers cold boot, stereo menu
+matrix values. In 32.76 emulated seconds it covers cold boot, stereo menu
 audio, Russian/English switching, cursor selection, Enter launch/reset,
 Space pause/resume with a frozen guest clock, and 0 returning to an exact
 copy of the initial menu screen. Reproduce with
 `node web/tools/check-elektronika.mjs .tmp/web-site` after building the site.
-An additional visible in-app browser check confirms boot, CLASSIC Nu Pogodi
-launch and the pause overlay opening and disappearing on Space.
+The site keeps the same file/card name and placement. Its versioned download
+URL uses the image SHA-256, and the catalogue is revalidated on page load.

@@ -188,7 +188,7 @@ document.querySelectorAll('[data-key]').forEach(button => button.addEventListene
 $('share').addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.href); status('Link copied. It opens this disk selected, ready to play.'); } catch { status('Copy the page address to share the selected disk.'); } });
 document.addEventListener('visibilitychange', updateVisibilityPause);
 try {
-  const response = await fetch('catalog.json'); if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const response = await fetch('catalog.json', {cache: 'no-cache'}); if (!response.ok) throw new Error(`HTTP ${response.status}`);
   ({ images } = await response.json()); $('total').textContent = String(images.length);
   const requested = new URL(location.href).searchParams.get('disk');
   const diskPath = requested === 'ZX-Music-Menu.trd' ? 'Expedition-33-Demo.trd' : requested;

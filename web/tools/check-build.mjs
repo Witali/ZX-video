@@ -33,7 +33,9 @@ assert.equal(catalogue.images[0].path, 'Expedition-33-Demo.trd');
 assert.equal(games.path, 'elektronika.trd', 'Games must immediately follow Expedition 33');
 assert.equal(games.name, 'elektronika.trd');
 assert.equal(games.category, 'Games');
-assert.equal(games.sha256, 'f5845fdd2bf0c8f61c454be36dbbd7c633124ebf90d4d58036df11e4e9078167');
+assert.equal(games.sha256, '03ff0d4cdf38ecf9d193cc80f65a60738ebd813e4c248c1e22806dd1c86f167e');
+assert.equal(games.version, '0.6');
+assert.equal(games.url, `disks/elektronika.trd?sha256=${games.sha256}`);
 assert.equal(games.source.url, 'https://github.com/tuklusan/game-and-watch-zx-spectrum');
 assert.deepEqual(catalogue.images.filter(image => image !== games).map(image => image.path),
   [...expected].filter(path => path !== games.path).sort(), 'Existing disk ordering must be retained');
