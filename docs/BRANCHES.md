@@ -61,7 +61,7 @@ The main tip shown is the snapshot base before this catalog commit.
 | `codex/spectrum-wasm-profile` | `0daaf6dc` | Retained branch tip. Profile Spectrum WASM audio and disk costs |
 | `codex/streaming-zx0-player` | `5856133d` | Retained branch tip. Profile decoded reserve across complete late playback runs |
 | `codex/three-disk-quality` | `2b3b4ce7` | Checked-out worktree. Evaluate a predecoded ring with direct hidden-screen output |
-| `codex/vsync-presentation` | `de59e9b0` | Active local integration and validation of vsync clock/presentation scheduling; unchanged 512-frame PCM and native machine timing; no publication |
+| `codex/vsync-presentation` | `1f8d6eed` | Completed local vsync presentation integration and slow-host checks; overload guard, unchanged PCM/machine timing; no merge or publication |
 | `codex/web-latency-audit` | `3ac01564` | Active local audit of DOM input, machine scheduling, completed-field presentation and audio queues; no publication |
 | `codex/web-player` | `67b19924` | Checked-out worktree. Present both renderers on one full-frame surface |
 | `codex/ym3812-sea-foam` | `f55d7844` | Retained branch tip. Consolidate YM3812 code and experiments in a dedicated folder |
@@ -69,7 +69,7 @@ The main tip shown is the snapshot base before this catalog commit.
 | `codex/z80-codec-tricks` | `dad28f8e` | Retained branch tip. Repair encoding in retained optimization documentation |
 | `codex/zx-compressors-plan` | `4f013998` | Retained branch tip. Plan ZX Compressors repository and subtree migration |
 | `codex/zx-neural-screen` | `4233707a` | Checked-out worktree. Dither BRIGHT whites at dark silhouettes |
-| `main` | `3e7617c3` | Integration branch and GitHub Pages deployment source |
+| `main` | `8021e706` | Integration branch and GitHub Pages deployment source |
 
 ## Remote-tracking refs
 
