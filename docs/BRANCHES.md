@@ -1,11 +1,10 @@
 # Branch catalog
 
-Snapshot taken on 2026-11-30. This inventory includes every local branch and
-remote-tracking ref currently known to this checkout. Remote-tracking tips may
-be stale. Only `origin/main` was refreshed from origin on 2026-11-30 for the
-user-authorized Pages promotion; other remote refs were not refreshed.
-Descriptions use each tip commit subject and the task context available here.
-The main tip shown is the snapshot base before this catalog commit.
+Snapshot taken on 2026-12-02. All currently known local and remote-tracking
+branches are listed below. Remote tips reflect local tracking information;
+no fetch was performed for this snapshot. Descriptions retain previously
+recorded status, supplemented by the current keyboard queue task. The main
+tip is the base before this catalog commit.
 
 ## Local branches
 
@@ -32,13 +31,14 @@ The main tip shown is the snapshot base before this catalog commit.
 | `codex/codec-zx0-mega` | `1784e45a` | Checked-out worktree. Add smaller faster optional ZX0 Mega profile |
 | `codex/codec-zx0-short` | `6db73511` | Checked-out worktree. Inline optional ZX0 repeated-match gamma tail refill |
 | `codex/compression` | `014f8194` | Retained branch tip. Add one-disk ZX0 playback with CPU-aware pacing |
-| `codex/elektronika-site` | `dbf139e0` | Active site integration for the immutable Elektronika 18-game disk, immediately after Expedition 33 |
+| `codex/elektronika-site` | `a2cca4e9` | Published Elektronika site integration through a2cca4e9; retained integration branch. |
 | `codex/emulator-speed` | `76cadba9` | Checked-out worktree. Reuse Ayumi FIR views without changing synthesis |
 | `codex/expedition33-video` | `1cabface` | Retained branch tip. Merge background playback and Expedition 33 publication work |
 | `codex/extended-audio-ram` | `f0ecf18a` | Checked-out worktree. Use extended RAM and cover-first loading on audio disks |
 | `codex/fix-audio-flutter` | `14eef308` | Checked-out worktree. Correct IMA4 PCM origin and verify periodic-noise reduction |
 | `codex/flat-colour` | `6a68bf59` | Retained branch tip. Improve line-art dark fills without losing compression |
 | `codex/generic-converter` | `7aca0910` | Checked-out worktree. Measure exact two-level fragments against FAP3 ZX0 compression |
+| `codex/keyboard-event-queue` | `a2cca4e9` | Active local implementation and Autóslalom validation of timestamped keyboard events; no publication authorized. |
 | `codex/lossless-volume` | `81a0d630` | Checked-out worktree. Measure lossless ZX0 layouts against the three-disk budget |
 | `codex/max-latency` | `de59e9b0` | Merged into main on 2026-11-30; retained worst-case latency investigation and reproduction fixtures |
 | `codex/music-art-extra` | `df31ec9c` | Checked-out worktree. Add Gustave and Sophie Spectrum artwork |
@@ -70,13 +70,12 @@ The main tip shown is the snapshot base before this catalog commit.
 | `codex/z80-codec-tricks` | `dad28f8e` | Retained branch tip. Repair encoding in retained optimization documentation |
 | `codex/zx-compressors-plan` | `4f013998` | Retained branch tip. Plan ZX Compressors repository and subtree migration |
 | `codex/zx-neural-screen` | `4233707a` | Checked-out worktree. Dither BRIGHT whites at dark silhouettes |
-| `main` | `24b96886` | Integration branch and GitHub Pages deployment source |
+| `main` | `a2cca4e9` | Integration branch and GitHub Pages deployment source |
 
-## Remote-tracking refs
+## Remote-tracking branches
 
-| Ref | Snapshot tip | Purpose at the known tip |
+| Branch | Snapshot tip | Status and purpose |
 | --- | --- | --- |
-| `origin/HEAD` | `dbf139e0` | Symbolic default-branch ref |
 | `origin/codex/attribute-mask-skip` | `dcfb9536` | Remote-tracking snapshot. Skip empty attribute reconstruction mask groups |
 | `origin/codex/attribute-updates` | `6dbb142c` | Remote-tracking snapshot. Reduce native attribute writes with two change lists |
 | `origin/codex/audio-snr-research` | `b8e4fe63` | Remote-tracking snapshot. Accelerate exact waveform preparation and integrate C pipeline |
@@ -95,8 +94,7 @@ The main tip shown is the snapshot base before this catalog commit.
 | `origin/codex/speex-port` | `c98c99f3` | Remote-tracking snapshot. Use exact small signed feedback kernels in Speex synthesis |
 | `origin/codex/vector-contours` | `30de3df2` | Remote-tracking snapshot. Evaluate integer contours and filled vector frames |
 | `origin/codex/zx-neural-screen` | `6e979400` | Remote-tracking snapshot. Fine-tune clash ranking on a local Commons photo corpus |
-| `origin/main` | `dbf139e0` | Remote-tracking snapshot. Default to the Spectrum WASM emulator and AY |
+| `origin/main` | `a2cca4e9` | Remote-tracking snapshot. Default to the Spectrum WASM emulator and AY |
 
-Checkout presence describes local workspace state only. Retained tips can
-contain experiments or completed work. Their names alone do not establish
-merge or publication status.
+Checkout presence and branch names do not by themselves establish merge or
+publication status. Retained tips may contain experiments or completed work.
