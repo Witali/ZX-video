@@ -4,7 +4,8 @@ Snapshot taken on 2026-12-02. All currently known local and remote-tracking
 branches are listed below. Only origin/main was refreshed for the keyboard
 queue publication; other remote tips retain the earlier local tracking
 snapshot. The accepted keyboard queue is deployed. The main tip is the
-merged font correction before this catalog commit and its Pages promotion.
+font candidate before this catalog commit. The user now selected combining
+the accepted native v0.7.1 runtime with these menu glyphs for final promotion.
 
 ## Local branches
 
@@ -32,7 +33,7 @@ merged font correction before this catalog commit and its Pages promotion.
 | `codex/codec-zx0-short` | `6db73511` | Checked-out worktree. Inline optional ZX0 repeated-match gamma tail refill |
 | `codex/compression` | `014f8194` | Retained branch tip. Add one-disk ZX0 playback with CPU-aware pacing |
 | `codex/elektronika-site` | `a2cca4e9` | Published Elektronika site integration through a2cca4e9; retained integration branch. |
-| `codex/elektronika-font-align` | `0be657f7` | Merged into main on 2026-12-02; corrected Ф/Й/Ё in the main/pause menus, audited 69 glyph baselines and proved preservation of all 19 game executables. Retained implementation branch. |
+| `codex/elektronika-font-align` | `29626f8b` | Active integration of the accepted native v0.7.1 runtime with the user-selected Ф/Й/Ё font; earlier font candidates retained in history. All 69 glyph baselines are audited. |
 | `codex/emulator-speed` | `76cadba9` | Checked-out worktree. Reuse Ayumi FIR views without changing synthesis |
 | `codex/expedition33-video` | `1cabface` | Retained branch tip. Merge background playback and Expedition 33 publication work |
 | `codex/extended-audio-ram` | `f0ecf18a` | Checked-out worktree. Use extended RAM and cover-first loading on audio disks |
@@ -71,7 +72,7 @@ merged font correction before this catalog commit and its Pages promotion.
 | `codex/z80-codec-tricks` | `dad28f8e` | Retained branch tip. Repair encoding in retained optimization documentation |
 | `codex/zx-compressors-plan` | `4f013998` | Retained branch tip. Plan ZX Compressors repository and subtree migration |
 | `codex/zx-neural-screen` | `4233707a` | Checked-out worktree. Dither BRIGHT whites at dark silhouettes |
-| `main` | `0be657f7` | Integration branch and GitHub Pages source; verified keyboard queue plus the user-selected v0.7.2 font correction |
+| `main` | `29626f8b` | Integration branch and Pages source; keyboard queue deployed, final runtime-plus-font promotion in progress |
 
 ## Remote-tracking branches
 
@@ -95,7 +96,7 @@ merged font correction before this catalog commit and its Pages promotion.
 | `origin/codex/speex-port` | `c98c99f3` | Remote-tracking snapshot. Use exact small signed feedback kernels in Speex synthesis |
 | `origin/codex/vector-contours` | `30de3df2` | Remote-tracking snapshot. Evaluate integer contours and filled vector frames |
 | `origin/codex/zx-neural-screen` | `6e979400` | Remote-tracking snapshot. Fine-tune clash ranking on a local Commons photo corpus |
-| `origin/main` | `f9934cc2` | Remote-tracking snapshot. Keyboard queue and the preceding Ф/Й font candidate |
+| `origin/main` | `29626f8b` | Remote-tracking snapshot. Keyboard queue and preceding font candidates |
 
 Checkout presence and branch names do not by themselves establish merge or
 publication status. Retained tips may contain experiments or completed work.
