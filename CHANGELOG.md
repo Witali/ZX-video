@@ -1,5 +1,15 @@
 # Changelog and optimization experiments
 
+## 2026-12-02 — Shorten the public Elektronika version label
+
+- **Objective/change:** Remove the user-requested `development` qualifier
+  from the site's v0.7 description, version field and linked guide title.
+- **Verification/decision:** Check the catalogue build guards and publish
+  the label correction. The image remains bound to SHA-256
+  `2ae7aa6f23df41f06eeffed245d1bd11ec4d31cb7d743e6895098d1490dd2244`.
+  Keep its existing qualification history and snapshot status; this text
+  change does not create or move a release tag.
+
 ## 2026-12-02 — Publish qualified Elektronika v0.7 development snapshot
 
 - **Objective/baseline:** Replace the user-approved site's v0.6 image at

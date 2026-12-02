@@ -1,4 +1,4 @@
-# Elektronika v0.7 development — 18 games
+# Elektronika v0.7 — 18 games
 
 The 640 KiB [TR-DOS image](../../elektronika.trd) contains 18
 Elektronika games with 19 skin variants. Its main menu offers Russian and
@@ -28,11 +28,11 @@ TR-DOS adaptation. The original game firmware has separate ownership.
 
 ## Release identity and verification
 
-The current **v0.7 development** snapshot is exactly 655,360 bytes, copied
+The current **v0.7** snapshot is exactly 655,360 bytes, copied
 on 2026-12-02 as `elektronika.trd`, with SHA-256
 `2ae7aa6f23df41f06eeffed245d1bd11ec4d31cb7d743e6895098d1490dd2244`.
 It comes from source integration `4a72b38ca4baca25e94084af4163e94a0a90b6b8`.
-This is a qualified development build, not an immutable v0.7 release tag.
+This is a qualified snapshot, not an immutable v0.7 release tag.
 The existing v0.6 release assets remain unchanged. The [build record](release.json)
 binds the current disk to a compact [qualification summary](qualification-v0.7-development.json).
 
