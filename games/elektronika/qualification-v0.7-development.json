@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-02",
+  "version": "0.7 development",
+  "disk_sha256": "2ae7aa6f23df41f06eeffed245d1bd11ec4d31cb7d743e6895098d1490dd2244",
+  "source_report_sha256": "5754b534102079fd98919cce67c221bf5977135d3374cabb5e0f981b71b1a006",
+  "native": {
+    "cases": 76,
+    "passed": 76,
+    "scope": "Actual disk BASIC and decoded payload bytes, real compatible 48K ROM. Host-simulated CODE reads; flat RAM with 48K/128K frame timing, no contention or BetaDisk. Separate Fuse proof covers real FDC/models. No payload reconstruction or instruction patching."
+  },
+  "fuse": {
+    "models": [
+      "48",
+      "128"
+    ],
+    "cold_launches": 38,
+    "pauses": 14,
+    "resets": 8,
+    "menu_returns": 4,
+    "menus": 2,
+    "passed_checks": 66,
+    "scope": "Real Fuse 1.9.0 Spectrum/BetaDisk ROM/FDC. Game-check directory aliases only; unchanged program bytes. Pause/reset inputs injected as A after real matrix IN; menu launch helper uses native scan return codes. No host disk callback."
+  },
+  "sound": [
+    {
+      "model": "128k",
+      "mode": 1,
+      "guest_seconds": 10,
+      "cases": 19,
+      "exact_firmware_edges_and_final_state": true,
+      "edges": 37334,
+      "wrong_levels": 0,
+      "game_ay_writes": 0,
+      "credit_overflow": 0,
+      "short_intervals_above_1ms": 2,
+      "maximum_short_interval_error_ms": 5.044165988257351
+    },
+    {
+      "model": "48k",
+      "mode": 1,
+      "guest_seconds": 20,
+      "cases": 19,
+      "exact_firmware_edges_and_final_state": true,
+      "edges": 89558,
+      "wrong_levels": 0,
+      "game_ay_writes": 0,
+      "credit_overflow": 0,
+      "short_intervals_above_1ms": 11,
+      "maximum_short_interval_error_ms": 1.7279804687499998
+    },
+    {
+      "model": "128k-ula",
+      "mode": 2,
+      "guest_seconds": 20,
+      "cases": 19,
+      "exact_firmware_edges_and_final_state": true,
+      "edges": 93062,
+      "wrong_levels": 0,
+      "game_ay_writes": 0,
+      "credit_overflow": 0,
+      "short_intervals_above_1ms": 11,
+      "maximum_short_interval_error_ms": 4.866739857230081
+    }
+  ],
+  "input": [
+    {
+      "mode": 1,
+      "model": "128k",
+      "cases": 19,
+      "guest_seconds": 20,
+      "slalom_seconds": 30,
+      "queries": 35138,
+      "counts": {
+        "tal": 1906,
+        "tb": 1885,
+        "kta": 31347
+      },
+      "physical_request_reads": 107429,
+      "exact_reference_queries": true,
+      "credit_overflow": 0
+    },
+    {
+      "mode": 2,
+      "model": "128k",
+      "cases": 19,
+      "guest_seconds": 20,
+      "slalom_seconds": 30,
+      "queries": 35114,
+      "counts": {
+        "tal": 1825,
+        "tb": 1823,
+        "kta": 31466
+      },
+      "physical_request_reads": 103637,
+      "exact_reference_queries": true,
+      "credit_overflow": 0
+    }
+  ],
+  "mean_tone_frequency": [
+    {
+      "model": "128k",
+      "mode": 1,
+      "runs": 290,
+      "primary": {
+        "count": 290,
+        "frequency_signed_min": 0.023765920003088113,
+        "frequency_signed_max": 2.3149267811779994,
+        "frequency_abs_p95": 2.188149966072693,
+        "frequency_abs_p99": 2.3149267811779994,
+        "frequency_abs_max": 2.3149267811779994,
+        "outside_3_percent": 0,
+        "outside_5_percent": 0
+      }
+    },
+    {
+      "model": "128k-ula",
+      "mode": 2,
+      "runs": 745,
+      "primary": {
+        "count": 745,
+        "frequency_signed_min": -0.45730176698688674,
+        "frequency_signed_max": 2.2847133017363572,
+        "frequency_abs_p95": 2.0015763958419224,
+        "frequency_abs_p99": 2.158011303309149,
+        "frequency_abs_max": 2.2847133017363572,
+        "outside_3_percent": 0,
+        "outside_5_percent": 0
+      }
+    },
+    {
+      "model": "48k",
+      "mode": 1,
+      "runs": 589,
+      "primary": {
+        "count": 589,
+        "frequency_signed_min": -0.5224083710048483,
+        "frequency_signed_max": 2.3282662714807496,
+        "frequency_abs_p95": 2.1020656589795674,
+        "frequency_abs_p99": 2.2180976733058198,
+        "frequency_abs_max": 2.3282662714807496,
+        "outside_3_percent": 0,
+        "outside_5_percent": 0
+      }
+    }
+  ],
+  "jitter": {
+    "scope": "Distinct from mean frequency. Same positive epoch/kernel short intervals only for steady figures.",
+    "steady_max_error_us": {
+      "128k": 109.92268336434633,
+      "48k": 110.85267857142858,
+      "128k-ula": 112.19441845343822
+    },
+    "steady_intervals_above_1ms": 0,
+    "boundary_change": "One48K Slalom transition epoch16->17 rises0.962506->1.164791ms; this is not an in-epoch tone period."
+  },
+  "rapid_input": {
+    "cases": 38,
+    "checked_bitmap_stores": 741167,
+    "pixel_errors": 0,
+    "completed_segments": 12882,
+    "publication_to_coherence_max_ms": 57.54179706222335,
+    "publication_to_coherence_max_after_1s_ms": 23.078462883081,
+    "reporting_cutoff_seconds": 1,
+    "runtime_cutoff_delay": false,
+    "requests_above_100ms": 0,
+    "pending": 0
+  },
+  "limits": [
+    "Bounded simulator coverage, not all firmware states or physical hardware.",
+    "Pixel latency uses plain128K with real IRQ and no ULA contention; contended audio has separate actual runs.",
+    "Prior b84/9d/9478 and experimental coroutine evidence retains its original identity.",
+    "No AOT or buffered-beeper experiment is promoted; game AY remains off."
+  ],
+  "implementation": {
+    "desired_bytes": 9,
+    "painted_bytes": 9,
+    "capacity_segments": 72,
+    "unchanged_capture_service_before_tstates": 1440,
+    "unchanged_capture_service_after_tstates": 663,
+    "delta_tstates": -777,
+    "clean_input_added_tstates": 0
+  }
+}

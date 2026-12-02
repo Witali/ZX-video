@@ -1,4 +1,4 @@
-# Elektronika 0.6 — 18 games
+# Elektronika v0.7 development — 18 games
 
 The 640 KiB [TR-DOS image](../../elektronika.trd) contains 18
 Elektronika games with 19 skin variants. Its main menu offers Russian and
@@ -28,30 +28,36 @@ TR-DOS adaptation. The original game firmware has separate ownership.
 
 ## Release identity and verification
 
-Version **0.6** is the exact 655,360-byte source release artifact, copied on
-2026-11-30 as `elektronika.trd`, with SHA-256
-`03ff0d4cdf38ecf9d193cc80f65a60738ebd813e4c248c1e22806dd1c86f167e`.
-Its immutable source tag is `v0.6`, commit
-`cf0bd5c68a8dbcca6fbc855db9223cebf02260b7`.
-The [release record](release.json) binds the image to the compact
-[source qualification](qualification-v0.6.json).
+The current **v0.7 development** snapshot is exactly 655,360 bytes, copied
+on 2026-12-02 as `elektronika.trd`, with SHA-256
+`2ae7aa6f23df41f06eeffed245d1bd11ec4d31cb7d743e6895098d1490dd2244`.
+It comes from source integration `4a72b38ca4baca25e94084af4163e94a0a90b6b8`.
+This is a qualified development build, not an immutable v0.7 release tag.
+The existing v0.6 release assets remain unchanged. The [build record](release.json)
+binds the current disk to a compact [qualification summary](qualification-v0.7-development.json).
 
-The release fixes Slalom collision slowdown using shared, ROM-recognized
-sound kernels. Game AY remains off, and the accepted menu arrangement is
-retained. Source qualification covers 76 native launch/control cases and
-66 Fuse checks, including 38 cold launches. All 19 variants pass 20-second
-48K Game A and 128K-with-ULA Game B workloads with exact guest edge stamps
-and final states, zero wrong levels, AY writes or overflow. Slalom also
-passes a 60-second 128K-with-ULA workload.
+The new display uses 9-byte desired/painted segment maps, a sparse XOR
+consumer and immediate painting after verified firmware completion.
+Input fallback paints after sampling; clean input has no added overhead.
+Pause and reset preserve/repair the rendered state. Game AY remains off,
+and the accepted menu arrangement is retained.
 
-Sound synchronization is tone-local. ULA waits, startup catch-up, the final
-IRQ window and some rests retain measured jitter; unsupported sound shapes
-keep ordinary interpreter timing. This qualification is not exhaustive or
-a claim of global cycle-exact sound.
+Source qualification covers 76 native control cases, 66 real Fuse checks,
+57 sound scenarios, 38 normal-input cases and 38 rapid A/B scenarios across
+all 19 variants. An independent SM5A replay checks state, LCD, input and R1.
+The pixel observer checks 741,167 native bitmap writes with zero ghost,
+formula or neighbor errors. Measured publication-to-coherence latency in
+plain 128K without ULA contention is at most 57.542 ms overall and 23.078 ms
+after the declared first-second reporting cutoff. There is no runtime
+one-second delay. Identified mean tone frequencies remain within 3% of
+their targets; interval jitter and unsupported sound shapes have separate
+limits. These bounded checks are not exhaustive or a global cycle-exact
+sound/hardware claim. Prior [v0.6 qualification](qualification-v0.6.json)
+retains its original disk identity.
 
 The [web smoke report](browser-smoke.json) uses the exact final image,
 real Spectrum/TR-DOS ROMs, the default WASM Z80/AY and physical keyboard
-matrix values. In 32.76 emulated seconds it covers cold boot, stereo menu
+matrix values. In 33.56 emulated seconds it covers cold boot, stereo menu
 audio, Russian/English switching, cursor selection, Enter launch/reset,
 Space pause/resume with a frozen guest clock, and 0 returning to an exact
 copy of the initial menu screen. Reproduce with

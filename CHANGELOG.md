@@ -1,5 +1,32 @@
 # Changelog and optimization experiments
 
+## 2026-12-02 — Publish qualified Elektronika v0.7 development snapshot
+
+- **Objective/baseline:** Replace the user-approved site's v0.6 image at
+  `02e0a032` with the exact reviewed v0.7 development disk, retaining its
+  filename, placement after Expedition 33, provenance and player settings.
+  Existing v0.6 release assets and qualification remain unchanged.
+- **Input/change:** Copy 655,360 bytes, SHA-256
+  `2ae7aa6f23df41f06eeffed245d1bd11ec4d31cb7d743e6895098d1490dd2244`,
+  from source integration `4a72b38`. Update the version/hash cache identity.
+  This qualified development snapshot uses 9-byte desired/painted maps,
+  sparse XOR painting, immediate completion drawing, sampled-input fallback,
+  cold pause conversion and reset repair. It is not a v0.7 release tag.
+- **Measured source scope:** Unchanged capture/service is 1,440 -> 663 T
+  (-777 T) on its documented source path; clean input adds 0 T. The pixel
+  observer checks 741,167 bitmap stores across 38 rapid-input cases with
+  zero ghost/formula/neighbor errors. Plain-128K publication-to-coherence
+  maxima are 57.542 ms overall and 23.078 ms after a 1-second reporting
+  cutoff; the runtime has no such delay. Keep bounded/ULA/sound limits
+  separate from those measurements. Game AY stays disabled.
+- **Verification/decision:** Source gates cover 76 native controls, 66 Fuse
+  checks, 57 sound and 38 normal keyboard scenarios. The exact-image web
+  WASM/ROM/Beta Disk smoke passes all seven controls over 33.56 emulated
+  seconds (1,678 fields), including frozen pause and exact menu restoration.
+  Publish after the outgoing history/LFS audit and authenticated build;
+  verify public bytes and web-player boot/input/pause.
+  [Identity and bounded evidence](games/elektronika/README.md).
+
 ## 2026-11-30 — Publish qualified Elektronika 0.6
 
 - **Objective/baseline:** Replace the published Elektronika image at

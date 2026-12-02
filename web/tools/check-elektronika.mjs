@@ -1,4 +1,4 @@
-// Immutable release smoke through real ROM, TR-DOS, WASM Z80 and keyboard
+// Hash-bound disk smoke through real ROM, TR-DOS, WASM Z80 and keyboard
 // matrix ports. Addresses identify this hash's native menu and CLASSIC game.
 import {readFile, writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
@@ -11,7 +11,7 @@ const site=resolve(process.argv[2] || '.tmp/web-site');
 const load=path=>readFile(resolve(site,path));
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const disk=await load('disks/elektronika.trd');
-assert.equal(sha(disk),'03ff0d4cdf38ecf9d193cc80f65a60738ebd813e4c248c1e22806dd1c86f167e');
+assert.equal(sha(disk),'2ae7aa6f23df41f06eeffed245d1bd11ec4d31cb7d743e6895098d1490dd2244');
 let now=0, wake;
 const context=vm.createContext({console,ZXContext:{debugMode:false},
   performance:{now:()=>now},setInterval:fn=>{wake=fn;return 1;},clearInterval:()=>{}});
