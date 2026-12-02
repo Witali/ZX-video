@@ -6,8 +6,12 @@ import {createHash} from 'node:crypto';
 import {keyboardMachine} from './keyboard-test-machine.mjs';
 const disk=fs.readFileSync(process.argv[2]||'.tmp/web-site/disks/elektronika.trd');
 const sha=data=>createHash('sha256').update(data).digest('hex');
-assert.equal(sha(disk),'9737ec5317514e19d827b69fe23990f9a4753d46a972507c8b0493a434d7e53c');
-const glyphs={'Ф':'00107e91917e1000','Й':'1842464a52624200','Ё':'247e407c40407e00'};
+assert.equal(sha(disk),'ef2b1a23a41de6fe7774464d7e7c6bfab21399843009493a3b5b1fe4edd41b1f');
+const glyphs={'Т':'00fe101010101000','Ф':'00107c92927c1000','Й':'1842464a52624200','Ё':'247e407c40407e00'};
+for(const letter of ['Т','Ф'])for(const row of Buffer.from(glyphs[letter],'hex')){
+  assert.equal(row&1,0,letter+' retains right-hand cell padding');
+  for(let x=0;x<7;x++)assert.equal(Boolean(row&(128>>>x)),Boolean(row&(128>>>(6-x))),letter+' mirrors around x=3');
+}
 const cyrillic='АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ';
 const directory=disk.subarray(16,32),menuStart=(directory[14]+16*directory[15])*256;
 const font=disk.subarray(menuStart+35481-32768,menuStart+35481-32768+264);
@@ -40,6 +44,7 @@ function menu(){f.until(()=>read(33647)===1&&read(33648)===0&&read(33654)===1,40
 menu();
 const main=Object.fromEntries(Object.entries(glyphs).map(([letter,hex])=>[letter,occurrences(hex)]));
 assert(main['Ф'].length>=1,'Main menu Ф must have a single-pixel stem');
+assert(main['Т'].length>=1,'Main menu Т must use the symmetric seven-pixel top bar');
 assert(main['Й'].length>=4,'Main menu Й bodies must share the normal baseline');
 assert(main['Ё'].length>=1,'Main menu Ё must keep centered dots and a full-height E body');
 const cases=[];
@@ -52,13 +57,15 @@ for(const [index,name,letter]of [[9,'Veselye futbolisty','Ф'],[10,'Veselyy pova
   f.until(()=>read(63735)===2&&word(63737)===63609,40000,name+' active ISR');f.advance(1000);
   f.press('Space');f.until(()=>word(63737)===63481,2000,name+' pause');
   const matches=occurrences(glyphs[letter]);assert(matches.length>=1,name+' visible pause title glyph');
+  const symmetricT=occurrences(glyphs['Т']);assert(symmetricT.length>=1,name+' visible symmetric pause Т');
   const before=sha(screen()),frames=word(63730);f.advance(600);
   assert.equal(word(63730),frames);assert.equal(sha(screen()),before);
-  cases.push({name,letter,matches,pausedScreenSha256:before,guestClockFrozen:true});
+  cases.push({name,letter,matches,symmetricT,pausedScreenSha256:before,guestClockFrozen:true});
   f.press('Space');f.until(()=>word(63737)===63609,2000,name+' resume');
   f.press('Digit0');menu();
 }
 const report={passed:true,diskSha256:sha(disk),alignmentChecked:alignment.length,alignment,
+  symmetricGlyphs:['Т','Ф'],
   mainMenuGlyphs:main,pauseCases:cases,
   scope:'Actual raster glyph rows after real ROM/TR-DOS cold boot and three native pause menus; normal WASM CPU and timestamped keyboard. All 19 decompressed fonts and executable preservation are checked separately by the font patch proof.'};
 console.log(JSON.stringify(report,null,2));

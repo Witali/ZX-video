@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import {keyboardMachine} from './keyboard-test-machine.mjs';
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const disk=fs.readFileSync(process.argv[2]||'.tmp/web-site/disks/elektronika.trd');
-assert.equal(hash(disk),'9737ec5317514e19d827b69fe23990f9a4753d46a972507c8b0493a434d7e53c');
+assert.equal(hash(disk),'ef2b1a23a41de6fe7774464d7e7c6bfab21399843009493a3b5b1fe4edd41b1f');
 const hz=3545.4;
 async function trial(mode) {
   const f=await keyboardMachine({disk});const get=a=>f.h.bus.mem_read(a),word=a=>get(a)|(get(a+1)<<8);

@@ -15,7 +15,8 @@ from pathlib import Path
 
 BASELINE = 'ea9d73aab67cfec9ebfc30ff636d2a94064598e001a424bcc6a137041f4133da'
 CYRILLIC = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ'
-REPLACEMENTS = {'Ф': ('00187e99997e1800', '00107e91917e1000'),
+REPLACEMENTS = {'Т': ('007e101010101000', '00fe101010101000'),
+                'Ф': ('00187e99997e1800', '00107c92927c1000'),
                 'Й': ('180042464a526242', '1842464a52624200'),
                 'Ё': ('24007e407c407e00', '247e407c40407e00')}
 sha = lambda data: hashlib.sha256(data).hexdigest()
@@ -101,7 +102,7 @@ def patch(source, output, codec_directory):
         sector += count
     result[0x8e1:0x8e3] = bytes((sector % 16, sector // 16))
     struct.pack_into('<H', result, 0x8e5, 2560 - sector)
-    record = dict(version='0.7.1+menu-fonts', baseline_sha256=BASELINE, sha256=sha(result), bytes=len(result),
+    record = dict(version='0.7.1+menu-fonts.2', baseline_sha256=BASELINE, sha256=sha(result), bytes=len(result),
                   glyphs={k: dict(before=a, after=b) for k, (a, b) in REPLACEMENTS.items()},
                   range_convention='Zero-based file/payload offsets; end exclusive',
                   menu_glyph_byte_ranges={letter: [font_at + CYRILLIC.index(letter) * 8,

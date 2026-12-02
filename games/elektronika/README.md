@@ -28,8 +28,8 @@ TR-DOS adaptation. The original game firmware has separate ownership.
 
 ## Release identity and verification
 
-The current **v0.7.1+menu-fonts** site build is exactly 655,360 bytes,
-SHA-256 `9737ec5317514e19d827b69fe23990f9a4753d46a972507c8b0493a434d7e53c`.
+The current **v0.7.1+menu-fonts.2** site build is exactly 655,360 bytes,
+SHA-256 `ef2b1a23a41de6fe7774464d7e7c6bfab21399843009493a3b5b1fe4edd41b1f`.
 The user explicitly chose combining the accepted native v0.7.1 runtime with
 the approved menu glyphs. Its immutable canonical input remains SHA-256
 `ea9d73aab67cfec9ebfc30ff636d2a94064598e001a424bcc6a137041f4133da`,
@@ -40,8 +40,10 @@ The [build record](release.json) retains that baseline's
 the new [font-only transformation proof](menu-fonts.json). Original release
 tags and assets are unchanged; this site build does not create a source tag.
 
-The user-approved correction narrows the central stroke of Cyrillic **Ф**
-to one pixel. **Й** keeps its top mark in row 0 and raises its И body into
+The user-approved **Т** and **Ф** are symmetric around their one-pixel stem
+at x=3. Т uses `00 FE 10 10 10 10 10 00`; Ф uses
+`00 10 7C 92 92 7C 10 00`, narrowing the ring on its right. Every row mirrors
+across seven columns, with the eighth column left blank. **Й** keeps its top mark in row 0 and raises its И body into
 rows 1..6, with an empty row 7. **Ё** now shares Е's full-height body in
 rows 1..6. Its original centered dots stay in row 0 (`24h`), touching the
 upper bar as explicitly accepted by the user. The main menu and all 19 pause
@@ -51,7 +53,14 @@ row 6 and starts in row 1; Д/Ц/Щ retain intended descenders in row 7.
 No other letter moves.
 [Actual raster/paused-game checks](font-raster-smoke.json) verify Ф in the
 football pause title, Ё in the cook title and Й in the night-thief title
-through real ROM/TR-DOS.
+through real ROM/TR-DOS, plus symmetric Т throughout the pause menus.
+
+The [comparison with the preceding public variant](symmetry-delta.json)
+is bound to its SHA-256 `9737ec5317514e19d827b69fe23990f9a4753d46a972507c8b0493a434d7e53c`.
+Only five font bytes change in MENU and each of the 19 decoded games.
+Й/Ё and all other decoded game bytes remain exact. Music, firmware ROM files
+and the boot splash are byte-identical; launchers may update input-address
+operands after repacking.
 
 The [focused builder](patch-menu-fonts.py) accepts only the frozen v0.7.1 image,
 decodes and repacks all 19 games with the local collection ZX0 codec, and
@@ -68,8 +77,9 @@ node web/tools/check-elektronika-fonts.mjs .tmp/font-fix.trd .tmp/font-raster.js
 ```
 
 Exact byte ranges are recorded in the proof, with zero-based, end-exclusive
-offsets. MENU changes only the glyph spans Ф `[2881,2889)`, Й `[2793,2801)`
-and Ё `[2761,2769)`. Each decoded `D*.C` changes only its three corresponding
+offsets. Relative to canonical v0.7.1, MENU changes only the glyph spans
+Т `[2865,2873)`, Ф `[2881,2889)`, Й `[2793,2801)` and Ё `[2761,2769)`.
+Each decoded `D*.C` changes only its four corresponding
 eight-byte glyph spans; its executable/other data normalizes exactly to the
 canonical release. Recompressed streams retain their actual in-place proof.
 The only possible `G*.B` change is the input-address immediate at bytes 21..22.

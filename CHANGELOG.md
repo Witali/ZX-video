@@ -1,5 +1,27 @@
 # Changelog and optimization experiments
 
+## 2026-12-02 — Make the menu Т/Ф symmetric
+
+- **Objective/input:** Apply the user-approved symmetry correction from source
+  `f183710` to the published `0.7.1+menu-fonts` image
+  `9737ec5317514e19d827b69fe23990f9a4753d46a972507c8b0493a434d7e53c`.
+  Preserve the accepted Й/Ё shapes and canonical native v0.7.1 runtime.
+- **Change/output:** Т becomes `00 FE 10 10 10 10 10 00`; Ф becomes
+  `00 10 7C 92 92 7C 10 00`. Both mirror around the unchanged one-pixel x=3
+  stem in seven columns. The separate 655,360-byte `0.7.1+menu-fonts.2` image
+  is SHA-256 `ef2b1a23a41de6fe7774464d7e7c6bfab21399843009493a3b5b1fe4edd41b1f`.
+- **Verification:** Exact comparison with the preceding public variant finds
+  only five changed font bytes in MENU and each of 19 decoded games. Other
+  decoded bytes, Й/Ё, music, ROM files and splash stay exact. Repacking passes
+  every actual in-place proof (minimum margin 90 bytes); only launcher input
+  operands may relocate. Runtime instruction delta is 0 T. All 69 glyph
+  baselines and row-wise Т/Ф symmetry pass. Real-ROM raster checks cover the
+  main menu and three pause titles, including symmetric Т. The exact new image
+  passes 33.36-second controls/boot/pause/return and Autóslalom input/reference.
+- **Decision:** Publish the focused site variant. Keep canonical v0.7.1,
+  its tag and `ea9d73…` asset immutable; native/Fuse qualification keeps its
+  original canonical identity. [Proof and raster reports](games/elektronika/README.md).
+
 ## 2026-12-02 — Combine accepted v0.7.1 with the approved menu font
 
 - **Objective/decision:** The user explicitly selected the newly accepted game
