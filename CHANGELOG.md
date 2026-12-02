@@ -21,7 +21,9 @@
   the previous core. Fuse instruction vectors, Elektronika boot/controls/pause,
   Expedition autoplay/stereo, field/background checks and authenticated build
   pass. In-app browser smoke reaches Autóslalom and its native pause overlay
-  after O/P/chord input, without console errors. Keep as a local candidate.
+  after O/P/chord input, without console errors. The user authorized promotion
+  to main and GitHub Pages on 2026-12-02; repeat input checks with the public
+  runtime after the deployment succeeds.
   Already executed history cannot be replayed;
   firmware may miss pulses it never samples. No new physical browser/OS/panel
   latency qualification. [Reports and reproduction](web/reports/keyboard-events/README.md).

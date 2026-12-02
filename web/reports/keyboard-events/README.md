@@ -73,8 +73,10 @@ No guest code, ROM, TRD, WASM binary or Z80 player hot path changes: target
 delta **0 bytes / 0 T-states**. Native timing stays 70,908 T per 20-ms field,
 with the existing 36-T interrupt pulse. Elektronika remains SHA-256
 `2ae7aa6f23df41f06eeffed245d1bd11ec4d31cb7d743e6895098d1490dd2244`.
-The JSON reports bind the tested source hashes. This is a local candidate;
-publication requires a separate authorized deployment.
+The JSON reports bind the tested source hashes. The user authorized promotion
+to main and GitHub Pages on 2026-12-02. Post-deployment verification repeats
+the keyboard and Autóslalom checks with downloaded public runtime bytes after
+comparing their hashes with the reviewed build.
 
 ## Reproduce
 
