@@ -1,7 +1,7 @@
 {
-  "version": "0.7.2",
-  "baseline_sha256": "2ae7aa6f23df41f06eeffed245d1bd11ec4d31cb7d743e6895098d1490dd2244",
-  "sha256": "ad2c9b80f41b56e32e1b2daa2780fa6b114e30fa8113b448d2a13d0d60c5d467",
+  "version": "0.7.1+menu-fonts",
+  "baseline_sha256": "ea9d73aab67cfec9ebfc30ff636d2a94064598e001a424bcc6a137041f4133da",
+  "sha256": "9737ec5317514e19d827b69fe23990f9a4753d46a972507c8b0493a434d7e53c",
   "bytes": 655360,
   "glyphs": {
     "Ф": {
@@ -17,33 +17,80 @@
       "after": "247e407c40407e00"
     }
   },
+  "range_convention": "Zero-based file/payload offsets; end exclusive",
+  "menu_glyph_byte_ranges": {
+    "Ф": [
+      2881,
+      2889
+    ],
+    "Й": [
+      2793,
+      2801
+    ],
+    "Ё": [
+      2761,
+      2769
+    ]
+  },
+  "launcher_possible_operand_byte_range": [
+    21,
+    23
+  ],
   "scope": "Font data only in MENU and all 19 pause overlays; launcher source-address relocation only when packed size changes. Game logic, sound, layouts and code sizes preserved.",
   "instruction_tstate_delta": 0,
   "games": [
     {
       "name": "D01",
       "raw_bytes": 40865,
-      "raw_before": "ae536fc21cdf219b0ea4f1da0664c633ba5fda93f5c77a4b995761329f47b8f2",
-      "raw_after": "671d2f1cb1ae7d75f7c9ad6a18b84da1f79b95f67c4f357ec8235e56b8f103d7",
+      "raw_before": "2b62656a9f481c3db92069979282e1b8b311725e5201f0af8adf2fbf3826cd13",
+      "raw_after": "928ff5c88811e3727d52c85c8b7f2810542120109d4272f88eea8f96af6a5865",
       "font_offset": 7176,
-      "packed_before": "9c9edc5a0baa6c881817359f5536f52de27d1185d453b773f2f0b0be38ec5a46",
-      "packed_after": "7b72a11431da5a37ced6a551fe810ea60e69145e3a2359a1cc50e76dd2c4b3b6",
-      "packed_bytes": 14280,
-      "source": 51256,
-      "overlap_margin_bytes": 93,
+      "packed_before": "50231fdebe208a6bab282c925a0ccaecb3e62a4feb4b3bb6e2ed6defe092eb60",
+      "packed_after": "f28702455898cc854ecab7cfc51c8ea27053d23b6175630dfb1f07ec2545e2eb",
+      "changed_glyph_byte_ranges": {
+        "Ф": [
+          7344,
+          7352
+        ],
+        "Й": [
+          7256,
+          7264
+        ],
+        "Ё": [
+          7224,
+          7232
+        ]
+      },
+      "packed_bytes": 14558,
+      "source": 50978,
+      "overlap_margin_bytes": 92,
       "shared_memory_verified": true,
       "only_font_data_changed": true
     },
     {
       "name": "D01S01",
       "raw_bytes": 40865,
-      "raw_before": "836c665dce9570e515cf1974938ca8f2e99d04283e9a75f5b23a2e8c71833ec4",
-      "raw_after": "4c6dd5822cb59ff2f99d91825cd87c189090f755428c72f64c4489cc42f93ae0",
+      "raw_before": "d854b7e3fb900c1950ed097b46a7117629b419fcc282609a2c75347f608e1fff",
+      "raw_after": "4b0e81f30b7c7501cce475692b621183018db6687272365e91675a097a8a0e0b",
       "font_offset": 7176,
-      "packed_before": "b74a197ffa9f5769ffeee105af38c4ee40ea29902adc51c853d6fb1472dfcf1a",
-      "packed_after": "31aa32285e4ed366074e1576b0169245e5558f36219a5819cd1ab88e4858a158",
-      "packed_bytes": 14664,
-      "source": 50872,
+      "packed_before": "490061266622f4dd35388b310b59cece8258247a62fd9888261688e24ce6f118",
+      "packed_after": "73b093618ca72134dde0737b28cc1d1a58ab3032647d0707115e9960fb334ca7",
+      "changed_glyph_byte_ranges": {
+        "Ф": [
+          7344,
+          7352
+        ],
+        "Й": [
+          7256,
+          7264
+        ],
+        "Ё": [
+          7224,
+          7232
+        ]
+      },
+      "packed_bytes": 14936,
+      "source": 50600,
       "overlap_margin_bytes": 93,
       "shared_memory_verified": true,
       "only_font_data_changed": true
@@ -51,13 +98,27 @@
     {
       "name": "D02",
       "raw_bytes": 40865,
-      "raw_before": "ad1cd175ba0515301815c6b59b13772f4cfad8b8d81b817e19ea80019d548f66",
-      "raw_after": "604b5a23d21d8ae562adc4ac1bd245217c5b97b548f18717ff2b47e1ab9e6e78",
+      "raw_before": "3883b6811e00a5c53886062c6af38bfbefcbb43e8f0a5fec9526d5ac47990b7e",
+      "raw_after": "ebe3ced6f0d5a5474e87cb86f1d32aa04c9c64da115c457212a465ff52bc62c9",
       "font_offset": 7176,
-      "packed_before": "ab04fee524ccebcbcfa6d1431ddb13349b97fdadf21db688eb5358a718e138ff",
-      "packed_after": "0a315bee2c6578ab8d1001f34eaa686fb23051e34409895b4ab9dbd49563aad2",
-      "packed_bytes": 11776,
-      "source": 53760,
+      "packed_before": "6a86ddaaccbb36b4262d3c1649458bcfeffe2e43d4cc4c5dd2cbd2b52abffd23",
+      "packed_after": "5c414c20d490d729c48762a1627155cdcf98e0b0296cee7fffbacf429147a912",
+      "changed_glyph_byte_ranges": {
+        "Ф": [
+          7344,
+          7352
+        ],
+        "Й": [
+          7256,
+          7264
+        ],
+        "Ё": [
+          7224,
+          7232
+        ]
+      },
+      "packed_bytes": 12018,
+      "source": 53518,
       "overlap_margin_bytes": 93,
       "shared_memory_verified": true,
       "only_font_data_changed": true
@@ -65,13 +126,27 @@
     {
       "name": "D03",
       "raw_bytes": 40868,
-      "raw_before": "11285e0bd4ee0e93565e5d64c65c90d6d316c0ba2d8bb0e6a7e4c96d5d2bdd92",
-      "raw_after": "cb61f35f976184b8558f61b08e66c9369d114f76f3dcb5be5ed0ee7a26148410",
+      "raw_before": "1d5985bd181af1bf2ae65f88513c9008297cbb7cfdee9ce2e32e7fa1d7127b99",
+      "raw_after": "e8d4795e479aa0f571b571d679273feb9802112d48cf61584d82acc09000bc01",
       "font_offset": 7176,
-      "packed_before": "7c2769615f0951592397f769d8a174b42ff803cc4f0562046525f7d145f90e5d",
-      "packed_after": "1270d7b48a6303bb6cfc3355ab29fccf7b2b6f8ade79efc1ce3aa0d5f855e71b",
-      "packed_bytes": 13649,
-      "source": 51887,
+      "packed_before": "3e8a44325c4b6f80238061d5a1a266d1769a68b783cdde898b44419b19a3b4ba",
+      "packed_after": "ec26d984edeb0ad8b4aa8abb42a4161dede1c7b9f203f9dbfb5979964564e8e4",
+      "changed_glyph_byte_ranges": {
+        "Ф": [
+          7344,
+          7352
+        ],
+        "Й": [
+          7256,
+          7264
+        ],
+        "Ё": [
+          7224,
+          7232
+        ]
+      },
+      "packed_bytes": 13943,
+      "source": 51593,
       "overlap_margin_bytes": 90,
       "shared_memory_verified": true,
       "only_font_data_changed": true
@@ -79,41 +154,83 @@
     {
       "name": "D04",
       "raw_bytes": 40865,
-      "raw_before": "14bd1222d75f061c311a75ddeabbc7578689f0c5f4b4905a15d98aee4a4554dd",
-      "raw_after": "945d4bef16fb7c8255519fdf7a04cd120e7cb942ad65d85410ca0af89d15b28e",
+      "raw_before": "c00eab034973c0b667ddb63137f8c5f636448cf3e56be9613f2498b0cde7f59e",
+      "raw_after": "26eceab7796e6871c5fbbd6fb1cbc15187566cd1d78f790979dd9bc6df3cde0d",
       "font_offset": 7176,
-      "packed_before": "aa21372b17f53608b5f9b27739d4d1354a922dd0ca09e0c5b7ca0283c440a9c0",
-      "packed_after": "6c46b1d9f9e3737332aeac0e0495afbbcba8703f94d84de985d13527263d6f15",
-      "packed_bytes": 13324,
-      "source": 52212,
-      "overlap_margin_bytes": 93,
+      "packed_before": "13b5798e9a8da1d29ece55685cc9ce68787d4545fe29a8127f403eb621de725a",
+      "packed_after": "5b612a9221b5f4e9f519c06448d468f136509b23fff4f8fc48d4025d766d0d20",
+      "changed_glyph_byte_ranges": {
+        "Ф": [
+          7344,
+          7352
+        ],
+        "Й": [
+          7256,
+          7264
+        ],
+        "Ё": [
+          7224,
+          7232
+        ]
+      },
+      "packed_bytes": 13617,
+      "source": 51919,
+      "overlap_margin_bytes": 92,
       "shared_memory_verified": true,
       "only_font_data_changed": true
     },
     {
       "name": "D05",
       "raw_bytes": 40865,
-      "raw_before": "9d8c355a1302823f79d60546ffa63df881a5a958caee86d5fae0f3c4defcef64",
-      "raw_after": "a4203f4188ffcb5d11a4b599323107ae1c42f64e0cad9f3de4b5250734407408",
+      "raw_before": "3a48c203e6345aeca4f27427149b6bbbeaad0864caba59ce2fdafd89d6ff46ae",
+      "raw_after": "af42454214f54fc9392537daa25e55be42585c5a7fd39e8b47e18db150877d72",
       "font_offset": 7176,
-      "packed_before": "643c48d8d3872bb7842647374f0c8cb3a5cfca9fdb7417c2d2562ccfa77f844d",
-      "packed_after": "bbfde2385d368b6f112f446dfd84d45107396a421f4fa7491d463c5f63f78138",
-      "packed_bytes": 15292,
-      "source": 50244,
-      "overlap_margin_bytes": 93,
+      "packed_before": "b113c0760376eeb992149442d1d01ee9dea2274d940bfadcebeca6d9e29fc698",
+      "packed_after": "5211ce86377efb1bb3f2347a1a8f5da98cbb5b9bccd034cc329976abecc6b5ee",
+      "changed_glyph_byte_ranges": {
+        "Ф": [
+          7344,
+          7352
+        ],
+        "Й": [
+          7256,
+          7264
+        ],
+        "Ё": [
+          7224,
+          7232
+        ]
+      },
+      "packed_bytes": 15593,
+      "source": 49943,
+      "overlap_margin_bytes": 92,
       "shared_memory_verified": true,
       "only_font_data_changed": true
     },
     {
       "name": "D06",
       "raw_bytes": 40865,
-      "raw_before": "a6036cee85691028aa9c5711351519d1455a04bd98436f824945c14c3930a099",
-      "raw_after": "17fd7e448a6d1894f371ff95ed8de4310845550731067247690c578f260d57d3",
+      "raw_before": "02fee70b2b128a833aaed138f39e789a55a6ada3e005ee200d1d606b943b1858",
+      "raw_after": "eb74d9b04a13732575bd131a0a3aaa79386dfec99133a0a65ad928e19b6be858",
       "font_offset": 7176,
-      "packed_before": "d9a6d1265a6036bb09985c9347dd5fc540d714056dff6bf6e593fd5056fb6686",
-      "packed_after": "6a7058c39c1c6028ebce39820ab5a3078c0d57fbbdfee99a5d34ed0c997e6a97",
-      "packed_bytes": 13304,
-      "source": 52232,
+      "packed_before": "a8fa5cb8e33c69f5ecdc3a5eb36d87f711f44e57c04333f697d80c3791fe9044",
+      "packed_after": "d94f210c7579465d265ae96d9c84abeb26e1488d8054aa18d3dbd464d30cfa65",
+      "changed_glyph_byte_ranges": {
+        "Ф": [
+          7344,
+          7352
+        ],
+        "Й": [
+          7256,
+          7264
+        ],
+        "Ё": [
+          7224,
+          7232
+        ]
+      },
+      "packed_bytes": 13546,
+      "source": 51990,
       "overlap_margin_bytes": 93,
       "shared_memory_verified": true,
       "only_font_data_changed": true
@@ -121,13 +238,27 @@
     {
       "name": "D07",
       "raw_bytes": 40865,
-      "raw_before": "80e4cc1e3b9a2e35b22068b50667d0cbe574bdbe4a93a54bcf2f7c3640af1a2f",
-      "raw_after": "415602ca11cc0d7c5a411dc27621d44d444f82a3cfdb4a23c3f6ae2472442a97",
+      "raw_before": "98d16de358edea1f222f646c6ca821fb3e13a3eacbab6950e87c00c473f22f39",
+      "raw_after": "e04fa874d0fdfcdb744e52f523ce769477fa65b38ac2007105f1cc81ee6e5387",
       "font_offset": 7176,
-      "packed_before": "c1af5f65423e83eb2a69ac47a7b88ed117bad69edf5008c23aa8d9d648b23326",
-      "packed_after": "ded35e17dc48481ef999289ee5ff6f0e7485070acac2778f813ffb0dccedd8ba",
-      "packed_bytes": 14278,
-      "source": 51258,
+      "packed_before": "7ffbcd9f16067a7a23569448dbc163749046be2af81f671cbdfe104ac1066266",
+      "packed_after": "abdefc1f81dc01689920d0dcc1c6cae2d57885bf7d48ccff4464761295891c4f",
+      "changed_glyph_byte_ranges": {
+        "Ф": [
+          7344,
+          7352
+        ],
+        "Й": [
+          7256,
+          7264
+        ],
+        "Ё": [
+          7224,
+          7232
+        ]
+      },
+      "packed_bytes": 14537,
+      "source": 50999,
       "overlap_margin_bytes": 93,
       "shared_memory_verified": true,
       "only_font_data_changed": true
@@ -135,13 +266,27 @@
     {
       "name": "D08",
       "raw_bytes": 40865,
-      "raw_before": "f7893c2517b36293e71e006efabf215286551d345adde4754e40205bc7158699",
-      "raw_after": "4f27f96556fee26b0e82d15b9c789ca5c268a44ff882209c64e0bd50c87d63c7",
+      "raw_before": "3229b74bb8764faab72efef3e7c89e1fdd11c257aaad30d818dd69429c2b82b9",
+      "raw_after": "3a7c31ef845cdd2d80fb66a27074b6db2d79dd5c9aebb5ad81d82155a348df3c",
       "font_offset": 7176,
-      "packed_before": "dc6a98b9c7e7d64ba8e7b74434be505dc62a455b660b8471be14d91efd6d937f",
-      "packed_after": "7d12efe07aee0fcebb1ac9ca3a3213a9ded596f549e276ef191bb34bc4d7b295",
-      "packed_bytes": 12258,
-      "source": 53278,
+      "packed_before": "93a6be7b7fac2ac0a34a3174f158bd1549aa43243118a21cc1f05b4956920777",
+      "packed_after": "99f58b8d4365e529c85e7b9072d1897faaffd557d104771959d17882f1ca4eed",
+      "changed_glyph_byte_ranges": {
+        "Ф": [
+          7344,
+          7352
+        ],
+        "Й": [
+          7256,
+          7264
+        ],
+        "Ё": [
+          7224,
+          7232
+        ]
+      },
+      "packed_bytes": 12509,
+      "source": 53027,
       "overlap_margin_bytes": 93,
       "shared_memory_verified": true,
       "only_font_data_changed": true
@@ -149,13 +294,27 @@
     {
       "name": "D09",
       "raw_bytes": 40865,
-      "raw_before": "dd3c09ea4d29c73a197fe46aee6f29a93557f353e80d4187193a87d49fea4518",
-      "raw_after": "9f2870124403f8cc0972c3d055301ad7e2d6a8b967ca75d690451ff00143b08c",
+      "raw_before": "4c12888e041ca6a25b385ce13c8dd74b3f4c775f5fac50065e2ae84cff7346a3",
+      "raw_after": "8152e16a3a20bac0e866606ff4612a9b37f706c51ad5c786c96d261ee9b80f2e",
       "font_offset": 7176,
-      "packed_before": "d49504243611b3850768bc494c46a61be677307d1a624f8fb1b51bd59163e205",
-      "packed_after": "eb63f3867e07007d72849e21f30996d22e0cc21e7c205591986efd35e65a2302",
-      "packed_bytes": 12516,
-      "source": 53020,
+      "packed_before": "eb6b040f72a8e9d9d8004b379ecf351e4c95171c4c45c5306a5b1f17e43ef648",
+      "packed_after": "7bff757b5b18fbc309ebded9e046d130aab11840ec5b8d1a4407d310e8883fce",
+      "changed_glyph_byte_ranges": {
+        "Ф": [
+          7344,
+          7352
+        ],
+        "Й": [
+          7256,
+          7264
+        ],
+        "Ё": [
+          7224,
+          7232
+        ]
+      },
+      "packed_bytes": 12781,
+      "source": 52755,
       "overlap_margin_bytes": 93,
       "shared_memory_verified": true,
       "only_font_data_changed": true
@@ -163,41 +322,83 @@
     {
       "name": "D10",
       "raw_bytes": 40865,
-      "raw_before": "1cc4132bcdd503f599cc2fb12d4a5da6996bdd828e24f0fb6a49707f25bdb923",
-      "raw_after": "0b2191187da1dce0f14ec892e7d550688e9810831af216aa92502733b8a463f4",
+      "raw_before": "2bc4a654f7d454496cd60d3351b085923a25189c712141094e552c0355a30f7e",
+      "raw_after": "5b13de662360ec0d6efabb82e4f968835bda20c681cbfd40eee08ebd7fd35f1d",
       "font_offset": 7176,
-      "packed_before": "a927cf91631b025ea7b54b9474407c3595147e988162a69ee9822ab3e49d3a5c",
-      "packed_after": "6e71b5b5f5c829354f9eb2af2ae25b4d6bfd1580d2ac23ecbae78b790387be22",
-      "packed_bytes": 12765,
-      "source": 52771,
-      "overlap_margin_bytes": 92,
+      "packed_before": "59a3dec01a6b40c82a6db7951e3f9991bc015a0f7fc6d991fa8a38cb9887f4ca",
+      "packed_after": "9ab908e359907a7533aadf3ec69840bddbb93392c8f0d0df02e3b5b9bdb5aefc",
+      "changed_glyph_byte_ranges": {
+        "Ф": [
+          7344,
+          7352
+        ],
+        "Й": [
+          7256,
+          7264
+        ],
+        "Ё": [
+          7224,
+          7232
+        ]
+      },
+      "packed_bytes": 13017,
+      "source": 52519,
+      "overlap_margin_bytes": 93,
       "shared_memory_verified": true,
       "only_font_data_changed": true
     },
     {
       "name": "D11",
       "raw_bytes": 40865,
-      "raw_before": "e1ac8af3686fc9ccbbeb148875bc52ad5346b2cec59b8c886a51b0d6eae9f8b6",
-      "raw_after": "1003ec0b4a9bb0addf9c19579f1795c13533f1bc0583773efb1e3192bb9420c8",
+      "raw_before": "728c37f67a1cb3bf965ad0aa8ee22528b399de856ba12ec45c94a7b4ced0f7b0",
+      "raw_after": "330832a6ff2d9833b8a1b4f09addc572fb6d056e3eb88eebdfe3af1bfb7db149",
       "font_offset": 7176,
-      "packed_before": "d47f8546b9707a7bc1c02f6caf9de5b2050e329ee1305f478cfc9df77cb5d6dd",
-      "packed_after": "44bc231694d4d892270d6235c90428eb2392f16d88331926e3bcc38a852df995",
-      "packed_bytes": 13061,
-      "source": 52475,
-      "overlap_margin_bytes": 92,
+      "packed_before": "6c4ab6c4dd8a15e5f7219cb82cf2c53ede29406d8f2eb549a59dbd52e2fc7cd5",
+      "packed_after": "701ec7f28ca6fb2f769505cbcd65ccf47565d2e67628559dafbf54bb3eda3027",
+      "changed_glyph_byte_ranges": {
+        "Ф": [
+          7344,
+          7352
+        ],
+        "Й": [
+          7256,
+          7264
+        ],
+        "Ё": [
+          7224,
+          7232
+        ]
+      },
+      "packed_bytes": 13321,
+      "source": 52215,
+      "overlap_margin_bytes": 93,
       "shared_memory_verified": true,
       "only_font_data_changed": true
     },
     {
       "name": "D12",
       "raw_bytes": 40865,
-      "raw_before": "bcc441da059e323dafd85b86e56e8e03c74b73fe7506631947b70dce9c6aa358",
-      "raw_after": "1c4aa1f5acb5d71b8aa862261f5403fa4e5c8a82a4c12b2914bdc07e0cc3cc7d",
+      "raw_before": "43a8b105e57ec9b13312d6c785117d2105db9856867ed7198c8a13c3f2cdeb0c",
+      "raw_after": "e210741982fc5934f5c30f61bf3d2814ea3810136d040b2646aeabf057aaac81",
       "font_offset": 7176,
-      "packed_before": "fe442613f3850c4521b7099806c23add01d22af8e015e2a928362ec3fa8bde62",
-      "packed_after": "71541b1337ba3ab6add1d6fe0e713fad78878d0106b8e449161b7ac34789cba0",
-      "packed_bytes": 12870,
-      "source": 52666,
+      "packed_before": "778738daf77727368d3b86033089f7f677f509f925adfba13ca5990407ef310c",
+      "packed_after": "e8c2188770350cb2589a1cffe6519fbd6f722b1899e2b3e2d2b9ff936cd45a31",
+      "changed_glyph_byte_ranges": {
+        "Ф": [
+          7344,
+          7352
+        ],
+        "Й": [
+          7256,
+          7264
+        ],
+        "Ё": [
+          7224,
+          7232
+        ]
+      },
+      "packed_bytes": 13108,
+      "source": 52428,
       "overlap_margin_bytes": 93,
       "shared_memory_verified": true,
       "only_font_data_changed": true
@@ -205,13 +406,27 @@
     {
       "name": "D13",
       "raw_bytes": 40865,
-      "raw_before": "7358d4aed0e3aa0c17ddcde3aa4576f414d36847eefbf4ee6a4fdb680952627d",
-      "raw_after": "2d01ed263e5008754d4fd1b5a5ffdd7524ad7df74276fa8997c0662ca08c9706",
+      "raw_before": "5f4f0b0666be3213065fdaa1ccaa2058e7c55274f6254c33edcd8cbf5bdbc93c",
+      "raw_after": "f88ff79cb5b11f2c4d275ec3bb56d5a99f0164bf1debdb0b387dcdf02bf11c69",
       "font_offset": 7176,
-      "packed_before": "8721a12b4394e5dcd591b5302e3e360e0ccaa5d92d8642ae203c6a1d1a3c98cc",
-      "packed_after": "a8d24821d3184116c7931b45476f9cd89d120cea6756a63e9cbcbd0db056cc4c",
-      "packed_bytes": 11911,
-      "source": 53625,
+      "packed_before": "70f48913cc81fa79f3474daf17155a2edeb424146e92957b0bb604323fd7e78b",
+      "packed_after": "5ac101ca67d4439227f9fa8265f90075437727ca8e1e018e80f698b5e1eab26e",
+      "changed_glyph_byte_ranges": {
+        "Ф": [
+          7344,
+          7352
+        ],
+        "Й": [
+          7256,
+          7264
+        ],
+        "Ё": [
+          7224,
+          7232
+        ]
+      },
+      "packed_bytes": 12150,
+      "source": 53386,
       "overlap_margin_bytes": 93,
       "shared_memory_verified": true,
       "only_font_data_changed": true
@@ -219,41 +434,83 @@
     {
       "name": "D14",
       "raw_bytes": 40865,
-      "raw_before": "caaf539b06c6b8c64a9e1d7eba870e4fa576152d770ea2e4d6ff1e1af89580d7",
-      "raw_after": "6fa0db88f38fc2b0b8164b191b6312cdc79fa4db13ae98719369c91388ddfde3",
+      "raw_before": "cb3d224c58986a7411f058371273f9dd9fb4b7b05a6525cdb432c90902315f40",
+      "raw_after": "2e08617217f4b6985272b653dd0c432e604dcb96fc37f23d5145173cb14125e7",
       "font_offset": 7176,
-      "packed_before": "0e77c06ce10cc3b0fef8cfdec6fc372ee5da61ff8b6f7634720aaddd026cabb2",
-      "packed_after": "f21af1f7422472735e16f53ada7ebac27ff7bf355c2455e687f341dfd7ed8cc1",
-      "packed_bytes": 10961,
-      "source": 54575,
-      "overlap_margin_bytes": 93,
+      "packed_before": "2c8be00e8c966280c2c80f38ee1a16b53fc22d76ca832fd11b3037e0eec1e228",
+      "packed_after": "17d76b9b51b9ac4d7519685820e2d3c208161f06e180faba62bd9d13cbf9d1e8",
+      "changed_glyph_byte_ranges": {
+        "Ф": [
+          7344,
+          7352
+        ],
+        "Й": [
+          7256,
+          7264
+        ],
+        "Ё": [
+          7224,
+          7232
+        ]
+      },
+      "packed_bytes": 11317,
+      "source": 54219,
+      "overlap_margin_bytes": 92,
       "shared_memory_verified": true,
       "only_font_data_changed": true
     },
     {
       "name": "D15",
       "raw_bytes": 40865,
-      "raw_before": "7fc44579d9a6b172b73aa5259362a83c855d94057ee9d80e68cb52d07d0259e3",
-      "raw_after": "5c0915ee5feaddddf00f642b2995137f5092d4ea060cd2cc68388c687a70ebd7",
+      "raw_before": "67a03cb268014255de8995385adff73b62849a013c363fc07652ac86ae187de5",
+      "raw_after": "2046326aa3d7ad249603234035751203a07e45d03256884dca37e0d7763e888a",
       "font_offset": 7176,
-      "packed_before": "2762f5731500e526320446e95cb8fe76c076d067e71674b79e43ca2abb1cc01d",
-      "packed_after": "48afef36ccfbace0acc92e49d5a0f239c974d0f41ee1432235136128f3830c3f",
-      "packed_bytes": 13501,
-      "source": 52035,
-      "overlap_margin_bytes": 93,
+      "packed_before": "e0402959f10cf747017b08bdae4f4f9e92b0acd38bdb621f0f7566a7e53b0468",
+      "packed_after": "3872c37bec8a1cfdbc955288597f27378544376c01e9f6469179a59b2112b1be",
+      "changed_glyph_byte_ranges": {
+        "Ф": [
+          7344,
+          7352
+        ],
+        "Й": [
+          7256,
+          7264
+        ],
+        "Ё": [
+          7224,
+          7232
+        ]
+      },
+      "packed_bytes": 13744,
+      "source": 51792,
+      "overlap_margin_bytes": 92,
       "shared_memory_verified": true,
       "only_font_data_changed": true
     },
     {
       "name": "D16",
       "raw_bytes": 40865,
-      "raw_before": "ff2cafa28d7054048226749ffa244b576a4b89468c66eec8c62cf56b46127f66",
-      "raw_after": "0519c41e8d7076efc99ee62160d9150536ded71895aed92da77fb2ef4f2a8f3a",
+      "raw_before": "2bb8349901682a33d2e4bc57c762c86c13e2f31d2276aebe83119dc4b3937d24",
+      "raw_after": "8a50033d161afd58fb456019a898db1f9210747a2883fa1177f159358f99bfa1",
       "font_offset": 7176,
-      "packed_before": "6eef3c5e8d59aa0e639af48f56ba6905f4900138164a5bf96271f30d5f161b20",
-      "packed_after": "a28e4d62ca9703d09bc66d207e26998369aa8358748938d4af4593abbebdb78d",
-      "packed_bytes": 12001,
-      "source": 53535,
+      "packed_before": "c6edfdb7fb8c79724c186b82a2545809f2b813a0d508bbfd25de595efef74c82",
+      "packed_after": "40bab5ddebd5b1309060e76d29dcbfec9481fb7cbf6e769e6a0f4612a45ac216",
+      "changed_glyph_byte_ranges": {
+        "Ф": [
+          7344,
+          7352
+        ],
+        "Й": [
+          7256,
+          7264
+        ],
+        "Ё": [
+          7224,
+          7232
+        ]
+      },
+      "packed_bytes": 12241,
+      "source": 53295,
       "overlap_margin_bytes": 93,
       "shared_memory_verified": true,
       "only_font_data_changed": true
@@ -261,27 +518,55 @@
     {
       "name": "D17",
       "raw_bytes": 40865,
-      "raw_before": "1f11dee517db865d18a8aeba33ac53b008ac8cc818522b64b8f5d0c0df7cca1a",
-      "raw_after": "3f677366f2a0840f98652cca0825961aabae5be040454523c048e89d59a7e6d7",
+      "raw_before": "ed436e705fa9686723e92d01a36d03f20a9bcb546e06594503e3348f9e284fd3",
+      "raw_after": "f6190611c18c927e03271444a617136c5367a0b58a5086003df424aa67b3ff43",
       "font_offset": 7176,
-      "packed_before": "acfe88bdc53bc12340e6ce6e2a479c6dc6663776f1e58613d3534e64f5490109",
-      "packed_after": "3c440412cabe7bcaad105fc18ee71e18bea5aa885a3e29c17aefc3a385b8198a",
-      "packed_bytes": 12860,
-      "source": 52676,
-      "overlap_margin_bytes": 93,
+      "packed_before": "5e3a8b81f7b58a96b8dff683a3ce9d3d7bbae14bba1de127632064061808a5d4",
+      "packed_after": "8346715961275d08cf32720ca19b3910e2369ed8be4e5171c5341fd19ac11984",
+      "changed_glyph_byte_ranges": {
+        "Ф": [
+          7344,
+          7352
+        ],
+        "Й": [
+          7256,
+          7264
+        ],
+        "Ё": [
+          7224,
+          7232
+        ]
+      },
+      "packed_bytes": 13117,
+      "source": 52419,
+      "overlap_margin_bytes": 92,
       "shared_memory_verified": true,
       "only_font_data_changed": true
     },
     {
       "name": "D18",
       "raw_bytes": 40865,
-      "raw_before": "60c5dd8098b96d15e47aad79b5038d6e7e3111042bf018f651a92ece319a562e",
-      "raw_after": "61118fcc18ce15109d3fe8d9a2631a91ec42f0c7f02fb51ee071baf4a59f7f6c",
+      "raw_before": "49900b8db903970cbe1a7c78822438c1383a507dff3288a493d4c58404ea9351",
+      "raw_after": "3019456c6e8c14b2011630c4efcbf341d8f2a688b4889c623d95326d2fda667c",
       "font_offset": 7176,
-      "packed_before": "cf0eb3234839fa01ec0dd7d437d603b9b91f91acff18e7e9129bd3380744fe35",
-      "packed_after": "85e2d9c05a6a39482b0aff6c08e995bc512beb848927b7825442dcc6b528079e",
-      "packed_bytes": 13590,
-      "source": 51946,
+      "packed_before": "71aca0bf1946fddf7e861ef97225b0eed70ab23ec1ac4e5db7ddad63b636bfee",
+      "packed_after": "748784d27a2453f997d00caec468e75629797436ab1d08c16c561faca202c09e",
+      "changed_glyph_byte_ranges": {
+        "Ф": [
+          7344,
+          7352
+        ],
+        "Й": [
+          7256,
+          7264
+        ],
+        "Ё": [
+          7224,
+          7232
+        ]
+      },
+      "packed_bytes": 13859,
+      "source": 51677,
       "overlap_margin_bytes": 93,
       "shared_memory_verified": true,
       "only_font_data_changed": true
@@ -361,267 +646,267 @@
     {
       "name": "D01",
       "type": "C",
-      "before": "9c9edc5a0baa6c881817359f5536f52de27d1185d453b773f2f0b0be38ec5a46",
-      "after": "7b72a11431da5a37ced6a551fe810ea60e69145e3a2359a1cc50e76dd2c4b3b6",
-      "bytes": 14280
+      "before": "50231fdebe208a6bab282c925a0ccaecb3e62a4feb4b3bb6e2ed6defe092eb60",
+      "after": "f28702455898cc854ecab7cfc51c8ea27053d23b6175630dfb1f07ec2545e2eb",
+      "bytes": 14558
     },
     {
       "name": "G01",
       "type": "B",
-      "before": "db6cbc1357424a5614ed89e1f33837a7e10557784dd291581b176f9e257e47d1",
-      "after": "c0a239200a62cada0ee1d0efabbff0a33b6590af1a0a65f022b9c15a98d99b29",
+      "before": "f765c9a5ce6502b425652637967b310fa84f38aeb69a0c038d7e89e7d0b45f57",
+      "after": "67416fd1bced7cb5597249f2f90ecff32599e76ba12c44753d93b3c6f946d641",
       "bytes": 280
     },
     {
       "name": "D01S01",
       "type": "C",
-      "before": "b74a197ffa9f5769ffeee105af38c4ee40ea29902adc51c853d6fb1472dfcf1a",
-      "after": "31aa32285e4ed366074e1576b0169245e5558f36219a5819cd1ab88e4858a158",
-      "bytes": 14664
+      "before": "490061266622f4dd35388b310b59cece8258247a62fd9888261688e24ce6f118",
+      "after": "73b093618ca72134dde0737b28cc1d1a58ab3032647d0707115e9960fb334ca7",
+      "bytes": 14936
     },
     {
       "name": "G01S01",
       "type": "B",
-      "before": "33cdafad75d609bd135848b91370730a6213a275cb40d6664383c0a18c33f94f",
-      "after": "d69e37c23ce53fe623ec170e1b51819cefeaaa48b4fbba12a2320ff0e23ef090",
+      "before": "4f5535fdd62a73374bf8cd3e00237f07ae7c35697f7d43dc3dd42236dab2a381",
+      "after": "e0befc80ede7c50a2864a769c9ecadb8e9f0cdc7e634e21ea3f338ecd3d9125f",
       "bytes": 283
     },
     {
       "name": "D02",
       "type": "C",
-      "before": "ab04fee524ccebcbcfa6d1431ddb13349b97fdadf21db688eb5358a718e138ff",
-      "after": "0a315bee2c6578ab8d1001f34eaa686fb23051e34409895b4ab9dbd49563aad2",
-      "bytes": 11776
+      "before": "6a86ddaaccbb36b4262d3c1649458bcfeffe2e43d4cc4c5dd2cbd2b52abffd23",
+      "after": "5c414c20d490d729c48762a1627155cdcf98e0b0296cee7fffbacf429147a912",
+      "bytes": 12018
     },
     {
       "name": "G02",
       "type": "B",
-      "before": "50d27660617787a62d9de6a287d37613bb04fd2ab89b24befb922d7e6418d3e7",
-      "after": "28844939f48472019be178572d98d41620fdba16bfdb9ca01c5046d783f684c9",
+      "before": "be007397a794328b8bcbe10a0520d2a2fff05d2a38f28d421b928086f317cfa9",
+      "after": "792f25dbf72d683ee8c0cb328a511939af5875a1c6f9a2f1503ea634a3e95a7e",
       "bytes": 280
     },
     {
       "name": "D03",
       "type": "C",
-      "before": "7c2769615f0951592397f769d8a174b42ff803cc4f0562046525f7d145f90e5d",
-      "after": "1270d7b48a6303bb6cfc3355ab29fccf7b2b6f8ade79efc1ce3aa0d5f855e71b",
-      "bytes": 13649
+      "before": "3e8a44325c4b6f80238061d5a1a266d1769a68b783cdde898b44419b19a3b4ba",
+      "after": "ec26d984edeb0ad8b4aa8abb42a4161dede1c7b9f203f9dbfb5979964564e8e4",
+      "bytes": 13943
     },
     {
       "name": "G03",
       "type": "B",
-      "before": "2ffe226019d843733b3279417c9ebc678a12f3810c6d368b1a74ab077c22d75a",
-      "after": "12de28c79f29f375e6286a750525fb161f8e15ef1774eb5edf76458993d6e0e8",
+      "before": "b28853e32a557a110f2a7aa748848303ba21b9a2fa0926463d3390c54ac322ea",
+      "after": "027ef6ced67db30ba11445dee678762aaf3cb16dd73d839f8e161fabb6400f7d",
       "bytes": 280
     },
     {
       "name": "D04",
       "type": "C",
-      "before": "aa21372b17f53608b5f9b27739d4d1354a922dd0ca09e0c5b7ca0283c440a9c0",
-      "after": "6c46b1d9f9e3737332aeac0e0495afbbcba8703f94d84de985d13527263d6f15",
-      "bytes": 13324
+      "before": "13b5798e9a8da1d29ece55685cc9ce68787d4545fe29a8127f403eb621de725a",
+      "after": "5b612a9221b5f4e9f519c06448d468f136509b23fff4f8fc48d4025d766d0d20",
+      "bytes": 13617
     },
     {
       "name": "G04",
       "type": "B",
-      "before": "54603b137b8528582610d6105b79eb15b10572c2ad6abb72c87f3077741ba855",
-      "after": "8ecf0474392cef00ff7598e693234ce3c7bffb3961e4ff7239fee18ba2fe0ec3",
+      "before": "f0299d6949990b93ace57c02eb8d6b9d4eb89bcdc1e467676a6c06259c56c5a7",
+      "after": "5176a0cd6fa17afa7136d81b6d6f1b3a200778e7d585f58a90111e5f7aad4427",
       "bytes": 280
     },
     {
       "name": "D05",
       "type": "C",
-      "before": "643c48d8d3872bb7842647374f0c8cb3a5cfca9fdb7417c2d2562ccfa77f844d",
-      "after": "bbfde2385d368b6f112f446dfd84d45107396a421f4fa7491d463c5f63f78138",
-      "bytes": 15292
+      "before": "b113c0760376eeb992149442d1d01ee9dea2274d940bfadcebeca6d9e29fc698",
+      "after": "5211ce86377efb1bb3f2347a1a8f5da98cbb5b9bccd034cc329976abecc6b5ee",
+      "bytes": 15593
     },
     {
       "name": "G05",
       "type": "B",
-      "before": "20829a144a5586c9d04af2ecc283edacca468f14a211eb7634027f9a6c45422d",
-      "after": "8878f16ff141932de84f6d24dab52f5c2f8eed266fcaf90c274e99ababc5497a",
+      "before": "639c864d5574be31af7db75b3b8a3ad33df97f216176a265a910583b326db4e9",
+      "after": "06046ca052859ca6c7d7ebdc76785da2dbc7f62665fff4acef6d11714d2fdeac",
       "bytes": 280
     },
     {
       "name": "D06",
       "type": "C",
-      "before": "d9a6d1265a6036bb09985c9347dd5fc540d714056dff6bf6e593fd5056fb6686",
-      "after": "6a7058c39c1c6028ebce39820ab5a3078c0d57fbbdfee99a5d34ed0c997e6a97",
-      "bytes": 13304
+      "before": "a8fa5cb8e33c69f5ecdc3a5eb36d87f711f44e57c04333f697d80c3791fe9044",
+      "after": "d94f210c7579465d265ae96d9c84abeb26e1488d8054aa18d3dbd464d30cfa65",
+      "bytes": 13546
     },
     {
       "name": "G06",
       "type": "B",
-      "before": "4548299172367fec31973343cba8c13f7ad66b79e49aa6ba0500fc86646160c5",
-      "after": "57e634337f061d8fea4899d08e681dc67d756ad8dab623ada2a06f9494613498",
+      "before": "2459040fcfb732cd829b7d8c51c1dff8da3df54e5400bd8bc37e8bc2c2db4ddc",
+      "after": "337df63535ac526a0659ce644160ac9e135ecfa73122b216dbcb7e93b4670574",
       "bytes": 280
     },
     {
       "name": "D07",
       "type": "C",
-      "before": "c1af5f65423e83eb2a69ac47a7b88ed117bad69edf5008c23aa8d9d648b23326",
-      "after": "ded35e17dc48481ef999289ee5ff6f0e7485070acac2778f813ffb0dccedd8ba",
-      "bytes": 14278
+      "before": "7ffbcd9f16067a7a23569448dbc163749046be2af81f671cbdfe104ac1066266",
+      "after": "abdefc1f81dc01689920d0dcc1c6cae2d57885bf7d48ccff4464761295891c4f",
+      "bytes": 14537
     },
     {
       "name": "G07",
       "type": "B",
-      "before": "a0b7860d5cdbeb7307e59911135b349bcd2289c04e865bbf733ce537e23feef7",
-      "after": "ed964dbcd84c8126183acef09f775a4565214f1a5e3c3cf3bfd48d4b5925e199",
+      "before": "6e429da38c63e02c8c16a5055db81be2a97adffff487e03c2348198a9174698b",
+      "after": "b7b176ddce07adf586470d99c2922f50522c7d67977779abdf332bd008f10e29",
       "bytes": 280
     },
     {
       "name": "D08",
       "type": "C",
-      "before": "dc6a98b9c7e7d64ba8e7b74434be505dc62a455b660b8471be14d91efd6d937f",
-      "after": "7d12efe07aee0fcebb1ac9ca3a3213a9ded596f549e276ef191bb34bc4d7b295",
-      "bytes": 12258
+      "before": "93a6be7b7fac2ac0a34a3174f158bd1549aa43243118a21cc1f05b4956920777",
+      "after": "99f58b8d4365e529c85e7b9072d1897faaffd557d104771959d17882f1ca4eed",
+      "bytes": 12509
     },
     {
       "name": "G08",
       "type": "B",
-      "before": "570345f1f76e60127d083ab6e21d5c3dbe1019ea46f92894ab7ecce9db0bb1c0",
-      "after": "de01acc91598f9baf16d4d57c7f39f7a0b4a0a24f1312c071693f68f8bc581b3",
+      "before": "74db186d9fa2783762e8bdb95c03e8dcce134ce4dc5f930ef743bde21a8df422",
+      "after": "eaa1144d56b67b6b915a97c8e43fee22cf41f0386e1923e0b391337289a8a246",
       "bytes": 280
     },
     {
       "name": "D09",
       "type": "C",
-      "before": "d49504243611b3850768bc494c46a61be677307d1a624f8fb1b51bd59163e205",
-      "after": "eb63f3867e07007d72849e21f30996d22e0cc21e7c205591986efd35e65a2302",
-      "bytes": 12516
+      "before": "eb6b040f72a8e9d9d8004b379ecf351e4c95171c4c45c5306a5b1f17e43ef648",
+      "after": "7bff757b5b18fbc309ebded9e046d130aab11840ec5b8d1a4407d310e8883fce",
+      "bytes": 12781
     },
     {
       "name": "G09",
       "type": "B",
-      "before": "6ec3f58904f8921904b18e96b646f65329bf3aea126dc538dc15a39c8996c9e8",
-      "after": "e376368ebc60a86bd8026c178736fc7a5168053a587bff07a354e60662b22316",
+      "before": "870aef5048ea6dbb6957e29eada729d042da62c05894f258befc08902a832d77",
+      "after": "853774b62f2ef2329538d1010df5f4f92ef705e3f8774ce890028617c8754635",
       "bytes": 280
     },
     {
       "name": "D10",
       "type": "C",
-      "before": "a927cf91631b025ea7b54b9474407c3595147e988162a69ee9822ab3e49d3a5c",
-      "after": "6e71b5b5f5c829354f9eb2af2ae25b4d6bfd1580d2ac23ecbae78b790387be22",
-      "bytes": 12765
+      "before": "59a3dec01a6b40c82a6db7951e3f9991bc015a0f7fc6d991fa8a38cb9887f4ca",
+      "after": "9ab908e359907a7533aadf3ec69840bddbb93392c8f0d0df02e3b5b9bdb5aefc",
+      "bytes": 13017
     },
     {
       "name": "G10",
       "type": "B",
-      "before": "0af73203bc74dd87e4575a9ce436d880a0f8ce0470d1e44e875fd86a51b50676",
-      "after": "ca10b49432363e020acf68957ac499b4b67b2771c4fde170115b3c077ae0e0f8",
+      "before": "f12a52aa32a7ccb4c44e55b80f9b2d424d0c107c2fa222ce9b8c6601a1f149a9",
+      "after": "dee01c1a8d9875c952c00ec850f065bfbb122c8bacf08975496a92cfcc89d83a",
       "bytes": 280
     },
     {
       "name": "D11",
       "type": "C",
-      "before": "d47f8546b9707a7bc1c02f6caf9de5b2050e329ee1305f478cfc9df77cb5d6dd",
-      "after": "44bc231694d4d892270d6235c90428eb2392f16d88331926e3bcc38a852df995",
-      "bytes": 13061
+      "before": "6c4ab6c4dd8a15e5f7219cb82cf2c53ede29406d8f2eb549a59dbd52e2fc7cd5",
+      "after": "701ec7f28ca6fb2f769505cbcd65ccf47565d2e67628559dafbf54bb3eda3027",
+      "bytes": 13321
     },
     {
       "name": "G11",
       "type": "B",
-      "before": "7b7603b6bd1dd7ba6f3e1fddb549a669698f8044a1b6172a42350391e6382b08",
-      "after": "e82cf9a3d758a16e235b630c60184bbbb0516d498cbe3889d1cd899d89282a61",
+      "before": "30cea29b80fdda14dbc1146bfb278e632e63259064e8f8a095937799c16ebd96",
+      "after": "7b9764d3064a4e60177c9f4fe06060ad613135fca19e05f3647147b193a3c380",
       "bytes": 280
     },
     {
       "name": "D12",
       "type": "C",
-      "before": "fe442613f3850c4521b7099806c23add01d22af8e015e2a928362ec3fa8bde62",
-      "after": "71541b1337ba3ab6add1d6fe0e713fad78878d0106b8e449161b7ac34789cba0",
-      "bytes": 12870
+      "before": "778738daf77727368d3b86033089f7f677f509f925adfba13ca5990407ef310c",
+      "after": "e8c2188770350cb2589a1cffe6519fbd6f722b1899e2b3e2d2b9ff936cd45a31",
+      "bytes": 13108
     },
     {
       "name": "G12",
       "type": "B",
-      "before": "c8ea18ff3722368b66e530fb2312de5c398f859d2ecb7af0f76f0dd9145acc3d",
-      "after": "27489d53dab7920319f508cefdb65cf40076a411ca23b62711d83cab4f5eccda",
+      "before": "f5329b3919826337b030b2f1b1165f151066f42fb59ca694ec5b4183efeefa76",
+      "after": "8c28926d3a319f8e84a7622b5fbafee034cf69295332a384ce958d476738c4a1",
       "bytes": 280
     },
     {
       "name": "D13",
       "type": "C",
-      "before": "8721a12b4394e5dcd591b5302e3e360e0ccaa5d92d8642ae203c6a1d1a3c98cc",
-      "after": "a8d24821d3184116c7931b45476f9cd89d120cea6756a63e9cbcbd0db056cc4c",
-      "bytes": 11911
+      "before": "70f48913cc81fa79f3474daf17155a2edeb424146e92957b0bb604323fd7e78b",
+      "after": "5ac101ca67d4439227f9fa8265f90075437727ca8e1e018e80f698b5e1eab26e",
+      "bytes": 12150
     },
     {
       "name": "G13",
       "type": "B",
-      "before": "93e43047de8a43682eacec19c36e946b92b9eb42fd3d70a06758b196941e93fc",
-      "after": "a1ec0a3da49ac92a100eefb0e6e83b5c0a825285ee6b14ec632a3fd1b7137a3b",
+      "before": "b156b4399e6d20c145cfae83aef1e699df68d356bbcef0929b440801390e9c38",
+      "after": "592d0ec343eea14b78724c6ef0fce986c585d68afa3efc40163db2ae40916dbe",
       "bytes": 280
     },
     {
       "name": "D14",
       "type": "C",
-      "before": "0e77c06ce10cc3b0fef8cfdec6fc372ee5da61ff8b6f7634720aaddd026cabb2",
-      "after": "f21af1f7422472735e16f53ada7ebac27ff7bf355c2455e687f341dfd7ed8cc1",
-      "bytes": 10961
+      "before": "2c8be00e8c966280c2c80f38ee1a16b53fc22d76ca832fd11b3037e0eec1e228",
+      "after": "17d76b9b51b9ac4d7519685820e2d3c208161f06e180faba62bd9d13cbf9d1e8",
+      "bytes": 11317
     },
     {
       "name": "G14",
       "type": "B",
-      "before": "15ee8d04d37bc0934f7a82b0315294ea8d995077697b70e99d91bd5465ca519b",
-      "after": "068b5aaf7693f1d379a0d0c8427660a206b16f4de702213d55921606e203b677",
+      "before": "ad947f3e68a47e18003d53aeb8b648441ce6dbcd6f93dec3283e6b1bced02ab4",
+      "after": "327bb3bf4c0a7e3218dd11da597058b36d4a6d18eb1d02180f97f5c6c64a1c22",
       "bytes": 280
     },
     {
       "name": "D15",
       "type": "C",
-      "before": "2762f5731500e526320446e95cb8fe76c076d067e71674b79e43ca2abb1cc01d",
-      "after": "48afef36ccfbace0acc92e49d5a0f239c974d0f41ee1432235136128f3830c3f",
-      "bytes": 13501
+      "before": "e0402959f10cf747017b08bdae4f4f9e92b0acd38bdb621f0f7566a7e53b0468",
+      "after": "3872c37bec8a1cfdbc955288597f27378544376c01e9f6469179a59b2112b1be",
+      "bytes": 13744
     },
     {
       "name": "G15",
       "type": "B",
-      "before": "7ec46440c7ff29fbaf40956cad636da97358b9b2491cff2905b8fb4c48e87d69",
-      "after": "33a28050b520ee712f96b25604fb1f144653b6649402a3cce401c6b7dfaa0cdc",
+      "before": "a490c37421d42c67bd6b7bcfb8bb2a2b1c569dd63a50f5ca3904f4ba4d3adda2",
+      "after": "8c1cc0d7b4bdf1ca31bbf317ad0394b2fbef732a5a00a6448a8e09d0892e73ec",
       "bytes": 280
     },
     {
       "name": "D16",
       "type": "C",
-      "before": "6eef3c5e8d59aa0e639af48f56ba6905f4900138164a5bf96271f30d5f161b20",
-      "after": "a28e4d62ca9703d09bc66d207e26998369aa8358748938d4af4593abbebdb78d",
-      "bytes": 12001
+      "before": "c6edfdb7fb8c79724c186b82a2545809f2b813a0d508bbfd25de595efef74c82",
+      "after": "40bab5ddebd5b1309060e76d29dcbfec9481fb7cbf6e769e6a0f4612a45ac216",
+      "bytes": 12241
     },
     {
       "name": "G16",
       "type": "B",
-      "before": "710bf1fd28dea34f8cd624c8fb773b2d70835ae0ff9a2877922b8c2b2398663d",
-      "after": "ff08b4a0d523df03a6480136d9b83e47e1af5bad4daecf30e57bc7d0b54129f2",
+      "before": "6b21754143e140bc63538307766d2ca803f7e4b18191a12035cae796133e98ad",
+      "after": "f4471428a8d86faa137dc47f85bf35319fbbdc9115e3c25ccd315e732bf12078",
       "bytes": 280
     },
     {
       "name": "D17",
       "type": "C",
-      "before": "acfe88bdc53bc12340e6ce6e2a479c6dc6663776f1e58613d3534e64f5490109",
-      "after": "3c440412cabe7bcaad105fc18ee71e18bea5aa885a3e29c17aefc3a385b8198a",
-      "bytes": 12860
+      "before": "5e3a8b81f7b58a96b8dff683a3ce9d3d7bbae14bba1de127632064061808a5d4",
+      "after": "8346715961275d08cf32720ca19b3910e2369ed8be4e5171c5341fd19ac11984",
+      "bytes": 13117
     },
     {
       "name": "G17",
       "type": "B",
-      "before": "ff8bc70931abc06b03021fd460b4afddb4521dfc659ccd6a07405fd45b8b305a",
-      "after": "1c26f04426f8665a26e9d42a1b703cb705b270bb3641fb570531d87c34e13516",
+      "before": "15ec367dce4f4a877926a89b10cac88f84a258f4624da86f646e1183a9865958",
+      "after": "efebabb3611e379fe8ff30126e71d27a2f8a4d3b1db7b30f38641f47dc6f7185",
       "bytes": 280
     },
     {
       "name": "D18",
       "type": "C",
-      "before": "cf0eb3234839fa01ec0dd7d437d603b9b91f91acff18e7e9129bd3380744fe35",
-      "after": "85e2d9c05a6a39482b0aff6c08e995bc512beb848927b7825442dcc6b528079e",
-      "bytes": 13590
+      "before": "71aca0bf1946fddf7e861ef97225b0eed70ab23ec1ac4e5db7ddad63b636bfee",
+      "after": "748784d27a2453f997d00caec468e75629797436ab1d08c16c561faca202c09e",
+      "bytes": 13859
     },
     {
       "name": "G18",
       "type": "B",
-      "before": "e1907317afc3edf5b1d7946ded6ab6bf646e0d6418ec5d36fb14a3dd35044fe1",
-      "after": "202f84408d5c5e8c4ab0dc305bf7f32b1c7e23e0f65b038c4dd4a120ce25db3a",
+      "before": "583b1109ae9445f6e7351153a0a675475ffc446ff841b067a4c3a1d7e9afb302",
+      "after": "9f5a7bbdb1a4a667deaf9dff101bffe41c60c40db955d72f92273392daedeece",
       "bytes": 280
     }
   ]

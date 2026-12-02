@@ -33,8 +33,8 @@ assert.equal(catalogue.images[0].path, 'Expedition-33-Demo.trd');
 assert.equal(games.path, 'elektronika.trd', 'Games must immediately follow Expedition 33');
 assert.equal(games.name, 'elektronika.trd');
 assert.equal(games.category, 'Games');
-assert.equal(games.sha256, 'ad2c9b80f41b56e32e1b2daa2780fa6b114e30fa8113b448d2a13d0d60c5d467');
-assert.equal(games.version, '0.7.2');
+assert.equal(games.sha256, '9737ec5317514e19d827b69fe23990f9a4753d46a972507c8b0493a434d7e53c');
+assert.equal(games.version, '0.7.1+menu-fonts');
 assert.equal(games.url, `disks/elektronika.trd?sha256=${games.sha256}`);
 assert.equal(games.source.url, 'https://github.com/tuklusan/game-and-watch-zx-spectrum');
 assert.deepEqual(catalogue.images.filter(image => image !== games).map(image => image.path),

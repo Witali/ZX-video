@@ -11,7 +11,7 @@ const site=resolve(process.argv[2] || '.tmp/web-site');
 const load=path=>readFile(resolve(site,path));
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const disk=await load('disks/elektronika.trd');
-assert.equal(sha(disk),'ad2c9b80f41b56e32e1b2daa2780fa6b114e30fa8113b448d2a13d0d60c5d467');
+assert.equal(sha(disk),'9737ec5317514e19d827b69fe23990f9a4753d46a972507c8b0493a434d7e53c');
 let now=0, wake;
 const context=vm.createContext({console,ZXContext:{debugMode:false},
   performance:{now:()=>now},setInterval:fn=>{wake=fn;return 1;},clearInterval:()=>{}});
@@ -68,7 +68,7 @@ assert.equal(read(33648),1,'Spectrum cursor Down selects the next game');
 press([{index:0,bit:0},{index:4,bit:3}]); // Caps Shift + 7, cursor Up
 assert.equal(read(33648),0);
 press(enter);
-until(()=>read(63735)===2&&word(63737)===63594,40000,'CLASSIC game calibration and ISR');
+until(()=>read(63735)===2&&word(63737)===63609,40000,'CLASSIC game calibration and ISR');
 advance(1000);
 const gameMs=now,activeFrames=word(63730);
 press(space);
@@ -78,7 +78,7 @@ advance(600);
 assert.equal(word(63730),frozenFrames,'Pause must freeze the game clock');
 assert.notEqual(pausedScreen,menuSha256,'Pause overlay differs from menu');
 press(space);
-until(()=>word(63737)===63594,2000,'SPACE resumes');
+until(()=>word(63737)===63609,2000,'SPACE resumes');
 advance(500);
 assert(word(63730)>frozenFrames,'Game frames must advance after resume');
 const resumedScreen=sha(screen());
@@ -86,7 +86,7 @@ assert.notEqual(resumedScreen,pausedScreen,'Pause overlay is removed');
 press(enter);
 advance(1000);
 assert.equal(read(63735),2,'Enter reset retains detected 128K profile');
-assert.equal(word(63737),63594,'Enter reset restores game ISR');
+assert.equal(word(63737),63609,'Enter reset restores game ISR');
 press(key(4,0)); // 0 returns through BASIC and the real TR-DOS loader.
 until(()=>read(33647)===1&&read(33654)===1&&cpu.get_state().pc>=32781&&cpu.get_state().pc<33237,40000,'Return to menu');
 advance(1000);

@@ -1,0 +1,40 @@
+{
+  "canonical_disk_sha256": "ea9d73aab67cfec9ebfc30ff636d2a94064598e001a424bcc6a137041f4133da",
+  "canonical_tag": "v0.7.1",
+  "source_tag_commit": "f9fe0c5d96bf8ae51d657e9ce40e3372dbe87b83",
+  "qualified_runtime_source_commit": "909ce3e4bdb231616db1d842b253244c5fa2f4c7",
+  "canonical_manifest_sha256": "2b73f82eea4dc91e86566acadcf1da1e9c1ae804e8505907fcb1dfdb22db3d70",
+  "scope": "Inherited qualification of the exact canonical release. Not newly run on the font-derived disk.",
+  "runtime": {
+    "game_ay_enabled": false,
+    "game_audio": "raw_ula_beeper",
+    "input_first": true,
+    "frame_spread": true,
+    "retained_off": true,
+    "firmware_roms_unchanged": true,
+    "accepted_menu_and_splash_unchanged": true
+  },
+  "qualification": {
+    "record": "docs/validation/input-pacing-2026-12-02.json",
+    "git_blob_sha256": "bda3b3933904ab253ef8bccdf3daeeb028daa7235f1aa2b3f8af5c34d8217bdb",
+    "focused_test_groups": 37,
+    "native_launch_control_cases": 76,
+    "real_fuse_checks": 66,
+    "sound_scenarios": 57,
+    "paired_reversal_cases_per_image": 384,
+    "rapid_input_pixel_cases": 38,
+    "time_halt_cases": 6,
+    "pending_lifecycle_branches": 18,
+    "all_identified_tones_within_3_percent_mean_frequency": true,
+    "additional_missed_returns_before_after": [
+      8,
+      0
+    ]
+  },
+  "limits": [
+    "A 10 ms initial single-direction window followed by button overlap can still be missed.",
+    "Some input interval and display latency percentiles worsen; timing is not globally cycle-exact.",
+    "Bounded native/Fuse qualification does not establish exhaustive game-state, real-hardware or turbo support.",
+    "Experimental game AY, buffered beeper, AOT, cooperative LCD and rejected menu-audio mixes are excluded."
+  ]
+}

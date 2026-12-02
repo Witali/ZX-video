@@ -1,5 +1,31 @@
 # Changelog and optimization experiments
 
+## 2026-12-02 — Combine accepted v0.7.1 with the approved menu font
+
+- **Objective/decision:** The user explicitly selected the newly accepted game
+  runtime plus corrected Ф/Й/Ё in a separate website image. Supersede the earlier
+  v0.7-based font candidates; keep them in history and leave canonical release
+  v0.7.1/tag/assets immutable.
+- **Input/output:** Frozen canonical v0.7.1 is 655,360 bytes, SHA-256
+  `ea9d73aab67cfec9ebfc30ff636d2a94064598e001a424bcc6a137041f4133da`.
+  The distinct `0.7.1+menu-fonts` site build is SHA-256
+  `9737ec5317514e19d827b69fe23990f9a4753d46a972507c8b0493a434d7e53c`.
+  Preserve accepted input-first/adaptive pacing, retained-OFF rendering and
+  beeper onset/accounting, original ROMs, music and splash. Game AY remains off.
+- **Exact delta/checks:** All 19 decoded games normalize byte-for-byte to the
+  canonical input after restoring the three glyph spans. MENU changes only
+  those spans; launchers may relocate their LD HL,input immediate, with unchanged
+  instruction shapes, sizes and T-states (0 T delta to canonical v0.7.1).
+  All actual in-place proofs pass with at least 90 bytes margin. The proof lists
+  file hashes and exact offsets. Audit 69 glyphs and actual main/three pause
+  rasters. The exact derived disk passes 33.36-second cold boot/control/pause/
+  return, stereo audio and 80-edge Autóslalom input/reference checks including
+  a 100-ms host stall. Hash-bound test layout updates use the new active ISR.
+- **Scope:** The canonical 37-group/76-native/66-Fuse/57-sound/384-reversal
+  qualification is retained under its own hash, not claimed as newly run on
+  the font-derived bytes. Keep the documented 10-ms overlap and percentile
+  limits. [Canonical provenance and derived proof](games/elektronika/README.md).
+
 ## 2026-12-02 — Raise Ё while keeping its dots centered
 
 - **Objective/input:** User follow-up to the v0.7.1 font candidate: give Ё

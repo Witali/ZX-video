@@ -1,4 +1,4 @@
-# Elektronika v0.7.2 — 18 games
+# Elektronika v0.7.1 + menu font corrections — 18 games
 
 The 640 KiB [TR-DOS image](../../elektronika.trd) contains 18
 Elektronika games with 19 skin variants. Its main menu offers Russian and
@@ -28,13 +28,15 @@ TR-DOS adaptation. The original game firmware has separate ownership.
 
 ## Release identity and verification
 
-The current **v0.7.2** font-corrected site build is exactly 655,360 bytes,
-SHA-256 `ad2c9b80f41b56e32e1b2daa2780fa6b114e30fa8113b448d2a13d0d60c5d467`.
-It derives from the previously published v0.7 image
-`2ae7aa6f23df41f06eeffed245d1bd11ec4d31cb7d743e6895098d1490dd2244`,
-whose source integration is `4a72b38ca4baca25e94084af4163e94a0a90b6b8`.
+The current **v0.7.1+menu-fonts** site build is exactly 655,360 bytes,
+SHA-256 `9737ec5317514e19d827b69fe23990f9a4753d46a972507c8b0493a434d7e53c`.
+The user explicitly chose combining the accepted native v0.7.1 runtime with
+the approved menu glyphs. Its immutable canonical input remains SHA-256
+`ea9d73aab67cfec9ebfc30ff636d2a94064598e001a424bcc6a137041f4133da`,
+source tag `v0.7.1` at `f9fe0c5d96bf8ae51d657e9ce40e3372dbe87b83`,
+with qualified runtime source `909ce3e4bdb231616db1d842b253244c5fa2f4c7`.
 The [build record](release.json) retains that baseline's
-[qualification summary](qualification-v0.7-development.json) separately from
+[qualification summary](qualification-v0.7.1.json) separately from
 the new [font-only transformation proof](menu-fonts.json). Original release
 tags and assets are unchanged; this site build does not create a source tag.
 
@@ -51,45 +53,59 @@ No other letter moves.
 football pause title, Ё in the cook title and Й in the night-thief title
 through real ROM/TR-DOS.
 
-The [focused builder](patch-menu-fonts.py) accepts only the frozen v0.7 image,
+The [focused builder](patch-menu-fonts.py) accepts only the frozen v0.7.1 image,
 decodes and repacks all 19 games with the local collection ZX0 codec, and
 proves the real in-place layout. After replacing the font with the original,
 each decoded game is byte-identical to its baseline. Launchers retain their
 instructions and sizes; only the compressed-input address operand can move.
-Target runtime instruction timing changes by **0 T-states**. Main menu music,
+Relative to canonical v0.7.1, runtime instruction timing changes by **0 T-states**. Main menu music,
 firmware ROM files, skin artwork and all other file contents are retained.
 Reproduce into a separate output using an existing collection-builder checkout:
 
 ```powershell
-py -B games/elektronika/patch-menu-fonts.py path/to/v0.7/elektronika.trd .tmp/font-fix.trd --codec-directory path/to/collection/src/python
+py -B games/elektronika/patch-menu-fonts.py path/to/v0.7.1/elektronika-v0.7.1.trd .tmp/font-fix.trd --codec-directory path/to/collection/src/python
 node web/tools/check-elektronika-fonts.mjs .tmp/font-fix.trd .tmp/font-raster.json
 ```
 
-The new display uses 9-byte desired/painted segment maps, a sparse XOR
-consumer and immediate painting after verified firmware completion.
-Input fallback paints after sampling; clean input has no added overhead.
-Pause and reset preserve/repair the rendered state. Game AY remains off,
-and the accepted menu arrangement is retained.
+Exact byte ranges are recorded in the proof, with zero-based, end-exclusive
+offsets. MENU changes only the glyph spans Ф `[2881,2889)`, Й `[2793,2801)`
+and Ё `[2761,2769)`. Each decoded `D*.C` changes only its three corresponding
+eight-byte glyph spans; its executable/other data normalizes exactly to the
+canonical release. Recompressed streams retain their actual in-place proof.
+The only possible `G*.B` change is the input-address immediate at bytes 21..22.
+Directory load addresses, lengths and sector positions are regenerated as
+needed. The file identities in the proof show which launchers changed.
 
-The baseline v0.7 source qualification covers 76 native control cases, 66 real Fuse checks,
-57 sound scenarios, 38 normal-input cases and 38 rapid A/B scenarios across
-all 19 variants. An independent SM5A replay checks state, LCD, input and R1.
-The pixel observer checks 741,167 native bitmap writes with zero ghost,
-formula or neighbor errors. Measured publication-to-coherence latency in
-plain 128K without ULA contention is at most 57.542 ms overall and 23.078 ms
-after the declared first-second reporting cutoff. There is no runtime
-one-second delay. Identified mean tone frequencies remain within 3% of
-their targets; interval jitter and unsupported sound shapes have separate
-limits. These bounded checks are not exhaustive or a global cycle-exact
-sound/hardware claim. Prior [v0.6 qualification](qualification-v0.6.json)
-retains its original disk identity.
+The accepted runtime samples genuine firmware input before pending painting,
+spreads ordinary execution adaptively and retains native beeper edge timing.
+It includes the qualified beeper onset/accounting and retained-mask OFF fixes.
+The font derivation preserves that code and the accepted menu arrangement.
+Game AY remains off.
+
+Canonical v0.7.1 qualification covers 37 focused groups, 76 native launch/control
+cases, 66 real Fuse checks, 57 sound scenarios, 384 paired reversal cases per
+image and 38 rapid-input pixel cases, plus Time/HALT and pending lifecycles.
+Additional missed reversal returns fall from 8 to 0 in that bounded canonical
+workload. A 10-ms direction window before overlap can still be missed, and some
+timing/display percentiles worsen. Identified mean tone frequencies meet 3%.
+These results belong to the canonical release hash and are inherited through
+the font-only executable-preservation proof; they are not newly run full native/
+Fuse qualification on this derived hash. No universal latency or exhaustive
+physical-hardware claim follows. Historical [v0.7](qualification-v0.7-development.json)
+and [v0.6](qualification-v0.6.json) reports retain their original identities.
 
 The [web smoke report](browser-smoke.json) uses the exact final image,
 real Spectrum/TR-DOS ROMs, the default WASM Z80/AY and physical keyboard
-matrix values. In 33.56 emulated seconds it covers cold boot, stereo menu
+matrix values. In 33.36 emulated seconds it covers cold boot, stereo menu
 audio, Russian/English switching, cursor selection, Enter launch/reset,
 Space pause/resume with a frozen guest clock, and 0 returning to an exact
 copy of the initial menu screen. Reproduce with
 `node web/tools/check-elektronika.mjs .tmp/web-site` after building the site.
 The site keeps the same file/card name and placement. Its versioned download
 URL uses the image SHA-256, and the catalogue is revalidated on page load.
+
+The [keyboard smoke](keyboard-smoke.json) uses this exact derived disk, 80
+timestamped O/P edges, simultaneous keys and a 100-ms host stall. Queued input
+matches an independent device-timer reference in keyboard IN traces, RAM,
+screen, PCM and 90 native fields. This preserves the original firmware's
+sampling rules; it does not force acceptance of every short pulse.

@@ -1,4 +1,4 @@
-"""Apply the approved menu glyph corrections to the exact published v0.7 TRD.
+"""Apply the approved menu glyphs to the immutable accepted v0.7.1 TRD.
 
 The collection codec is a local build dependency, supplied explicitly. No
 firmware, source music or private builder source is copied into this project.
@@ -13,7 +13,7 @@ import struct
 import sys
 from pathlib import Path
 
-BASELINE = '2ae7aa6f23df41f06eeffed245d1bd11ec4d31cb7d743e6895098d1490dd2244'
+BASELINE = 'ea9d73aab67cfec9ebfc30ff636d2a94064598e001a424bcc6a137041f4133da'
 CYRILLIC = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ'
 REPLACEMENTS = {'Ф': ('00187e99997e1800', '00107e91917e1000'),
                 'Й': ('180042464a526242', '1842464a52624200'),
@@ -78,8 +78,13 @@ def patch(source, output, codec_directory):
         changed = [i for i, pair in enumerate(zip(old_decoder, new_decoder)) if pair[0] != pair[1]]
         assert set(changed) <= {16, 17}, 'Only LD HL,input may change'
         launcher['data'] = launcher['data'][:5] + new_decoder + launcher['data'][5 + len(old_decoder):]
+        ranges = {letter: [at + CYRILLIC.index(letter) * 8, at + CYRILLIC.index(letter) * 8 + 8]
+                  for letter in REPLACEMENTS}
+        assert all(any(begin <= offset < end for begin, end in ranges.values())
+                   for offset, pair in enumerate(zip(raw, new_raw)) if pair[0] != pair[1])
         report.append(dict(name=f['name'], raw_bytes=len(raw), raw_before=sha(raw), raw_after=sha(new_raw),
                            font_offset=at, packed_before=sha(old_packed), packed_after=sha(packed),
+                           changed_glyph_byte_ranges=ranges,
                            packed_bytes=len(packed), source=proof['source'],
                            overlap_margin_bytes=proof['overlap_margin_bytes'],
                            shared_memory_verified=True, only_font_data_changed=True))
@@ -96,8 +101,13 @@ def patch(source, output, codec_directory):
         sector += count
     result[0x8e1:0x8e3] = bytes((sector % 16, sector // 16))
     struct.pack_into('<H', result, 0x8e5, 2560 - sector)
-    record = dict(version='0.7.2', baseline_sha256=BASELINE, sha256=sha(result), bytes=len(result),
+    record = dict(version='0.7.1+menu-fonts', baseline_sha256=BASELINE, sha256=sha(result), bytes=len(result),
                   glyphs={k: dict(before=a, after=b) for k, (a, b) in REPLACEMENTS.items()},
+                  range_convention='Zero-based file/payload offsets; end exclusive',
+                  menu_glyph_byte_ranges={letter: [font_at + CYRILLIC.index(letter) * 8,
+                                                  font_at + CYRILLIC.index(letter) * 8 + 8]
+                                          for letter in REPLACEMENTS},
+                  launcher_possible_operand_byte_range=[21, 23],
                   scope='Font data only in MENU and all 19 pause overlays; launcher source-address relocation only when packed size changes. Game logic, sound, layouts and code sizes preserved.',
                   instruction_tstate_delta=0, games=report,
                   files=[dict(name=f['name'], type=f['kind'], before=f['before'], after=sha(f['data']),

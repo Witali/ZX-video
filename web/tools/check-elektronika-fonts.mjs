@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import {keyboardMachine} from './keyboard-test-machine.mjs';
 const disk=fs.readFileSync(process.argv[2]||'.tmp/web-site/disks/elektronika.trd');
 const sha=data=>createHash('sha256').update(data).digest('hex');
-assert.equal(sha(disk),'ad2c9b80f41b56e32e1b2daa2780fa6b114e30fa8113b448d2a13d0d60c5d467');
+assert.equal(sha(disk),'9737ec5317514e19d827b69fe23990f9a4753d46a972507c8b0493a434d7e53c');
 const glyphs={'Ф':'00107e91917e1000','Й':'1842464a52624200','Ё':'247e407c40407e00'};
 const cyrillic='АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ';
 const directory=disk.subarray(16,32),menuStart=(directory[14]+16*directory[15])*256;
@@ -49,13 +49,13 @@ for(const [index,name,letter]of [[9,'Veselye futbolisty','Ф'],[10,'Veselyy pova
   if(cases.length){f=await keyboardMachine({disk});menu();}
   for(let item=0;item<index;item++){f.advance(900);f.press('ArrowDown');assert.equal(read(33648),item+1);}
   f.advance(900);f.press('Enter');
-  f.until(()=>read(63735)===2&&word(63737)===63594,40000,name+' active ISR');f.advance(1000);
+  f.until(()=>read(63735)===2&&word(63737)===63609,40000,name+' active ISR');f.advance(1000);
   f.press('Space');f.until(()=>word(63737)===63481,2000,name+' pause');
   const matches=occurrences(glyphs[letter]);assert(matches.length>=1,name+' visible pause title glyph');
   const before=sha(screen()),frames=word(63730);f.advance(600);
   assert.equal(word(63730),frames);assert.equal(sha(screen()),before);
   cases.push({name,letter,matches,pausedScreenSha256:before,guestClockFrozen:true});
-  f.press('Space');f.until(()=>word(63737)===63594,2000,name+' resume');
+  f.press('Space');f.until(()=>word(63737)===63609,2000,name+' resume');
   f.press('Digit0');menu();
 }
 const report={passed:true,diskSha256:sha(disk),alignmentChecked:alignment.length,alignment,

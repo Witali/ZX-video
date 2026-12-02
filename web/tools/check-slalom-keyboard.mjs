@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import {keyboardMachine} from './keyboard-test-machine.mjs';
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const disk=fs.readFileSync(process.argv[2]||'.tmp/web-site/disks/elektronika.trd');
-assert.equal(hash(disk),'ad2c9b80f41b56e32e1b2daa2780fa6b114e30fa8113b448d2a13d0d60c5d467');
+assert.equal(hash(disk),'9737ec5317514e19d827b69fe23990f9a4753d46a972507c8b0493a434d7e53c');
 const hz=3545.4;
 async function trial(mode) {
   const f=await keyboardMachine({disk});const get=a=>f.h.bus.mem_read(a),word=a=>get(a)|(get(a+1)<<8);
@@ -14,7 +14,7 @@ async function trial(mode) {
   for(let selected=1;selected<=11;selected++){
     f.advance(900);f.press('ArrowDown');assert.equal(get(33648),selected,'Slalom menu selection');
   }
-  f.advance(900);f.press('Enter');f.until(()=>get(63735)===2&&word(63737)===63594,40000,'Slalom ISR/profile');
+  f.advance(900);f.press('Enter');f.until(()=>get(63735)===2&&word(63737)===63609,40000,'Slalom ISR/profile');
   f.advance(1500);f.press('Digit1',200);f.advance(1000);
   const start=f.now,startT=f.h.clock.get_tstates(),rowStart=f.rows.length,fieldStart=f.fields.length,pcmStart=f.pcm.length;
   const events=[];
@@ -64,7 +64,7 @@ const traceHash=rows=>hash(JSON.stringify(rows));
 assert.notEqual(traceHash(control.rows),traceHash(reference.rows),'Control must expose the untimestamped burst distortion');
 const report={passed:true,diskSha256:hash(disk),
   sourceHashes:Object.fromEntries(['web/emulator.js','web/vendor/zx-dream.js','web/wasm-cpu.js'].map(file=>[file,hash(fs.readFileSync(file))])),
-  scope:'Unmodified Autóslalom v0.7.2 TRD cold boot, real Spectrum/TR-DOS ROM/Beta Disk, WASM Z80/AY. 16 phases, 40-ms O/P holds, one-ms neutral gaps, simultaneous O+P, and a synthetic 100-ms host stall. Deterministic event delivery; not physical keyboard/browser/panel latency.',
+  scope:'Unmodified Autóslalom v0.7.1 plus menu-font corrections TRD cold boot, real Spectrum/TR-DOS ROM/Beta Disk, WASM Z80/AY. 16 phases, 40-ms O/P holds, one-ms neutral gaps, simultaneous O+P, and a synthetic 100-ms host stall. Deterministic event delivery; not physical keyboard/browser/panel latency.',
   reference:'Independent device-timer events at original host-to-machine deadlines; no guest instruction patches.',
   results:[reference,queued,stalled,control].map(({rows,fields,...result})=>({...result,keyboardReads:rows.length,keyboardTraceSha256:traceHash(rows),nativeFields:fields.length,fieldTraceSha256:traceHash(fields)})),
   queuedMatchesReference:{keyboardReads:true,nativeFields:true,wholeVisibleRAM:true,screen:true,stereoPCM:true},
