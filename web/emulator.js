@@ -29,7 +29,11 @@ export class SpectrumPlayer {
     this.diskActive = false;
     this.diskBusyUntil = 0;
     this.held = new Map();
+    this.appliedHeld = new Map();
     this.keyCounts = new Map();
+    this.pendingInputs = new Set();
+    this.inputGeneration = 0;
+    this.lastInputTimestamp = -Infinity;
     this.presentationLayout = { width: 576, height: 448, viewport: null };
     container.addEventListener('spectrum-layout', event => {
       this.presentationLayout = event.detail;
@@ -220,12 +224,35 @@ export class SpectrumPlayer {
     const keys = this.keys.get(event.code);
     if (!keys || !this.hw) return;
     event.preventDefault();
-    this.holdKeys(event.code, keys, pressed);
+    const now = performance.now();
+    let timestamp = event.timeStamp;
+    // Modern DOM events share performance.now()'s origin. Normalize legacy
+    // epoch timestamps as well; malformed/future values use dispatch time.
+    if (Number.isFinite(timestamp) && timestamp >= performance.timeOrigin) timestamp -= performance.timeOrigin;
+    if (!Number.isFinite(timestamp) || timestamp < 0) timestamp = now;
+    this.holdKeys(event.code, keys, pressed, Math.min(timestamp, now));
   }
-  holdKeys(source, keys, pressed) {
+  holdKeys(source, keys, pressed, timestamp = performance.now()) {
     if (this.held.has(source) === pressed) return;
     if (pressed) this.held.set(source, keys);
     else { keys = this.held.get(source); this.held.delete(source); }
+    // Preserve DOM delivery order even for malformed/non-monotonic stamps.
+    timestamp = this.lastInputTimestamp = Math.max(this.lastInputTimestamp, timestamp);
+    const generation = this.inputGeneration;
+    let task;
+    const apply = () => {
+      if (task) this.pendingInputs.delete(task);
+      if (generation === this.inputGeneration) this.applyKeys(source, keys, pressed);
+    };
+    if (this.hw.clock?.queue_host_event) {
+      task = this.hw.clock.queue_host_event(apply, timestamp);
+      if (task) this.pendingInputs.add(task);
+    } else apply();
+  }
+  applyKeys(source, keys, pressed) {
+    if (this.appliedHeld.has(source) === pressed) return;
+    if (pressed) this.appliedHeld.set(source, keys);
+    else { keys = this.appliedHeld.get(source); this.appliedHeld.delete(source); }
     // Several arrows and physical Shift can share one matrix key. Release it
     // only after the last source lets go; browser key-repeat adds no extra hold.
     for (const key of keys) {
@@ -237,7 +264,12 @@ export class SpectrumPlayer {
     }
   }
   releaseKeys() {
-    for (const [source, keys] of this.held) this.holdKeys(source, keys, false);
+    ++this.inputGeneration;
+    for (const task of this.pendingInputs) task.cancelled = true;
+    this.pendingInputs.clear();
+    this.held.clear();
+    this.lastInputTimestamp = -Infinity;
+    for (const [source, keys] of this.appliedHeld) this.applyKeys(source, keys, false);
   }
   async tap(key) {
     const keys = this.keys.get(/^\d$/.test(key) ? `Digit${key}` : key);

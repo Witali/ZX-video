@@ -51,6 +51,7 @@ jobs:
           node web/tools/check-frame-scheduler.mjs
           node web/tools/check-background.mjs
           node web/tools/check-keyboard.mjs
+          node web/tools/check-keyboard-events.mjs
           node web/tools/check-audio-filter.mjs
           node web/tools/check-audio-buffer.mjs
           node web/tools/check-wasm-audio.mjs
@@ -61,6 +62,7 @@ jobs:
           node web/tools/check-emulator.mjs
           node web/tools/check-spectrum-wasm.mjs .tmp/web-site .tmp/wasm-smoke.json 1
           node web/tools/check-elektronika.mjs .tmp/web-site .tmp/elektronika-smoke.json
+          node web/tools/check-slalom-keyboard.mjs .tmp/web-site/disks/elektronika.trd .tmp/slalom-keyboard.json
       - uses: actions/upload-pages-artifact@v4
         with:
           path: .tmp/web-site

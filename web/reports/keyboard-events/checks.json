@@ -1,0 +1,251 @@
+{
+  "passed": true,
+  "scope": "Real JS and WASM CPU, production adapter/matrix/shared clock; deterministic host timestamps, synthetic polling guest. No physical/browser latency claim.",
+  "cases": [
+    {
+      "backend": "js-step",
+      "name": "short press and neutral interval survive a single host wake",
+      "passed": true
+    },
+    {
+      "backend": "js-step",
+      "name": "late-delivered timestamps replay during retained host debt",
+      "passed": true
+    },
+    {
+      "backend": "js-step",
+      "name": "one-ms hold stays one ms across fifty-ms catch-up quanta",
+      "passed": true
+    },
+    {
+      "backend": "js-step",
+      "name": "simultaneous O P and Q remain independent",
+      "passed": true
+    },
+    {
+      "backend": "js-step",
+      "name": "shared Caps Shift survives overlapping arrow releases",
+      "passed": true
+    },
+    {
+      "backend": "js-step",
+      "name": "epoch stamps normalize to the monotonic origin",
+      "passed": true
+    },
+    {
+      "backend": "js-step",
+      "name": "non-monotonic invalid stamps cannot leave a stuck key",
+      "passed": true
+    },
+    {
+      "backend": "js-step",
+      "name": "already executed history is not rewound or stretched",
+      "passed": true
+    },
+    {
+      "backend": "js-step",
+      "name": "blur cancels pending edges and releases applied keys",
+      "passed": true
+    },
+    {
+      "backend": "js-step",
+      "name": "pause resume drops stale edges and uses a fresh host epoch",
+      "passed": true
+    },
+    {
+      "backend": "js-step",
+      "name": "large queued bursts exceed neither timer capacity nor held counts",
+      "passed": true
+    },
+    {
+      "backend": "js-step",
+      "name": "input inserted inside a CPU slice shortens its next deadline",
+      "passed": true
+    },
+    {
+      "backend": "js-step",
+      "name": "frequency rebasing does not strand queued keys",
+      "passed": true
+    },
+    {
+      "backend": "js-step",
+      "name": "mount/reset cannot resurrect queued keys",
+      "passed": true
+    },
+    {
+      "backend": "js-step",
+      "name": "touch keys retain their timed hold",
+      "passed": true
+    },
+    {
+      "backend": "js-step",
+      "name": "touch completion after blur cannot revive an old hold",
+      "passed": true
+    },
+    {
+      "backend": "js",
+      "name": "short press and neutral interval survive a single host wake",
+      "passed": true
+    },
+    {
+      "backend": "js",
+      "name": "late-delivered timestamps replay during retained host debt",
+      "passed": true
+    },
+    {
+      "backend": "js",
+      "name": "one-ms hold stays one ms across fifty-ms catch-up quanta",
+      "passed": true
+    },
+    {
+      "backend": "js",
+      "name": "simultaneous O P and Q remain independent",
+      "passed": true
+    },
+    {
+      "backend": "js",
+      "name": "shared Caps Shift survives overlapping arrow releases",
+      "passed": true
+    },
+    {
+      "backend": "js",
+      "name": "epoch stamps normalize to the monotonic origin",
+      "passed": true
+    },
+    {
+      "backend": "js",
+      "name": "non-monotonic invalid stamps cannot leave a stuck key",
+      "passed": true
+    },
+    {
+      "backend": "js",
+      "name": "already executed history is not rewound or stretched",
+      "passed": true
+    },
+    {
+      "backend": "js",
+      "name": "blur cancels pending edges and releases applied keys",
+      "passed": true
+    },
+    {
+      "backend": "js",
+      "name": "pause resume drops stale edges and uses a fresh host epoch",
+      "passed": true
+    },
+    {
+      "backend": "js",
+      "name": "large queued bursts exceed neither timer capacity nor held counts",
+      "passed": true
+    },
+    {
+      "backend": "js",
+      "name": "input inserted inside a CPU slice shortens its next deadline",
+      "passed": true
+    },
+    {
+      "backend": "js",
+      "name": "frequency rebasing does not strand queued keys",
+      "passed": true
+    },
+    {
+      "backend": "js",
+      "name": "mount/reset cannot resurrect queued keys",
+      "passed": true
+    },
+    {
+      "backend": "js",
+      "name": "touch keys retain their timed hold",
+      "passed": true
+    },
+    {
+      "backend": "js",
+      "name": "touch completion after blur cannot revive an old hold",
+      "passed": true
+    },
+    {
+      "backend": "wasm",
+      "name": "short press and neutral interval survive a single host wake",
+      "passed": true
+    },
+    {
+      "backend": "wasm",
+      "name": "late-delivered timestamps replay during retained host debt",
+      "passed": true
+    },
+    {
+      "backend": "wasm",
+      "name": "one-ms hold stays one ms across fifty-ms catch-up quanta",
+      "passed": true
+    },
+    {
+      "backend": "wasm",
+      "name": "simultaneous O P and Q remain independent",
+      "passed": true
+    },
+    {
+      "backend": "wasm",
+      "name": "shared Caps Shift survives overlapping arrow releases",
+      "passed": true
+    },
+    {
+      "backend": "wasm",
+      "name": "epoch stamps normalize to the monotonic origin",
+      "passed": true
+    },
+    {
+      "backend": "wasm",
+      "name": "non-monotonic invalid stamps cannot leave a stuck key",
+      "passed": true
+    },
+    {
+      "backend": "wasm",
+      "name": "already executed history is not rewound or stretched",
+      "passed": true
+    },
+    {
+      "backend": "wasm",
+      "name": "blur cancels pending edges and releases applied keys",
+      "passed": true
+    },
+    {
+      "backend": "wasm",
+      "name": "pause resume drops stale edges and uses a fresh host epoch",
+      "passed": true
+    },
+    {
+      "backend": "wasm",
+      "name": "large queued bursts exceed neither timer capacity nor held counts",
+      "passed": true
+    },
+    {
+      "backend": "wasm",
+      "name": "input inserted inside a CPU slice shortens its next deadline",
+      "passed": true
+    },
+    {
+      "backend": "wasm",
+      "name": "frequency rebasing does not strand queued keys",
+      "passed": true
+    },
+    {
+      "backend": "wasm",
+      "name": "mount/reset cannot resurrect queued keys",
+      "passed": true
+    },
+    {
+      "backend": "wasm",
+      "name": "touch keys retain their timed hold",
+      "passed": true
+    },
+    {
+      "backend": "wasm",
+      "name": "touch completion after blur cannot revive an old hold",
+      "passed": true
+    }
+  ],
+  "sourceHashes": {
+    "web/emulator.js": "bc23363381e45a6c0b77532c08b0ae8fe57e4fd197609d18467848c4bca69f2a",
+    "web/vendor/zx-dream.js": "731326743357a5cb6bd842b2ec8520d8b62f0643f1447dc1fc16a2d9bd46fe5b",
+    "web/wasm-cpu.js": "6194fb6ed0fe00172c369b56c96cc05822ec2a27aef34dd600c599c0fc793a83"
+  }
+}

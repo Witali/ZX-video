@@ -72,6 +72,14 @@ shorten the next dispatch immediately. It retains instruction stepping for
 debugging and preserves the original bus timestamp contract.
 [CPU measurements, rejected variants and exact differential checks](../reports/cpu-slices/README.md).
 
+The [host-input patch](../tools/patch-host-events.mjs) maps normalized DOM
+timestamps onto that same machine timeline. A separate growing queue applies
+keyboard edges at instruction boundaries, retaining short holds and releases
+during host catch-up without consuming the fixed-size device timer ring.
+Equal-time edges all apply before the next instruction, preserving simultaneous
+keys. It cannot replay input older than already executed CPU history.
+[Keyboard and Autóslalom evidence](../reports/keyboard-events/README.md).
+
 [Field-locked display scheduling](../tools/patch-frame-clock.mjs) replaces
 the old 6.6-ms delay with a native capture at each emulated ULA interrupt.
 One coalesced animation callback presents the completed bank and border;

@@ -1,0 +1,90 @@
+{
+  "passed": true,
+  "diskSha256": "2ae7aa6f23df41f06eeffed245d1bd11ec4d31cb7d743e6895098d1490dd2244",
+  "sourceHashes": {
+    "web/emulator.js": "bc23363381e45a6c0b77532c08b0ae8fe57e4fd197609d18467848c4bca69f2a",
+    "web/vendor/zx-dream.js": "731326743357a5cb6bd842b2ec8520d8b62f0643f1447dc1fc16a2d9bd46fe5b",
+    "web/wasm-cpu.js": "6194fb6ed0fe00172c369b56c96cc05822ec2a27aef34dd600c599c0fc793a83"
+  },
+  "scope": "Unmodified Autóslalom v0.7 TRD cold boot, real Spectrum/TR-DOS ROM/Beta Disk, WASM Z80/AY. 16 phases, 40-ms O/P holds, one-ms neutral gaps, simultaneous O+P, and a synthetic 100-ms host stall. Deterministic event delivery; not physical keyboard/browser/panel latency.",
+  "reference": "Independent device-timer events at original host-to-machine deadlines; no guest instruction patches.",
+  "results": [
+    {
+      "mode": "reference",
+      "memorySha256": "cf278ffb2695757672a1a3e9751bf1d2fe4b6fab76b282321b2c6f9956c43749",
+      "screenSha256": "9dac5cbffde89f633c5d1b2a1dbf78e01db5ae688dedefdd4541fcfa8275e54b",
+      "pcmSha256": "ae10ba496623bc415eba12e48a34b8779e271514f5a85a37f9d9366db32922cc",
+      "pcmPackets": 155,
+      "inputEvents": 80,
+      "emulatedTstates": 6381720,
+      "hostWorkloadMs": 1800,
+      "pendingInputs": 0,
+      "keyboardIdle": true,
+      "keyboardReads": 617,
+      "keyboardTraceSha256": "aa6abe46c1e0c76617c9caefd3707b7a06b9d972b63110c0fdb2bcb65d0d4e51",
+      "nativeFields": 90,
+      "fieldTraceSha256": "7fdd220a6807978fd5bdd03586a090352d5fcebb95de5c91adc6f8d54b2525c3"
+    },
+    {
+      "mode": "queued",
+      "memorySha256": "cf278ffb2695757672a1a3e9751bf1d2fe4b6fab76b282321b2c6f9956c43749",
+      "screenSha256": "9dac5cbffde89f633c5d1b2a1dbf78e01db5ae688dedefdd4541fcfa8275e54b",
+      "pcmSha256": "ae10ba496623bc415eba12e48a34b8779e271514f5a85a37f9d9366db32922cc",
+      "pcmPackets": 155,
+      "inputEvents": 80,
+      "emulatedTstates": 6381720,
+      "hostWorkloadMs": 1800,
+      "pendingInputs": 0,
+      "keyboardIdle": true,
+      "keyboardReads": 617,
+      "keyboardTraceSha256": "aa6abe46c1e0c76617c9caefd3707b7a06b9d972b63110c0fdb2bcb65d0d4e51",
+      "nativeFields": 90,
+      "fieldTraceSha256": "7fdd220a6807978fd5bdd03586a090352d5fcebb95de5c91adc6f8d54b2525c3"
+    },
+    {
+      "mode": "queued-stall",
+      "memorySha256": "cf278ffb2695757672a1a3e9751bf1d2fe4b6fab76b282321b2c6f9956c43749",
+      "screenSha256": "9dac5cbffde89f633c5d1b2a1dbf78e01db5ae688dedefdd4541fcfa8275e54b",
+      "pcmSha256": "ae10ba496623bc415eba12e48a34b8779e271514f5a85a37f9d9366db32922cc",
+      "pcmPackets": 155,
+      "inputEvents": 80,
+      "emulatedTstates": 6381720,
+      "hostWorkloadMs": 1800,
+      "pendingInputs": 0,
+      "keyboardIdle": true,
+      "keyboardReads": 617,
+      "keyboardTraceSha256": "aa6abe46c1e0c76617c9caefd3707b7a06b9d972b63110c0fdb2bcb65d0d4e51",
+      "nativeFields": 90,
+      "fieldTraceSha256": "7fdd220a6807978fd5bdd03586a090352d5fcebb95de5c91adc6f8d54b2525c3"
+    },
+    {
+      "mode": "immediate-control",
+      "memorySha256": "794cdb956fe02a2d8b213d71538e45fa051af0074b8e36d03dc37d45b520aed5",
+      "screenSha256": "9dac5cbffde89f633c5d1b2a1dbf78e01db5ae688dedefdd4541fcfa8275e54b",
+      "pcmSha256": "ae10ba496623bc415eba12e48a34b8779e271514f5a85a37f9d9366db32922cc",
+      "pcmPackets": 155,
+      "inputEvents": 80,
+      "emulatedTstates": 6381720,
+      "hostWorkloadMs": 1800,
+      "pendingInputs": 0,
+      "keyboardIdle": true,
+      "keyboardReads": 597,
+      "keyboardTraceSha256": "9ae888d31a4d84cebf7be0cb8ff9ac512f518bdc26fdbcbfacf8fbafb4bb53a9",
+      "nativeFields": 90,
+      "fieldTraceSha256": "7fdd220a6807978fd5bdd03586a090352d5fcebb95de5c91adc6f8d54b2525c3"
+    }
+  ],
+  "queuedMatchesReference": {
+    "keyboardReads": true,
+    "nativeFields": true,
+    "wholeVisibleRAM": true,
+    "screen": true,
+    "stereoPCM": true
+  },
+  "immediateControlMatchesReference": {
+    "keyboardReads": false,
+    "screen": true,
+    "memory": false
+  },
+  "limits": "Correct timing does not force an original firmware latch to accept an input it did not sample. Events older than already executed CPU history cannot be replayed retroactively."
+}

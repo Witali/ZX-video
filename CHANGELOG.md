@@ -1,5 +1,31 @@
 # Changelog and optimization experiments
 
+## 2026-12-02 — Queue keyboard edges on the shared machine timeline
+
+- **Objective/baseline:** Preserve rapid O/P changes and simultaneous keys in
+  the browser player at `a2cca4e9`. Immediate DOM matrix updates could collapse
+  several edges before a CPU wake and backdate the final state during catch-up.
+- **Change:** Normalize DOM timestamps, map them to machine T-states and apply
+  a growing input queue at existing instruction boundaries in stepped/sliced
+  JS and WASM. Preserve independent holds/shared modifiers; cancel pending
+  edges on blur, pause and reset. No synthetic hold or direction priority.
+  Guest/ROM/TRD/WASM bytes and target hot paths are unchanged: 0 B / 0 T delta.
+- **Measured results:** All 48 deterministic input cases pass. On the unchanged
+  Elektronika SHA-256 `2ae7aa6f23df41f06eeffed245d1bd11ec4d31cb7d743e6895098d1490dd2244`,
+  Autóslalom's 80-edge / 90-field workload matches an independent native-timer
+  reference, including after a synthetic 100-ms host stall: 617 timed keyboard
+  reads, mapped RAM/screen, 155 stereo PCM packets and native field timestamps.
+  The immediate-state control differs in input/RAM traces; its final screen
+  and PCM match in this bounded run, so no crash-fix claim follows.
+- **Verification/decision:** No-input device/CPU timing remains exact against
+  the previous core. Fuse instruction vectors, Elektronika boot/controls/pause,
+  Expedition autoplay/stereo, field/background checks and authenticated build
+  pass. In-app browser smoke reaches Autóslalom and its native pause overlay
+  after O/P/chord input, without console errors. Keep as a local candidate.
+  Already executed history cannot be replayed;
+  firmware may miss pulses it never samples. No new physical browser/OS/panel
+  latency qualification. [Reports and reproduction](web/reports/keyboard-events/README.md).
+
 ## 2026-12-02 — Shorten the public Elektronika version label
 
 - **Objective/change:** Remove the user-requested `development` qualifier
