@@ -1,10 +1,10 @@
 # Branch catalog
 
 Snapshot taken on 2026-12-02. All currently known local and remote-tracking
-branches are listed below. Remote tips reflect local tracking information;
-no fetch was performed for this snapshot. Descriptions retain previously
-recorded status, supplemented by the current keyboard queue task. The main
-tip is the base before this catalog commit.
+branches are listed below. Only origin/main was refreshed for the keyboard
+queue publication; other remote tips retain the earlier local tracking
+snapshot. Descriptions retain previously recorded status. The main tip is
+the merged implementation before this catalog commit.
 
 ## Local branches
 
@@ -38,7 +38,7 @@ tip is the base before this catalog commit.
 | `codex/fix-audio-flutter` | `14eef308` | Checked-out worktree. Correct IMA4 PCM origin and verify periodic-noise reduction |
 | `codex/flat-colour` | `6a68bf59` | Retained branch tip. Improve line-art dark fills without losing compression |
 | `codex/generic-converter` | `7aca0910` | Checked-out worktree. Measure exact two-level fragments against FAP3 ZX0 compression |
-| `codex/keyboard-event-queue` | `a2cca4e9` | Active local implementation and Autóslalom validation of timestamped keyboard events; no publication authorized. |
+| `codex/keyboard-event-queue` | `48f473fe` | Merged into main on 2026-12-02; timestamped keyboard queue and Autóslalom validation. User authorized GitHub Pages publication; retained implementation branch. |
 | `codex/lossless-volume` | `81a0d630` | Checked-out worktree. Measure lossless ZX0 layouts against the three-disk budget |
 | `codex/max-latency` | `de59e9b0` | Merged into main on 2026-11-30; retained worst-case latency investigation and reproduction fixtures |
 | `codex/music-art-extra` | `df31ec9c` | Checked-out worktree. Add Gustave and Sophie Spectrum artwork |
@@ -70,7 +70,7 @@ tip is the base before this catalog commit.
 | `codex/z80-codec-tricks` | `dad28f8e` | Retained branch tip. Repair encoding in retained optimization documentation |
 | `codex/zx-compressors-plan` | `4f013998` | Retained branch tip. Plan ZX Compressors repository and subtree migration |
 | `codex/zx-neural-screen` | `4233707a` | Checked-out worktree. Dither BRIGHT whites at dark silhouettes |
-| `main` | `a2cca4e9` | Integration branch and GitHub Pages deployment source |
+| `main` | `48f473fe` | Integration branch and GitHub Pages deployment source; keyboard queue merged for authorized publication |
 
 ## Remote-tracking branches
 
