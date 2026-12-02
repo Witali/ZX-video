@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import {keyboardMachine} from './keyboard-test-machine.mjs';
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const disk=fs.readFileSync(process.argv[2]||'.tmp/web-site/disks/elektronika.trd');
-assert.equal(hash(disk),'2ae7aa6f23df41f06eeffed245d1bd11ec4d31cb7d743e6895098d1490dd2244');
+assert.equal(hash(disk),'19fa17ade47f044534922a3b90306237a6b5b373c4de2ca462f45ac747b2405c');
 const hz=3545.4;
 async function trial(mode) {
   const f=await keyboardMachine({disk});const get=a=>f.h.bus.mem_read(a),word=a=>get(a)|(get(a+1)<<8);
@@ -64,7 +64,7 @@ const traceHash=rows=>hash(JSON.stringify(rows));
 assert.notEqual(traceHash(control.rows),traceHash(reference.rows),'Control must expose the untimestamped burst distortion');
 const report={passed:true,diskSha256:hash(disk),
   sourceHashes:Object.fromEntries(['web/emulator.js','web/vendor/zx-dream.js','web/wasm-cpu.js'].map(file=>[file,hash(fs.readFileSync(file))])),
-  scope:'Unmodified Autóslalom v0.7 TRD cold boot, real Spectrum/TR-DOS ROM/Beta Disk, WASM Z80/AY. 16 phases, 40-ms O/P holds, one-ms neutral gaps, simultaneous O+P, and a synthetic 100-ms host stall. Deterministic event delivery; not physical keyboard/browser/panel latency.',
+  scope:'Unmodified Autóslalom v0.7.1 TRD cold boot, real Spectrum/TR-DOS ROM/Beta Disk, WASM Z80/AY. 16 phases, 40-ms O/P holds, one-ms neutral gaps, simultaneous O+P, and a synthetic 100-ms host stall. Deterministic event delivery; not physical keyboard/browser/panel latency.',
   reference:'Independent device-timer events at original host-to-machine deadlines; no guest instruction patches.',
   results:[reference,queued,stalled,control].map(({rows,fields,...result})=>({...result,keyboardReads:rows.length,keyboardTraceSha256:traceHash(rows),nativeFields:fields.length,fieldTraceSha256:traceHash(fields)})),
   queuedMatchesReference:{keyboardReads:true,nativeFields:true,wholeVisibleRAM:true,screen:true,stereoPCM:true},

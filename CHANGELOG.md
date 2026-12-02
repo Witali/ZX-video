@@ -1,5 +1,28 @@
 # Changelog and optimization experiments
 
+## 2026-12-02 — Align Elektronika menu glyphs on the published runtime
+
+- **Objective/baseline:** Correct Cyrillic Ф/Й in the accepted public v0.7
+  image `2ae7aa6f23df41f06eeffed245d1bd11ec4d31cb7d743e6895098d1490dd2244`;
+  inspect the remaining menu alphabet for accidental row displacement.
+- **Change:** Narrow Ф's central vertical stroke to one pixel. Keep Й's
+  row-0 mark and move its six-row body up one row to the common row-6 baseline.
+  Apply the shared font to MENU and all 19 pause overlays. The v0.7.1 image is
+  655,360 bytes, SHA-256 `19fa17ade47f044534922a3b90306237a6b5b373c4de2ca462f45ac747b2405c`.
+- **Verification:** All 19 decoded games normalize exactly to v0.7 after
+  restoring these two glyphs. Every repacked stream passes actual in-place
+  overlap proof (minimum margin 90 bytes). Launcher instruction shapes/sizes
+  stay exact; only input-address operands relocate. Runtime delta is 0 T.
+  Audit all 69 capitals/digits: no other baseline shift; preserve Ё's diacritic
+  gap and Д/Ц/Щ descenders. Real-ROM raster tests cover the main menu and two
+  pause titles. Cold boot, seven CLASSIC controls, pause/return and the
+  Autóslalom timestamp/reference comparison pass on this exact new hash.
+  Original source release assets and unrelated newer source changes are excluded.
+- **Decision/evidence:** Keep the accepted game/audio behavior and publish the
+  focused font correction through the existing site workflow. Baseline Fuse
+  qualification remains labelled with its original hash; no new exhaustive
+  hardware/timing claim. [Proof and raster evidence](games/elektronika/README.md).
+
 ## 2026-12-02 — Queue keyboard edges on the shared machine timeline
 
 - **Objective/baseline:** Preserve rapid O/P changes and simultaneous keys in

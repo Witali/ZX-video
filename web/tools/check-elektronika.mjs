@@ -11,7 +11,7 @@ const site=resolve(process.argv[2] || '.tmp/web-site');
 const load=path=>readFile(resolve(site,path));
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const disk=await load('disks/elektronika.trd');
-assert.equal(sha(disk),'2ae7aa6f23df41f06eeffed245d1bd11ec4d31cb7d743e6895098d1490dd2244');
+assert.equal(sha(disk),'19fa17ade47f044534922a3b90306237a6b5b373c4de2ca462f45ac747b2405c');
 let now=0, wake;
 const context=vm.createContext({console,ZXContext:{debugMode:false},
   performance:{now:()=>now},setInterval:fn=>{wake=fn;return 1;},clearInterval:()=>{}});
