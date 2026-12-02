@@ -6,8 +6,8 @@ import {createHash} from 'node:crypto';
 import {keyboardMachine} from './keyboard-test-machine.mjs';
 const disk=fs.readFileSync(process.argv[2]||'.tmp/web-site/disks/elektronika.trd');
 const sha=data=>createHash('sha256').update(data).digest('hex');
-assert.equal(sha(disk),'19fa17ade47f044534922a3b90306237a6b5b373c4de2ca462f45ac747b2405c');
-const glyphs={'Ф':'00107e91917e1000','Й':'1842464a52624200'};
+assert.equal(sha(disk),'ad2c9b80f41b56e32e1b2daa2780fa6b114e30fa8113b448d2a13d0d60c5d467');
+const glyphs={'Ф':'00107e91917e1000','Й':'1842464a52624200','Ё':'247e407c40407e00'};
 const cyrillic='АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ';
 const directory=disk.subarray(16,32),menuStart=(directory[14]+16*directory[15])*256;
 const font=disk.subarray(menuStart+35481-32768,menuStart+35481-32768+264);
@@ -16,11 +16,11 @@ for(const letter of cyrillic+'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'){
   const encoded=letter==='T'?'Т':letter;
   const at=cyrillic.indexOf(encoded);
   const rows=at>=0?font.subarray(at*8,at*8+8):rom.subarray(0x3c00+letter.charCodeAt(0)*8,0x3c00+letter.charCodeAt(0)*8+8);
-  // Body baseline is row 6. The authored Д/Ц/Щ descend into row 7;
-  // Ё reserves a blank row below its dots and has a shorter, aligned body.
+  // Body baseline is row 6. The authored Д/Ц/Щ descend into row 7.
+  // Ё now shares E's full-height body; centered row-0 dots may touch its bar.
   const body=[...rows].map((value,row)=>value&&row>0&&row<7?row:-1).filter(row=>row>=0);
   assert.equal(body.at(-1),6,letter+' body baseline');
-  assert.equal(body[0],letter==='Ё'?2:1,letter+' capital body top');
+  assert.equal(body[0],1,letter+' capital body top');
   assert.equal(Boolean(rows[7]),'ДЦЩ'.includes(letter),letter+' descender');
   assert.equal(Boolean(rows[0]),'ЁЙ'.includes(letter),letter+' diacritic');
   alignment.push({letter,bodyTop:body[0],baseline:body.at(-1),descender:Boolean(rows[7]),diacritic:Boolean(rows[0])});
@@ -41,8 +41,9 @@ menu();
 const main=Object.fromEntries(Object.entries(glyphs).map(([letter,hex])=>[letter,occurrences(hex)]));
 assert(main['Ф'].length>=1,'Main menu Ф must have a single-pixel stem');
 assert(main['Й'].length>=4,'Main menu Й bodies must share the normal baseline');
+assert(main['Ё'].length>=1,'Main menu Ё must keep centered dots and a full-height E body');
 const cases=[];
-for(const [index,name,letter]of [[9,'Veselye futbolisty','Ф'],[17,'Nochnoy vorishka','Й']]){
+for(const [index,name,letter]of [[9,'Veselye futbolisty','Ф'],[10,'Veselyy povar','Ё'],[17,'Nochnoy vorishka','Й']]){
   // A fresh machine prevents the previous game's ISR marker from falsely
   // satisfying readiness while the next game's TR-DOS load is still running.
   if(cases.length){f=await keyboardMachine({disk});menu();}
@@ -59,6 +60,6 @@ for(const [index,name,letter]of [[9,'Veselye futbolisty','Ф'],[17,'Nochnoy vori
 }
 const report={passed:true,diskSha256:sha(disk),alignmentChecked:alignment.length,alignment,
   mainMenuGlyphs:main,pauseCases:cases,
-  scope:'Actual raster glyph rows after real ROM/TR-DOS cold boot and two native pause menus; normal WASM CPU and timestamped keyboard. All 19 decompressed fonts and executable preservation are checked separately by the font patch proof.'};
+  scope:'Actual raster glyph rows after real ROM/TR-DOS cold boot and three native pause menus; normal WASM CPU and timestamped keyboard. All 19 decompressed fonts and executable preservation are checked separately by the font patch proof.'};
 console.log(JSON.stringify(report,null,2));
 if(process.argv[3])fs.writeFileSync(process.argv[3],JSON.stringify(report,null,2)+'\n');

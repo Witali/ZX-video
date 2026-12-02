@@ -1,5 +1,23 @@
 # Changelog and optimization experiments
 
+## 2026-12-02 — Raise Ё while keeping its dots centered
+
+- **Objective/input:** User follow-up to the v0.7.1 font candidate: give Ё
+  the same body height as Е, retain centered dots, and allow them to touch
+  the top bar. This supersedes the earlier decision to retain its diacritic gap.
+- **Change:** Use rows `24 7E 40 7C 40 40 7E 00`; the dots remain in row 0
+  and the Е body occupies rows 1..6. Preserve the accepted Ф and Й corrections.
+  Rebuild from the exact original v0.7 disk rather than adopting newer source
+  changes. The 655,360-byte v0.7.2 image is SHA-256
+  `ad2c9b80f41b56e32e1b2daa2780fa6b114e30fa8113b448d2a13d0d60c5d467`.
+- **Verification/decision:** All 19 payloads pass font-only normalization and
+  actual in-place proof (minimum 90-byte margin), with 0 runtime instruction
+  T-state change. All 69 capital/digit bodies now span rows 1..6. Actual raster
+  checks pass for the main menu and football/cook/night-thief pause titles;
+  CLASSIC boot/controls/pause/return and Autóslalom reference input pass.
+  Promote this user-selected glyph design with the site update.
+  [Exact proof and raster report](games/elektronika/README.md).
+
 ## 2026-12-02 — Align Elektronika menu glyphs on the published runtime
 
 - **Objective/baseline:** Correct Cyrillic Ф/Й in the accepted public v0.7

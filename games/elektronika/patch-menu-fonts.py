@@ -1,4 +1,4 @@
-"""Apply the two approved glyph corrections to the exact published v0.7 TRD.
+"""Apply the approved menu glyph corrections to the exact published v0.7 TRD.
 
 The collection codec is a local build dependency, supplied explicitly. No
 firmware, source music or private builder source is copied into this project.
@@ -16,7 +16,8 @@ from pathlib import Path
 BASELINE = '2ae7aa6f23df41f06eeffed245d1bd11ec4d31cb7d743e6895098d1490dd2244'
 CYRILLIC = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ'
 REPLACEMENTS = {'Ф': ('00187e99997e1800', '00107e91917e1000'),
-                'Й': ('180042464a526242', '1842464a52624200')}
+                'Й': ('180042464a526242', '1842464a52624200'),
+                'Ё': ('24007e407c407e00', '247e407c40407e00')}
 sha = lambda data: hashlib.sha256(data).hexdigest()
 
 
@@ -95,7 +96,7 @@ def patch(source, output, codec_directory):
         sector += count
     result[0x8e1:0x8e3] = bytes((sector % 16, sector // 16))
     struct.pack_into('<H', result, 0x8e5, 2560 - sector)
-    record = dict(version='0.7.1', baseline_sha256=BASELINE, sha256=sha(result), bytes=len(result),
+    record = dict(version='0.7.2', baseline_sha256=BASELINE, sha256=sha(result), bytes=len(result),
                   glyphs={k: dict(before=a, after=b) for k, (a, b) in REPLACEMENTS.items()},
                   scope='Font data only in MENU and all 19 pause overlays; launcher source-address relocation only when packed size changes. Game logic, sound, layouts and code sizes preserved.',
                   instruction_tstate_delta=0, games=report,

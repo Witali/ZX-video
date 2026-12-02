@@ -1,4 +1,4 @@
-# Elektronika v0.7.1 — 18 games
+# Elektronika v0.7.2 — 18 games
 
 The 640 KiB [TR-DOS image](../../elektronika.trd) contains 18
 Elektronika games with 19 skin variants. Its main menu offers Russian and
@@ -28,8 +28,8 @@ TR-DOS adaptation. The original game firmware has separate ownership.
 
 ## Release identity and verification
 
-The current **v0.7.1** font-corrected site build is exactly 655,360 bytes,
-SHA-256 `19fa17ade47f044534922a3b90306237a6b5b373c4de2ca462f45ac747b2405c`.
+The current **v0.7.2** font-corrected site build is exactly 655,360 bytes,
+SHA-256 `ad2c9b80f41b56e32e1b2daa2780fa6b114e30fa8113b448d2a13d0d60c5d467`.
 It derives from the previously published v0.7 image
 `2ae7aa6f23df41f06eeffed245d1bd11ec4d31cb7d743e6895098d1490dd2244`,
 whose source integration is `4a72b38ca4baca25e94084af4163e94a0a90b6b8`.
@@ -40,13 +40,16 @@ tags and assets are unchanged; this site build does not create a source tag.
 
 The user-approved correction narrows the central stroke of Cyrillic **Ф**
 to one pixel. **Й** keeps its top mark in row 0 and raises its И body into
-rows 1..6, with an empty row 7. The main menu and all 19 pause overlays use
-these same glyphs. A 69-glyph audit covers the 33 Cyrillic capitals, 26 Latin
+rows 1..6, with an empty row 7. **Ё** now shares Е's full-height body in
+rows 1..6. Its original centered dots stay in row 0 (`24h`), touching the
+upper bar as explicitly accepted by the user. The main menu and all 19 pause
+overlays use these same glyphs. A 69-glyph audit covers the 33 Cyrillic capitals, 26 Latin
 capitals (including the existing T alias) and ten digits. Every body ends on
-row 6; Д/Ц/Щ retain intended descenders in row 7. Ё keeps the gap under its
-dots and its shorter body still shares the baseline. No other letter moves.
+row 6 and starts in row 1; Д/Ц/Щ retain intended descenders in row 7.
+No other letter moves.
 [Actual raster/paused-game checks](font-raster-smoke.json) verify Ф in the
-football pause title and Й in the night-thief title through real ROM/TR-DOS.
+football pause title, Ё in the cook title and Й in the night-thief title
+through real ROM/TR-DOS.
 
 The [focused builder](patch-menu-fonts.py) accepts only the frozen v0.7 image,
 decodes and repacks all 19 games with the local collection ZX0 codec, and
