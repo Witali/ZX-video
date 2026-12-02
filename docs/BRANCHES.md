@@ -3,8 +3,8 @@
 Snapshot taken on 2026-12-02. All currently known local and remote-tracking
 branches are listed below. Only origin/main was refreshed for the keyboard
 queue publication; other remote tips retain the earlier local tracking
-snapshot. Descriptions retain previously recorded status. The main tip is
-the merged implementation before this catalog commit.
+snapshot. The accepted keyboard queue is deployed. The main tip is the
+published baseline before this catalog commit and the new font task.
 
 ## Local branches
 
@@ -32,13 +32,14 @@ the merged implementation before this catalog commit.
 | `codex/codec-zx0-short` | `6db73511` | Checked-out worktree. Inline optional ZX0 repeated-match gamma tail refill |
 | `codex/compression` | `014f8194` | Retained branch tip. Add one-disk ZX0 playback with CPU-aware pacing |
 | `codex/elektronika-site` | `a2cca4e9` | Published Elektronika site integration through a2cca4e9; retained integration branch. |
+| `codex/elektronika-font-align` | `0562a36a` | Active correction of the published disk's Cyrillic Ф stem and Й baseline in the main/pause menus; preserves the qualified game runtime. |
 | `codex/emulator-speed` | `76cadba9` | Checked-out worktree. Reuse Ayumi FIR views without changing synthesis |
 | `codex/expedition33-video` | `1cabface` | Retained branch tip. Merge background playback and Expedition 33 publication work |
 | `codex/extended-audio-ram` | `f0ecf18a` | Checked-out worktree. Use extended RAM and cover-first loading on audio disks |
 | `codex/fix-audio-flutter` | `14eef308` | Checked-out worktree. Correct IMA4 PCM origin and verify periodic-noise reduction |
 | `codex/flat-colour` | `6a68bf59` | Retained branch tip. Improve line-art dark fills without losing compression |
 | `codex/generic-converter` | `7aca0910` | Checked-out worktree. Measure exact two-level fragments against FAP3 ZX0 compression |
-| `codex/keyboard-event-queue` | `48f473fe` | Merged into main on 2026-12-02; timestamped keyboard queue and Autóslalom validation. User authorized GitHub Pages publication; retained implementation branch. |
+| `codex/keyboard-event-queue` | `48f473fe` | Merged and published on 2026-12-02 through Pages 0562a36a; timestamped queue and Autóslalom checks also pass with downloaded public runtime bytes. Retained implementation branch. |
 | `codex/lossless-volume` | `81a0d630` | Checked-out worktree. Measure lossless ZX0 layouts against the three-disk budget |
 | `codex/max-latency` | `de59e9b0` | Merged into main on 2026-11-30; retained worst-case latency investigation and reproduction fixtures |
 | `codex/music-art-extra` | `df31ec9c` | Checked-out worktree. Add Gustave and Sophie Spectrum artwork |
@@ -70,7 +71,7 @@ the merged implementation before this catalog commit.
 | `codex/z80-codec-tricks` | `dad28f8e` | Retained branch tip. Repair encoding in retained optimization documentation |
 | `codex/zx-compressors-plan` | `4f013998` | Retained branch tip. Plan ZX Compressors repository and subtree migration |
 | `codex/zx-neural-screen` | `4233707a` | Checked-out worktree. Dither BRIGHT whites at dark silhouettes |
-| `main` | `48f473fe` | Integration branch and GitHub Pages deployment source; keyboard queue merged for authorized publication |
+| `main` | `0562a36a` | Integration branch and GitHub Pages deployment source; keyboard queue published and verified |
 
 ## Remote-tracking branches
 
@@ -94,7 +95,7 @@ the merged implementation before this catalog commit.
 | `origin/codex/speex-port` | `c98c99f3` | Remote-tracking snapshot. Use exact small signed feedback kernels in Speex synthesis |
 | `origin/codex/vector-contours` | `30de3df2` | Remote-tracking snapshot. Evaluate integer contours and filled vector frames |
 | `origin/codex/zx-neural-screen` | `6e979400` | Remote-tracking snapshot. Fine-tune clash ranking on a local Commons photo corpus |
-| `origin/main` | `a2cca4e9` | Remote-tracking snapshot. Default to the Spectrum WASM emulator and AY |
+| `origin/main` | `0562a36a` | Remote-tracking snapshot. Published timestamped keyboard queue |
 
 Checkout presence and branch names do not by themselves establish merge or
 publication status. Retained tips may contain experiments or completed work.
