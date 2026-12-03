@@ -3,9 +3,9 @@
 Snapshot taken on 2026-12-03. All currently known local and remote-tracking
 branches are listed below. Only origin/main was refreshed for the current
 site updates; other remote tips retain the earlier local tracking snapshot.
-The accepted keyboard queue and symmetric font variant are deployed. The main
-tip is the published baseline before this catalog commit and the exact 0.7.2
-release-asset integration.
+The accepted keyboard queue and symmetric font variant are deployed. Main now
+includes the exact canonical 0.7.2 release asset, validated locally and awaiting
+publication. Its tip is recorded immediately before this catalog commit.
 
 ## Local branches
 
@@ -33,7 +33,7 @@ release-asset integration.
 | `codex/codec-zx0-short` | `6db73511` | Checked-out worktree. Inline optional ZX0 repeated-match gamma tail refill |
 | `codex/compression` | `014f8194` | Retained branch tip. Add one-disk ZX0 playback with CPU-aware pacing |
 | `codex/elektronika-site` | `a2cca4e9` | Published Elektronika site integration through a2cca4e9; retained integration branch. |
-| `codex/elektronika-072-release` | `3d5305e1` | Active exact release-asset update to Elektronika 0.7.2; preserve disk bytes, placement and upstream credit. |
+| `codex/elektronika-072-release` | `3dbbcbc9` | Merged into main on 2026-12-03; exact canonical Elektronika 0.7.2 asset, preserved placement/source credit and rerun web controls/fonts/keyboard checks. Retained implementation branch. |
 | `codex/elektronika-font-align` | `05b15d67` | Merged into main on 2026-12-02; symmetric Т/Ф plus approved Й/Ё, all 69 glyphs audited and 19 canonical v0.7.1 game executables preserved. Prior variants retained in history. |
 | `codex/emulator-speed` | `76cadba9` | Checked-out worktree. Reuse Ayumi FIR views without changing synthesis |
 | `codex/expedition33-video` | `1cabface` | Retained branch tip. Merge background playback and Expedition 33 publication work |
@@ -73,7 +73,7 @@ release-asset integration.
 | `codex/z80-codec-tricks` | `dad28f8e` | Retained branch tip. Repair encoding in retained optimization documentation |
 | `codex/zx-compressors-plan` | `4f013998` | Retained branch tip. Plan ZX Compressors repository and subtree migration |
 | `codex/zx-neural-screen` | `4233707a` | Checked-out worktree. Dither BRIGHT whites at dark silhouettes |
-| `main` | `3d5305e1` | Integration branch and Pages source; published 0.7.1+menu-fonts.2 baseline |
+| `main` | `3dbbcbc9` | Integration branch and Pages source; exact canonical 0.7.2 update validated locally and awaiting publication |
 
 ## Remote-tracking branches
 
