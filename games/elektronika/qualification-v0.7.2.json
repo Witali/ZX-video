@@ -1,0 +1,43 @@
+{
+  "canonical_disk_sha256": "206b66ce46efd22f90b18986372cee248da487f08b5fdfebf1b2061975252fbc",
+  "source_tag": "v0.7.2",
+  "source_tag_commit": "ab2d37256225a1ff85db6502f1e24c27e46b4148",
+  "qualified_source_commit": "780e4ccc2fe696884c87ead7d14f362f9fb06c2e",
+  "source_manifest_sha256": "439aa35c5d28928f0d03ac87f46c43938a9a1d282bc3b1f71ce25c4691fab743",
+  "scope": "Source qualification of these identical canonical release bytes; native/Fuse runs were not repeated by the website integration.",
+  "runtime": {
+    "game_audio": "raw_ula_beeper",
+    "game_ay_enabled": false,
+    "retained_off": true,
+    "input_first": true,
+    "frame_spread": true,
+    "firmware_roms_unchanged": true,
+    "accepted_menu_music_unchanged": true,
+    "approved_splash_unchanged": true
+  },
+  "changes": [
+    "Recover changed LCD bytes by XOR instead of a repeated absolute read:6 T per changed byte,18 bytes of code.",
+    "Approved symmetric thin-stem Cyrillic T/F and aligned short-I/Yo in menu and pause windows.",
+    "Host validation recognizes exact historical pause-font revisions; old wait test expectations corrected."
+  ],
+  "qualification": {
+    "record": "docs/validation/lcd-xor-2026-12-03.json",
+    "git_blob_sha256": "ca58f10a8b84a15cb6110d6b1d554bcff48f8a7a2493288df20cfd6e20c2720c",
+    "unit_tests": 537,
+    "modules": 80,
+    "skipped": 0,
+    "native_checks": 76,
+    "real_fuse_checks": 66,
+    "paired_input_cases_per_image": 384,
+    "pixel_cases_per_image": 38,
+    "sound_scenarios_per_image": 57,
+    "cadence_cases": 76,
+    "passive_port_log_cases": 57,
+    "all_identified_tone_means_within3_percent": true
+  },
+  "limits": [
+    "Some timing percentiles and individual mean-tone errors worsen within the recorded targets.",
+    "Original firmware polling/release blind windows are preserved. No extra guest polling or synthetic releases.",
+    "Standalone turbo tests do not establish whole-game turbo support; turbo is not included."
+  ]
+}

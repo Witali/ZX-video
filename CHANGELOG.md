@@ -1,5 +1,32 @@
 # Changelog and optimization experiments
 
+## 2026-12-03 — Publish the exact Elektronika v0.7.2 release
+
+- **Objective/input:** Replace the site's `0.7.1+menu-fonts.2` image
+  `ef2b1a23a41de6fe7774464d7e7c6bfab21399843009493a3b5b1fe4edd41b1f`
+  with the accepted canonical v0.7.2 asset. Remove the obsolete menu-font
+  qualifier from the current description and preserve placement/source credit.
+- **Output:** Independently downloaded release bytes match the reviewed asset:
+  655,360 bytes, SHA-256
+  `206b66ce46efd22f90b18986372cee248da487f08b5fdfebf1b2061975252fbc`.
+  Copy without transformation, keep Git LFS and hash-versioned downloads.
+  Approved menu glyphs are already in this canonical release. Emulator code,
+  settings/defaults and other disk images are unchanged.
+- **Source evidence:** The release reports 6 native T-states saved per changed
+  LCD map byte and 18 bytes less code; unchanged-byte/pending-zero paths are
+  unchanged. No local Z80 implementation is altered. Exact-hash qualification
+  includes 537 unit tests, 76 native and 66 Fuse checks, 384 paired input,
+  38 pixel and 57 sound scenarios per image. These inherited results are kept
+  separate from the website checks; larger-segment work is excluded.
+- **Rerun verification:** Exact-image 33.36-second/1,668-field CLASSIC boot,
+  bilingual menu, stereo audio, launch/reset/pause/resume/return; 69 glyphs
+  and three real pause rasters; Autóslalom with 80 timestamped edges,
+  simultaneous O/P and a 100-ms host stall. Queue traces, RAM, screen, PCM
+  and 90 fields match the independent device-timer reference.
+- **Decision/limits:** Publish this exact accepted release, retaining original
+  firmware sampling limits and source percentile caveats; no universal
+  latency claim. [Identity, reports and historical variants](games/elektronika/README.md).
+
 ## 2026-12-02 — Make the menu Т/Ф symmetric
 
 - **Objective/input:** Apply the user-approved symmetry correction from source
