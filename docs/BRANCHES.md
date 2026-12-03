@@ -1,10 +1,11 @@
 # Branch catalog
 
-Snapshot taken on 2026-12-02. All currently known local and remote-tracking
+Snapshot taken on 2026-12-03. All currently known local and remote-tracking
 branches are listed below. Only origin/main was refreshed for the current
 site updates; other remote tips retain the earlier local tracking snapshot.
-The accepted keyboard queue is deployed. The main tip is the merged symmetric
-Т/Ф font revision before this catalog commit.
+The accepted keyboard queue and symmetric font variant are deployed. The main
+tip is the published baseline before this catalog commit and the exact 0.7.2
+release-asset integration.
 
 ## Local branches
 
@@ -32,6 +33,7 @@ The accepted keyboard queue is deployed. The main tip is the merged symmetric
 | `codex/codec-zx0-short` | `6db73511` | Checked-out worktree. Inline optional ZX0 repeated-match gamma tail refill |
 | `codex/compression` | `014f8194` | Retained branch tip. Add one-disk ZX0 playback with CPU-aware pacing |
 | `codex/elektronika-site` | `a2cca4e9` | Published Elektronika site integration through a2cca4e9; retained integration branch. |
+| `codex/elektronika-072-release` | `3d5305e1` | Active exact release-asset update to Elektronika 0.7.2; preserve disk bytes, placement and upstream credit. |
 | `codex/elektronika-font-align` | `05b15d67` | Merged into main on 2026-12-02; symmetric Т/Ф plus approved Й/Ё, all 69 glyphs audited and 19 canonical v0.7.1 game executables preserved. Prior variants retained in history. |
 | `codex/emulator-speed` | `76cadba9` | Checked-out worktree. Reuse Ayumi FIR views without changing synthesis |
 | `codex/expedition33-video` | `1cabface` | Retained branch tip. Merge background playback and Expedition 33 publication work |
@@ -71,7 +73,7 @@ The accepted keyboard queue is deployed. The main tip is the merged symmetric
 | `codex/z80-codec-tricks` | `dad28f8e` | Retained branch tip. Repair encoding in retained optimization documentation |
 | `codex/zx-compressors-plan` | `4f013998` | Retained branch tip. Plan ZX Compressors repository and subtree migration |
 | `codex/zx-neural-screen` | `4233707a` | Checked-out worktree. Dither BRIGHT whites at dark silhouettes |
-| `main` | `05b15d67` | Integration branch and Pages source; keyboard queue plus the reviewed 0.7.1+menu-fonts.2 build |
+| `main` | `3d5305e1` | Integration branch and Pages source; published 0.7.1+menu-fonts.2 baseline |
 
 ## Remote-tracking branches
 
@@ -95,7 +97,7 @@ The accepted keyboard queue is deployed. The main tip is the merged symmetric
 | `origin/codex/speex-port` | `c98c99f3` | Remote-tracking snapshot. Use exact small signed feedback kernels in Speex synthesis |
 | `origin/codex/vector-contours` | `30de3df2` | Remote-tracking snapshot. Evaluate integer contours and filled vector frames |
 | `origin/codex/zx-neural-screen` | `6e979400` | Remote-tracking snapshot. Fine-tune clash ranking on a local Commons photo corpus |
-| `origin/main` | `3fd659fa` | Remote-tracking snapshot. Published accepted v0.7.1 runtime plus approved menu font |
+| `origin/main` | `3d5305e1` | Remote-tracking snapshot. Published symmetric menu-font revision |
 
 Checkout presence and branch names do not by themselves establish merge or
 publication status. Retained tips may contain experiments or completed work.
