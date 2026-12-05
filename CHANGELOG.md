@@ -1,5 +1,9 @@
 # Changelog and optimization experiments
 
+## 2026-12-05 — Publish the Elektronika 0.8 release-branch disk
+
+The site now uses the verified 655,360-byte branch image from the Game_and_Watch project. The shared core corrects post-tune game input timing in Autóslalom and removes an unnecessary input check for Space Scouts. The 18-game source suite passed 114 input scenarios. The gallery retains its position after Expedition 33 and its upstream credit. The [disk record](games/elektronika/release.json) identifies the old/new image and the qualified source.
+
 ## 2026-12-03 — Publish the exact Elektronika v0.7.2 release
 
 - **Objective/input:** Replace the site's `0.7.1+menu-fonts.2` image

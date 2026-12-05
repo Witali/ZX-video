@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import {keyboardMachine} from './keyboard-test-machine.mjs';
 const disk=fs.readFileSync(process.argv[2]||'.tmp/web-site/disks/elektronika.trd');
 const sha=data=>createHash('sha256').update(data).digest('hex');
-assert.equal(sha(disk),'206b66ce46efd22f90b18986372cee248da487f08b5fdfebf1b2061975252fbc');
+assert.equal(sha(disk),'848f7977f8fe76de6e0253871ddad10d8ce7facacdec9f52029619a55938754b');
 const glyphs={'Т':'00fe101010101000','Ф':'00107c92927c1000','Й':'1842464a52624200','Ё':'247e407c40407e00'};
 for(const letter of ['Т','Ф'])for(const row of Buffer.from(glyphs[letter],'hex')){
   assert.equal(row&1,0,letter+' retains right-hand cell padding');
@@ -67,6 +67,6 @@ for(const [index,name,letter]of [[9,'Veselye futbolisty','Ф'],[10,'Veselyy pova
 const report={passed:true,diskSha256:sha(disk),alignmentChecked:alignment.length,alignment,
   symmetricGlyphs:['Т','Ф'],
   mainMenuGlyphs:main,pauseCases:cases,
-  scope:'Actual raster glyph rows after real ROM/TR-DOS cold boot and three native pause menus; normal WASM CPU and timestamped keyboard. The disk is the exact canonical v0.7.2 release asset; no website font patch is applied.'};
+  scope:'Actual raster glyph rows after real ROM/TR-DOS cold boot and three native pause menus; normal WASM CPU and timestamped keyboard. The disk is the verified v0.8 branch image; no website font patch is applied.'};
 console.log(JSON.stringify(report,null,2));
 if(process.argv[3])fs.writeFileSync(process.argv[3],JSON.stringify(report,null,2)+'\n');
